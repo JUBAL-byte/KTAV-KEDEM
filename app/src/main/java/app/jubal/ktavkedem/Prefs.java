@@ -15,7 +15,9 @@ final class Prefs {
     static final String VIBRATE = "vibrate";
     static final String SOUND = "sound";
     static final String PREVIEW = "preview";          // enlarge the letter while it is pressed
-    static final String HEIGHT = "height";            // "small" / "normal" / "large"
+    // "small" / "normal" / "large". Renamed when "normal" became Gboard's own sizes, so an earlier
+    // choice (made when "normal" was too low on small phones) does not carry over.
+    static final String HEIGHT = "height_v2";
     static final String DYNAMIC = "dynamic";          // wallpaper colours on Android 12+, as Gboard does
     static final String DEMO = "demo";                // set only by the automatic emulator check
 

@@ -216,16 +216,46 @@ final class KeyboardView extends View {
         return 0xFF000000 | (r << 16) | (g << 8) | b;
     }
 
+    /**
+     * Key sizes as Gboard uses them, measured on Gboard itself on several screens. Gboard keeps the
+     * same size in dp whatever the screen's height, and steps it by the screen's smallest width:
+     * below 360dp (small phones like the Qin) rows are 47.7dp apart, up to 400dp 50.3dp, above that
+     * 58.7dp; the toolbar takes 47dp / 52.5dp above the first row. Landscape gets smaller rows.
+     */
     private void computeSizes() {
         DisplayMetrics dm = getResources().getDisplayMetrics();
-        float screenHeightDp = Math.max(dm.heightPixels, 1) / dm.density;
-        float rowDp = clamp(screenHeightDp * 0.075f, 34f, 50.5f);
+        float widthDp = dm.widthPixels / dm.density;
+        float heightDp = Math.max(dm.heightPixels, 1) / dm.density;
+        int sw = getResources().getConfiguration().smallestScreenWidthDp;
+        if (sw <= 0 || sw == Configuration.SMALLEST_SCREEN_WIDTH_DP_UNDEFINED) sw = (int) Math.min(widthDp, heightDp);
+
+        float pitch;
+        float above;
+        if (sw < 360) {
+            pitch = 47.7f;
+            above = 47f;
+        } else if (sw < 400) {
+            pitch = 50.3f;
+            above = 52.5f;
+        } else {
+            pitch = 58.7f;
+            above = 52.5f;
+        }
+        if (widthDp > heightDp) {
+            // Landscape: keep the keyboard to about half the screen's height.
+            above = Math.min(above, 44f);
+            float fit = (heightDp * 0.55f - above) / 4f;
+            pitch = Math.max(30f, Math.min(pitch, fit));
+        }
         String h = values == null ? "normal" : values.height;
-        if ("small".equals(h)) rowDp *= 0.85f;
-        else if ("large".equals(h)) rowDp *= 1.18f;
-        rowH = rowDp * dp;
-        stripH = Math.round(rowH * (screenHeightDp < 600 ? 0.8f : 0.92f));
-        bottomPad = 4 * dp;
+        float mul = 1f;
+        if ("small".equals(h)) mul = 0.88f;
+        else if ("large".equals(h)) mul = 1.12f;
+
+        rowH = pitch * mul * dp;
+        // Keys are drawn inset by 12% of the row at top and bottom (see drawKey), as in Gboard.
+        stripH = Math.round((above - 0.12f * pitch) * mul * dp);
+        bottomPad = (sw < 360 ? 1f : 4f) * dp;
     }
 
     @Override protected void onConfigurationChanged(Configuration newConfig) {

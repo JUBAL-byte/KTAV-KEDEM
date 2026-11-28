@@ -289,7 +289,7 @@ public final class MainActivity extends Activity {
 
         card.addView(text("גובה המקלדת", 15, cText, true), margins(0, 12, 0, 2));
         card.addView(choice(Prefs.HEIGHT, "normal",
-                new String[]{"רגיל (מתאים את עצמו לגודל המסך)", "נמוך", "גבוה"},
+                new String[]{"אוטומטי – באותן מידות כמו Gboard בטלפון הזה (מומלץ)", "נמוך יותר", "גבוה יותר"},
                 new String[]{"normal", "small", "large"}));
 
         if (Build.VERSION.SDK_INT >= 31) {
