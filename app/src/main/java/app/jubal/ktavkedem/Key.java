@@ -12,6 +12,7 @@ final class Key {
     static final int TO_LETTERS = 5;
     static final int GLOBE = 6;
     static final int TO_MORE = 7;
+    static final int TO_WORDS = 8;
 
     final int type;
     /** What the key types (CHAR keys). */
@@ -40,7 +41,7 @@ final class Key {
         this.hint = hint;
         this.font = font;
         this.units = units;
-        if (type == TO_SYMBOLS || type == TO_LETTERS || type == TO_MORE) tone = TONE_STRONG;
+        if (type == TO_SYMBOLS || type == TO_LETTERS || type == TO_MORE || type == TO_WORDS) tone = TONE_STRONG;
         else if (type != CHAR && type != SPACE) tone = TONE_FUNCTION;
     }
 
@@ -76,6 +77,7 @@ final class Key {
             case TO_LETTERS: return "abc";
             case GLOBE: return "globe";
             case TO_MORE: return "more";
+            case TO_WORDS: return "words";
             default: return "key";
         }
     }

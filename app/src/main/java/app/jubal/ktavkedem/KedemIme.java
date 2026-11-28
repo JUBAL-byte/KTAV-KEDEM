@@ -104,6 +104,9 @@ public final class KedemIme extends InputMethodService
             case Key.TO_MORE:
                 setPage(Layouts.MORE);
                 break;
+            case Key.TO_WORDS:
+                setPage(Layouts.WORDS);
+                break;
             case Key.GLOBE:
                 globe();
                 break;

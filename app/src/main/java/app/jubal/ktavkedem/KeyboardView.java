@@ -426,6 +426,17 @@ final class KeyboardView extends View {
             case Key.TO_LETTERS:
                 drawLabel(canvas, k.label, k.font, rowH * 0.34f, r1.width() * 0.85f, cx, cy, cKeyStrongText);
                 break;
+            case Key.TO_WORDS:
+                drawLabel(canvas, k.label, k.font, rowH * 0.36f, r1.width() * 0.7f, cx, cy + rowH * 0.07f, cKeyStrongText);
+                if (k.hint != null) {
+                    text.setTypeface(Typeface.DEFAULT);
+                    text.setTextSize(rowH * 0.2f);
+                    text.setColor(cKeyStrongText);
+                    text.setTextAlign(Paint.Align.RIGHT);
+                    text.getFontMetrics(fm);
+                    canvas.drawText(k.hint, r1.right - 3 * dp, r1.top - fm.ascent + 1.5f * dp, text);
+                }
+                break;
             case Key.BACKSPACE:
                 drawBackspace(canvas, cx, cy, icon, cText);
                 break;

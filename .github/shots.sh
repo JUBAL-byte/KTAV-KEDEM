@@ -116,9 +116,15 @@ tap sym
 geom
 shot 23-ugaritic-symbols
 tap cp12419
+tap words
+geom
+shot 24-ugaritic-words
+tap cp10398
+tap sym
+geom
 tap more
 geom
-shot 24-ugaritic-more
+shot 26-ugaritic-more
 tap abc
 geom
 dump ui-4-numbers

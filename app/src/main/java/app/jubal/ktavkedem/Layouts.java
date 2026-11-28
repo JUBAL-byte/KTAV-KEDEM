@@ -11,14 +11,16 @@ final class Layouts {
     static final int LETTERS = 0;
     static final int SYMBOLS = 1;
     static final int MORE = 2;
+    static final int WORDS = 3;
 
     /** Same rows as the Hebrew keyboard, so Hebrew typing habits carry over. */
     private static final String[] PALEO_ROWS = {"קראטוןםפ", "שדגכעיחלךף", "זסבהנמצתץ"};
 
     static List<List<Key>> build(String script, int page, Prefs.Values v) {
         boolean paleo = !Scripts.UGARITIC.equals(script);
-        if (page == SYMBOLS) return paleo ? paleoSymbols() : ugariticSymbols();
-        if (page == MORE) return paleo ? paleoMore() : ugariticMore();
+        if (page == SYMBOLS || (page == WORDS && paleo)) return paleo ? paleoSymbols() : ugariticSymbols();
+        if (page == MORE) return more(script);
+        if (page == WORDS) return ugariticWords();
         return paleo ? paleo(v) : ugaritic(v);
     }
 
@@ -110,7 +112,8 @@ final class Layouts {
         for (int i = 1; i < Scripts.WEDGE_TENS.length; i++) {
             second.add(Key.letter(Scripts.cp(Scripts.WEDGE_TENS[i]), String.valueOf((i + 1) * 10), Fonts.CUNEIFORM));
         }
-        second.addAll(plain("@", "#", "&", "-", "(", ")"));
+        second.add(new Key(Key.TO_WORDS, null, Scripts.UGARITIC_NUMBER_WORDS[0], "מילים", Fonts.UGARITIC, 2f));
+        second.addAll(plain("&", "-", "(", ")"));
         rows.add(second);
 
         rows.add(symbolsThird());
@@ -128,7 +131,7 @@ final class Layouts {
 
     // ---------------------------------------------------------------- more symbols (=\<): ordinary digits
 
-    private static List<List<Key>> paleoMore() {
+    private static List<List<Key>> more(String script) {
         List<List<Key>> rows = new ArrayList<>();
         rows.add(plain("1", "2", "3", "4", "5", "6", "7", "8", "9", "0"));
         rows.add(plain("~", "`", "|", "•", "÷", "×", "=", "{", "}", "\\"));
@@ -137,32 +140,33 @@ final class Layouts {
         third.addAll(plain("%", "€", "$", "^", "°", "[", "]"));
         third.add(Key.special(Key.BACKSPACE, null, Fonts.DEFAULT, 1.5f));
         rows.add(third);
-        rows.add(symbolsBottom(Scripts.PALEO));
+        rows.add(symbolsBottom(script));
         return rows;
     }
 
-    /** Ordinary digits, and the Ugaritic number words (how the scribes usually wrote numbers). */
-    private static List<List<Key>> ugariticMore() {
+    // ---------------------------------------------------------------- Ugaritic number words
+
+    /** How Ugaritic scribes usually wrote numbers: as words (ʾaḥd, ṯn, ṯlṯ…). */
+    private static List<List<Key>> ugariticWords() {
         List<List<Key>> rows = new ArrayList<>();
-        rows.add(plain("1", "2", "3", "4", "5", "6", "7", "8", "9", "0"));
-        List<Key> words = new ArrayList<>();
-        for (int i = 0; i < 10; i++) words.add(numberWord(i));
-        rows.add(words);
+        List<Key> first = new ArrayList<>();
+        for (int i = 0; i < 5; i++) first.add(numberWord(i, 2f));
+        rows.add(first);
+        List<Key> second = new ArrayList<>();
+        for (int i = 5; i < 10; i++) second.add(numberWord(i, 2f));
+        rows.add(second);
         List<Key> third = new ArrayList<>();
         third.add(Key.special(Key.TO_SYMBOLS, "?123", Fonts.DEFAULT, 1.5f));
-        third.add(numberWord(10));
-        third.add(numberWord(11));
-        third.add(numberWord(12));
-        third.addAll(plain("%", "=", "~", "/"));
-        third.add(Key.special(Key.BACKSPACE, null, Fonts.DEFAULT, 1.5f));
+        for (int i = 10; i < 13; i++) third.add(numberWord(i, 2f));
+        third.add(Key.special(Key.BACKSPACE, null, Fonts.DEFAULT, 2.5f));
         rows.add(third);
         rows.add(symbolsBottom(Scripts.UGARITIC));
         return rows;
     }
 
-    private static Key numberWord(int i) {
+    private static Key numberWord(int i, float units) {
         String w = Scripts.UGARITIC_NUMBER_WORDS[i];
-        return new Key(Key.CHAR, w, w, Scripts.UGARITIC_NUMBER_VALUES[i], Fonts.UGARITIC, 1f);
+        return new Key(Key.CHAR, w, w, Scripts.UGARITIC_NUMBER_VALUES[i], Fonts.UGARITIC, units);
     }
 
     private static List<Key> symbolsBottom(String script) {

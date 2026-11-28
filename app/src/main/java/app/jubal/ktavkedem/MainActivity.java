@@ -165,14 +165,16 @@ public final class MainActivity extends Activity {
             "כתב דעץ מסודר בדיוק כמו המקלדת העברית. האותיות הסופיות (ך ם ן ף ץ) נותנות את אותה אות, כי בכתב דעץ אין סופיות.",
             "אוגריתית מסודרת לפי סדר האלף-בית האוגריתי (ʾa b g ḫ d…): 11 אותיות בשורה הראשונה והשנייה ו-8 בשלישית.",
             "המקש " + sep1 + " / " + sep2 + " הוא מפריד מילים, כמו בכתובות העתיקות.",
-            "?123 – מספרים כמו שכתבו אותם: בכתב דעץ הספרות הכנעניות (קווים ל-1 עד 9, וסימנים ל-10, 20, 100). באוגריתית מספרי היתדות שבתעודות המנהל.",
-            "=\\< – הספרות הרגילות. באוגריתית יש שם גם מילות המספר, כי כך כתבו בדרך כלל מספרים (ʾaḥd = 1, ṯn = 2…).",
+            LTR("?123") + " – מספרים כמו שכתבו אותם: בכתב דעץ הספרות הכנעניות (קווים ל-1 עד 9, וסימנים ל-10, 20, 100). "
+                    + "באוגריתית מספרי היתדות שבתעודות המנהל, ובמקש " + Scripts.UGARITIC_NUMBER_WORDS[0]
+                    + " מילות המספר, כי כך כתבו בדרך כלל מספרים (ʾaḥd = 1, ṯn = 2…).",
+            LTR("=\\<") + " – הספרות הרגילות וסימנים נוספים.",
             "הגלובוס – כמו ב-Gboard: מעבר לכתב הבא, ומשם למקלדת הבאה. לחיצה ארוכה על הגלובוס או על הרווח – בחירת מקלדת.",
             "ארבעת הריבועים בפס העליון פותחים את המסך הזה, והחץ למטה מסתיר את המקלדת.",
         };
         for (String l : lines) {
             TextView t = text("•  " + l, 14, cText, false);
-            if (l.contains(sep1)) {
+            if (l.contains(sep1) || l.contains(Scripts.UGARITIC_NUMBER_WORDS[0])) {
                 t.setText(withFonts("•  " + l));
             }
             card.addView(t, margins(0, 3, 0, 3));
@@ -321,6 +323,11 @@ public final class MainActivity extends Activity {
         boolean selected = current != null && current.startsWith(getPackageName() + "/");
         enabledStatus.setText(enabled ? "✅ המקלדת מופעלת" : "⬜ עוד לא מופעלת");
         selectedStatus.setText(selected ? "✅ זו המקלדת שנבחרה" : "⬜ עוד לא נבחרה");
+    }
+
+    /** Keeps a left-to-right snippet such as "?123" in order inside Hebrew text. */
+    private static String LTR(String s) {
+        return "\u2066" + s + "\u2069";
     }
 
     private static String status(boolean ok, String good, String bad) {
