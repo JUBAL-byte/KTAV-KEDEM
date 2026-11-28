@@ -32,8 +32,28 @@ hold() {
   sleep 0.3
 }
 dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null && adb pull /sdcard/ui.xml "shots/$1.xml" >/dev/null; }
-demo() { adb shell am start -n $PKG/.MainActivity --ez demo true --es script "$1" "${@:2}"; sleep 4; }
+# The CI emulator sometimes shows "Pixel Launcher isn't responding", which hides the keyboard: answer "Wait".
+clear_dialogs() {
+  adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1
+  adb shell uiautomator dump /sdcard/d.xml >/dev/null 2>&1 || return
+  local b
+  b=$(adb shell cat /sdcard/d.xml | grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]' | head -1)
+  if [ -n "$b" ]; then
+    set -- $(echo "$b" | sed 's/\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\]/\1 \2 \3 \4/')
+    adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
+    echo "closed a not-responding dialog"
+    sleep 1
+  fi
+}
+demo() {
+  clear_dialogs
+  adb shell am start -n $PKG/.MainActivity --ez demo true --es script "$1" "${@:2}"
+  sleep 4
+  clear_dialogs
+  sleep 1
+}
 
+adb shell settings put global hide_error_dialogs 1
 adb install -r app.apk || exit 1
 # A freshly installed keyboard can take a moment to be known to Android: retry until it is the current one.
 for i in $(seq 1 10); do
@@ -48,8 +68,11 @@ adb shell ime list -s > shots/ime.txt
 adb shell settings get secure default_input_method >> shots/ime.txt
 
 # The app's screens
+clear_dialogs
 adb shell am start -n $PKG/.MainActivity
-shot 01-app 4
+sleep 3
+clear_dialogs
+shot 01-app 1
 for i in 2 3 4 5 6; do
   adb shell input swipe 540 1900 540 700 400
   shot 0$i-app 1
