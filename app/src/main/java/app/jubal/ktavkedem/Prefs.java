@@ -1,0 +1,55 @@
+package app.jubal.ktavkedem;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+
+/** The keyboard's settings. Nothing that is typed is ever stored. */
+final class Prefs {
+    private Prefs() {}
+
+    static final String FILE = "kedem";
+
+    static final String SCRIPT = "script";            // Scripts.PALEO / Scripts.UGARITIC
+    static final String PALEO_HINTS = "paleo_hints";  // show the Hebrew letter on Paleo-Hebrew keys
+    static final String UGARITIC_HINTS = "uga_hints"; // "latin" / "hebrew" / "none"
+    static final String VIBRATE = "vibrate";
+    static final String SOUND = "sound";
+    static final String PREVIEW = "preview";          // enlarge the letter while it is pressed
+    static final String HEIGHT = "height";            // "small" / "normal" / "large"
+    static final String DYNAMIC = "dynamic";          // wallpaper colours on Android 12+, as Gboard does
+    static final String DEMO = "demo";                // set only by the automatic emulator check
+
+    static final String HINTS_LATIN = "latin";
+    static final String HINTS_HEBREW = "hebrew";
+    static final String HINTS_NONE = "none";
+
+    static SharedPreferences get(Context c) {
+        return c.getApplicationContext().getSharedPreferences(FILE, Context.MODE_PRIVATE);
+    }
+
+    static final class Values {
+        String script;
+        boolean paleoHints;
+        String ugariticHints;
+        boolean vibrate;
+        boolean sound;
+        boolean preview;
+        String height;
+        boolean dynamic;
+        boolean demo;
+    }
+
+    static Values load(SharedPreferences p) {
+        Values v = new Values();
+        v.script = Scripts.UGARITIC.equals(p.getString(SCRIPT, Scripts.PALEO)) ? Scripts.UGARITIC : Scripts.PALEO;
+        v.paleoHints = p.getBoolean(PALEO_HINTS, true);
+        v.ugariticHints = p.getString(UGARITIC_HINTS, HINTS_LATIN);
+        v.vibrate = p.getBoolean(VIBRATE, true);
+        v.sound = p.getBoolean(SOUND, false);
+        v.preview = p.getBoolean(PREVIEW, true);
+        v.height = p.getString(HEIGHT, "normal");
+        v.dynamic = p.getBoolean(DYNAMIC, true);
+        v.demo = p.getBoolean(DEMO, false);
+        return v;
+    }
+}

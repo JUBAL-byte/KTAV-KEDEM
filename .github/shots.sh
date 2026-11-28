@@ -1,0 +1,134 @@
+#!/bin/bash
+# Runs on the CI emulator: installs the keyboard, types with it by tapping its keys,
+# and keeps screenshots, the typed text (ui-*.xml) and the key positions in shots/.
+set -x
+PKG=app.jubal.ktavkedem
+IME=$PKG/.KedemIme
+mkdir -p shots
+
+shot() { sleep "${2:-1.5}"; adb exec-out screencap -p > "shots/$1.png"; }
+geom() { sleep 1; adb logcat -d -s KedemGeom:I > shots/geom.txt; }
+# Tap the key with this id, using its newest logged position.
+tap() {
+  local line x y
+  line=$(grep " id=$1 " shots/geom.txt | tail -1)
+  x=$(echo "$line" | sed -n 's/.* x=\([0-9]*\).*/\1/p')
+  y=$(echo "$line" | sed -n 's/.* y=\([0-9]*\).*/\1/p')
+  if [ -z "$x" ] || [ -z "$y" ]; then echo "key $1 not found" | tee -a shots/missing.txt; return; fi
+  adb shell input tap "$x" "$y"
+  sleep 0.35
+}
+hold() {
+  local line x y
+  line=$(grep " id=$1 " shots/geom.txt | tail -1)
+  x=$(echo "$line" | sed -n 's/.* x=\([0-9]*\).*/\1/p')
+  y=$(echo "$line" | sed -n 's/.* y=\([0-9]*\).*/\1/p')
+  [ -n "$x" ] || return
+  adb shell input swipe "$x" "$y" "$x" "$y" 3000 &
+  sleep 1.6
+  adb exec-out screencap -p > "shots/$2.png"
+  wait
+  sleep 0.3
+}
+dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null && adb pull /sdcard/ui.xml "shots/$1.xml" >/dev/null; }
+demo() { adb shell am start -n $PKG/.MainActivity --ez demo true --es script "$1" "${@:2}"; sleep 4; }
+
+adb install -r app.apk || exit 1
+adb shell ime enable $IME
+adb shell ime set $IME
+adb shell dumpsys input_method | grep -E "mCurMethodId|mEnabledInputMethods" > shots/ime.txt
+
+# The app's screens
+adb shell am start -n $PKG/.MainActivity
+shot 01-app 4
+for i in 2 3 4 5 6; do
+  adb shell input swipe 540 1900 540 700 400
+  shot 0$i-app 1
+done
+
+# Paleo-Hebrew: type שלום·עליכם
+adb logcat -c
+demo paleo
+geom
+shot 10-paleo 0.5
+for k in cp10914 cp1090B cp10905 cp1090C cp1091F cp1090F cp1090B cp10909 cp1090A cp1090C; do tap $k; done
+shot 11-paleo-typed
+dump ui-1-paleo
+tap del
+dump ui-2-after-backspace
+tap cp1090C
+hold cp10900 12-paleo-preview
+tap del
+tap sym
+geom
+shot 13-paleo-symbols
+tap cp1091B
+tap cp1091A
+tap more
+geom
+shot 14-paleo-more
+tap abc
+geom
+tap space
+
+# Ugaritic: type šlm
+tap tab-ugaritic
+geom
+shot 20-ugaritic
+for k in cp1038C cp1038D cp1038E; do tap $k; done
+shot 21-ugaritic-typed
+dump ui-3-ugaritic
+hold cp10383 22-ugaritic-preview
+tap del
+tap sym
+geom
+shot 23-ugaritic-symbols
+tap cp12419
+tap more
+geom
+shot 24-ugaritic-more
+tap abc
+geom
+dump ui-4-numbers
+
+# Gboard's classic colours (phones before Android 12), light
+demo paleo --ez dynamic false
+shot 25-classic-light-paleo
+demo paleo --ez dynamic true
+
+# Dark mode
+adb shell cmd uimode night yes
+sleep 2
+demo ugaritic
+geom
+shot 30-dark-ugaritic
+tap tab-paleo
+shot 31-dark-paleo
+demo paleo --ez dynamic false
+shot 33-classic-dark-paleo
+demo paleo --ez dynamic true
+adb shell input keyevent KEYCODE_BACK
+adb shell am start -n $PKG/.MainActivity
+shot 32-dark-app 3
+adb shell cmd uimode night no
+sleep 2
+
+# A small keypad phone (3.5", 640x960, like the Qin F22 Pro)
+adb shell wm size 640x960
+adb shell wm density 320
+sleep 3
+adb shell am force-stop $PKG
+adb shell ime set $IME
+demo paleo --ez dynamic false
+geom
+shot 40-small-paleo
+tap tab-ugaritic
+shot 41-small-ugaritic
+adb shell input keyevent KEYCODE_BACK
+adb shell am start -n $PKG/.MainActivity
+shot 42-small-app 3
+adb shell wm size reset
+adb shell wm density reset
+
+adb logcat -d -s AndroidRuntime:E > shots/crashes.txt
+exit 0
