@@ -169,5 +169,43 @@ shot 42-small-app 3
 adb shell wm size reset
 adb shell wm density reset
 
+# Size check: Gboard and this keyboard on several screen sizes, to compare key heights.
+GBOARD=$(adb shell ime list -s | tr -d '\r' | grep -m1 "inputmethod.latin")
+size_pair() {
+  adb shell wm size "$2"
+  adb shell wm density "$3"
+  sleep 3
+  if [ -n "$GBOARD" ]; then
+    adb shell ime enable "$GBOARD"
+    adb shell ime set "$GBOARD"
+    demo paleo --ez dynamic false
+    shot "size-$1-gboard" 1
+    adb shell dumpsys window InputMethod > "shots/size-$1-gboard.txt"
+  fi
+  adb shell ime enable $IME
+  adb shell ime set $IME
+  demo paleo --ez dynamic false
+  geom
+  cp shots/geom.txt "shots/size-$1-geom.txt"
+  shot "size-$1-ours" 1
+  adb shell dumpsys window InputMethod > "shots/size-$1-ours.txt"
+}
+size_pair pixel5 1080x2340 440
+size_pair qin-f22-pro 640x960 320
+size_pair qin-f22 480x640 240
+size_pair small 720x1280 320
+size_pair tall 1080x2400 400
+size_pair wide 1440x2560 560
+adb shell wm size reset
+adb shell wm density reset
+adb shell settings put system accelerometer_rotation 0
+adb shell settings put system user_rotation 1
+sleep 3
+if [ -n "$GBOARD" ]; then
+  adb shell ime set "$GBOARD"; demo paleo; shot size-landscape-gboard 1
+fi
+adb shell ime set $IME; demo paleo; geom; cp shots/geom.txt shots/size-landscape-geom.txt; shot size-landscape-ours 1
+adb shell settings put system user_rotation 0
+
 adb logcat -d -s AndroidRuntime:E > shots/crashes.txt
 exit 0
