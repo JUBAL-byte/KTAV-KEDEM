@@ -255,7 +255,8 @@ final class KeyboardView extends View {
         rowH = pitch * mul * dp;
         // Keys are drawn inset by 12% of the row at top and bottom (see drawKey), as in Gboard.
         stripH = Math.round((above - 0.12f * pitch) * mul * dp);
-        bottomPad = (sw < 360 ? 1f : 4f) * dp;
+        // Gboard's margin under the last row, measured the same way.
+        bottomPad = (sw < 360 ? 2.7f : sw < 400 ? 5f : 7.6f) * dp;
     }
 
     @Override protected void onConfigurationChanged(Configuration newConfig) {
