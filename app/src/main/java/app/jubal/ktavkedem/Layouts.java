@@ -39,10 +39,10 @@ final class Layouts {
         }
         rows.add(Arrays.asList(
                 Key.special(Key.TO_SYMBOLS, "?123", Fonts.DEFAULT, 1.5f),
-                Key.letter(Scripts.cp(Scripts.PALEO_WORD_SEPARATOR), null, Fonts.PALEO),
+                Key.letter(Scripts.cp(Scripts.PALEO_WORD_SEPARATOR), null, Fonts.PALEO).tone(Key.TONE_FUNCTION),
                 Key.special(Key.GLOBE, null, Fonts.DEFAULT, 1f),
                 Key.special(Key.SPACE, "כתב דעץ", Fonts.DEFAULT, 4f),
-                Key.letter(".", null, Fonts.DEFAULT),
+                Key.letter(".", null, Fonts.DEFAULT).tone(Key.TONE_FUNCTION),
                 Key.special(Key.ENTER, null, Fonts.DEFAULT, 1.5f)));
         return rows;
     }
@@ -54,16 +54,16 @@ final class Layouts {
         rows.add(ugariticRow(11, 22, v));
         List<Key> third = new ArrayList<>();
         third.add(new Key(Key.CHAR, Scripts.cp(Scripts.UGARITIC_WORD_DIVIDER), Scripts.cp(Scripts.UGARITIC_WORD_DIVIDER),
-                null, Fonts.UGARITIC, 1.5f));
+                null, Fonts.UGARITIC, 1.5f).tone(Key.TONE_FUNCTION));
         third.addAll(ugariticRow(22, 30, v));
         third.add(Key.special(Key.BACKSPACE, null, Fonts.DEFAULT, 1.5f));
         rows.add(third);
         rows.add(Arrays.asList(
                 Key.special(Key.TO_SYMBOLS, "?123", Fonts.DEFAULT, 1.5f),
-                Key.letter(",", null, Fonts.DEFAULT),
+                Key.letter(",", null, Fonts.DEFAULT).tone(Key.TONE_FUNCTION),
                 Key.special(Key.GLOBE, null, Fonts.DEFAULT, 1f),
                 Key.special(Key.SPACE, "אוגריתית", Fonts.DEFAULT, 5f),
-                Key.letter(".", null, Fonts.DEFAULT),
+                Key.letter(".", null, Fonts.DEFAULT).tone(Key.TONE_FUNCTION),
                 Key.special(Key.ENTER, null, Fonts.DEFAULT, 1.5f)));
         return rows;
     }
@@ -171,10 +171,10 @@ final class Layouts {
                 : Scripts.cp(0x10380) + Scripts.cp(0x10381) + Scripts.cp(0x10382);
         return Arrays.asList(
                 Key.special(Key.TO_LETTERS, back, paleo ? Fonts.PALEO : Fonts.UGARITIC, 1.5f),
-                Key.letter(",", null, Fonts.DEFAULT),
+                Key.letter(",", null, Fonts.DEFAULT).tone(Key.TONE_FUNCTION),
                 Key.special(Key.GLOBE, null, Fonts.DEFAULT, 1f),
                 Key.special(Key.SPACE, paleo ? "כתב דעץ" : "אוגריתית", Fonts.DEFAULT, 4f),
-                Key.letter(".", null, Fonts.DEFAULT),
+                Key.letter(".", null, Fonts.DEFAULT).tone(Key.TONE_FUNCTION),
                 Key.special(Key.ENTER, null, Fonts.DEFAULT, 1.5f));
     }
 

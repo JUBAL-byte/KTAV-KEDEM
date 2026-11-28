@@ -5,6 +5,7 @@ set -x
 PKG=app.jubal.ktavkedem
 IME=$PKG/.KedemIme
 mkdir -p shots
+exec > >(tee shots/run.log) 2>&1
 
 shot() { sleep "${2:-1.5}"; adb exec-out screencap -p > "shots/$1.png"; }
 geom() { sleep 1; adb logcat -d -s KedemGeom:I > shots/geom.txt; }
@@ -34,9 +35,17 @@ dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null && adb pull /sdcar
 demo() { adb shell am start -n $PKG/.MainActivity --ez demo true --es script "$1" "${@:2}"; sleep 4; }
 
 adb install -r app.apk || exit 1
-adb shell ime enable $IME
-adb shell ime set $IME
-adb shell dumpsys input_method | grep -E "mCurMethodId|mEnabledInputMethods" > shots/ime.txt
+# A freshly installed keyboard can take a moment to be known to Android: retry until it is the current one.
+for i in $(seq 1 10); do
+  adb shell ime enable $IME
+  adb shell ime set $IME
+  cur=$(adb shell settings get secure default_input_method | tr -d '\r')
+  echo "current keyboard: $cur"
+  [ "$cur" = "$IME" ] && break
+  sleep 3
+done
+adb shell ime list -s > shots/ime.txt
+adb shell settings get secure default_input_method >> shots/ime.txt
 
 # The app's screens
 adb shell am start -n $PKG/.MainActivity
@@ -118,6 +127,7 @@ adb shell wm size 640x960
 adb shell wm density 320
 sleep 3
 adb shell am force-stop $PKG
+adb shell ime enable $IME
 adb shell ime set $IME
 demo paleo --ez dynamic false
 geom

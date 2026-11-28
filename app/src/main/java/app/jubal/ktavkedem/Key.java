@@ -27,6 +27,12 @@ final class Key {
 
     final RectF rect = new RectF();
 
+    static final int TONE_LETTER = 0;
+    static final int TONE_FUNCTION = 1;
+    static final int TONE_STRONG = 2;
+    /** Key colour, as in Gboard: letters, function keys (and the bottom row's punctuation), and ?123. */
+    int tone;
+
     Key(int type, String text, String label, String hint, int font, float units) {
         this.type = type;
         this.text = text;
@@ -34,6 +40,13 @@ final class Key {
         this.hint = hint;
         this.font = font;
         this.units = units;
+        if (type == TO_SYMBOLS || type == TO_LETTERS || type == TO_MORE) tone = TONE_STRONG;
+        else if (type != CHAR && type != SPACE) tone = TONE_FUNCTION;
+    }
+
+    Key tone(int t) {
+        tone = t;
+        return this;
     }
 
     static Key letter(String text, String hint, int font) {
@@ -46,6 +59,10 @@ final class Key {
 
     boolean isFunction() {
         return type != CHAR && type != SPACE;
+    }
+
+    boolean isTinted() {
+        return tone != TONE_LETTER;
     }
 
     /** A short name for the key, used by the automatic emulator check to find it. */

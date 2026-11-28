@@ -75,8 +75,8 @@ final class KeyboardView extends View {
     private float bottomPad;
     private final RectF[] zones = {new RectF(), new RectF(), new RectF(), new RectF()};
 
-    private int cBg, cKey, cKeyFn, cKeyPressed, cKeyFnPressed, cText, cHint, cIcon, cAccent, cAccentPressed, cAccentText,
-            cPreview, cShadow, cPill, cPillText;
+    private int cBg, cKey, cKeyFn, cKeyStrong, cKeyStrongText, cKeyPressed, cKeyFnPressed, cKeyStrongPressed,
+            cText, cHint, cIcon, cAccent, cAccentPressed, cAccentText, cPreview, cShadow, cPill, cPillText;
     private boolean night;
 
     private int activePointer = -1;
@@ -152,25 +152,32 @@ final class KeyboardView extends View {
     // ---------------------------------------------------------------- colours and sizes
 
     /**
-     * Gboard's colours: on Android 12+ taken from the wallpaper (Material You), otherwise Gboard's
-     * light and dark themes. Light or dark follows the phone's setting.
+     * Gboard's colours (measured from Gboard itself): on Android 12+ taken from the wallpaper
+     * (Material You), otherwise Gboard's default blue-grey. Light or dark follows the phone.
      */
     private void loadColors() {
         night = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
                 == Configuration.UI_MODE_NIGHT_YES;
         boolean dynamic = Build.VERSION.SDK_INT >= 31 && (values == null || values.dynamic);
-        if (dynamic && loadDynamicColors()) return;
-        if (night) {
-            cBg = 0xFF202124; cKey = 0xFF3C4043; cKeyFn = 0xFF55595E; cKeyPressed = 0xFF5F6368;
-            cKeyFnPressed = 0xFF6E7378; cText = 0xFFE8EAED; cHint = 0xFF9AA0A6; cIcon = 0xFFBDC1C6;
-            cAccent = 0xFF8AB4F8; cAccentPressed = 0xFFAECBFA; cAccentText = 0xFF202124;
-            cPreview = 0xFF4D5156; cShadow = 0x66000000; cPill = 0xFF394457; cPillText = 0xFFD2E3FC;
-        } else {
-            cBg = 0xFFE8EAED; cKey = 0xFFFFFFFF; cKeyFn = 0xFFC9CDD3; cKeyPressed = 0xFFDADCE0;
-            cKeyFnPressed = 0xFFB4B9BF; cText = 0xFF202124; cHint = 0xFF80868B; cIcon = 0xFF5F6368;
-            cAccent = 0xFF1A73E8; cAccentPressed = 0xFF1967D2; cAccentText = 0xFFFFFFFF;
-            cPreview = 0xFFFFFFFF; cShadow = 0x33000000; cPill = 0xFFD2E3FC; cPillText = 0xFF174EA6;
+        if (!(dynamic && loadDynamicColors())) {
+            if (night) {
+                cBg = 0xFF191C1E; cKey = 0xFF2E3133; cKeyFn = 0xFF454749; cKeyStrong = 0xFF9AAEBB;
+                cText = 0xFFF0F0F3; cAccent = 0xFFC1E8FF; cAccentText = 0xFF191C1E; cKeyStrongText = 0xFF191C1E;
+            } else {
+                cBg = 0xFFF0F0F3; cKey = 0xFFFFFFFF; cKeyFn = 0xFFD1E5F4; cKeyStrong = 0xFFB5CAD7;
+                cText = 0xFF191C1E; cAccent = 0xFF76D1FF; cAccentText = 0xFF191C1E; cKeyStrongText = 0xFF191C1E;
+            }
         }
+        cIcon = cText;
+        cHint = blend(cText, cKey, 0.72f);
+        cKeyPressed = blend(cText, cKey, 0.14f);
+        cKeyFnPressed = blend(cText, cKeyFn, 0.14f);
+        cKeyStrongPressed = blend(cText, cKeyStrong, 0.16f);
+        cAccentPressed = blend(cAccentText, cAccent, 0.16f);
+        cPreview = night ? cKeyFn : cKey;
+        cShadow = night ? 0x80000000 : 0x40000000;
+        cPill = cKeyFn;
+        cPillText = cText;
     }
 
     private boolean loadDynamicColors() {
@@ -179,35 +186,21 @@ final class KeyboardView extends View {
             if (night) {
                 cBg = c.getColor(android.R.color.system_neutral1_900);
                 cKey = c.getColor(android.R.color.system_neutral1_800);
-                cKeyFn = c.getColor(android.R.color.system_accent2_700);
-                cKeyPressed = c.getColor(android.R.color.system_neutral1_700);
-                cKeyFnPressed = c.getColor(android.R.color.system_accent2_600);
+                cKeyFn = c.getColor(android.R.color.system_neutral1_700);
+                cKeyStrong = c.getColor(android.R.color.system_accent2_300);
+                cKeyStrongText = c.getColor(android.R.color.system_neutral1_900);
                 cText = c.getColor(android.R.color.system_neutral1_50);
-                cHint = c.getColor(android.R.color.system_neutral2_400);
-                cIcon = c.getColor(android.R.color.system_neutral2_200);
-                cAccent = c.getColor(android.R.color.system_accent1_200);
-                cAccentPressed = c.getColor(android.R.color.system_accent1_100);
-                cAccentText = c.getColor(android.R.color.system_accent1_800);
-                cPreview = c.getColor(android.R.color.system_neutral1_700);
-                cShadow = 0x66000000;
-                cPill = c.getColor(android.R.color.system_accent2_700);
-                cPillText = c.getColor(android.R.color.system_accent2_100);
+                cAccent = c.getColor(android.R.color.system_accent1_100);
+                cAccentText = c.getColor(android.R.color.system_neutral1_900);
             } else {
                 cBg = c.getColor(android.R.color.system_neutral1_50);
                 cKey = c.getColor(android.R.color.system_neutral1_0);
                 cKeyFn = c.getColor(android.R.color.system_accent2_100);
-                cKeyPressed = c.getColor(android.R.color.system_neutral1_100);
-                cKeyFnPressed = c.getColor(android.R.color.system_accent2_200);
+                cKeyStrong = c.getColor(android.R.color.system_accent2_200);
+                cKeyStrongText = c.getColor(android.R.color.system_neutral1_900);
                 cText = c.getColor(android.R.color.system_neutral1_900);
-                cHint = c.getColor(android.R.color.system_neutral2_500);
-                cIcon = c.getColor(android.R.color.system_neutral2_600);
-                cAccent = c.getColor(android.R.color.system_accent1_600);
-                cAccentPressed = c.getColor(android.R.color.system_accent1_700);
-                cAccentText = c.getColor(android.R.color.system_accent1_0);
-                cPreview = c.getColor(android.R.color.system_neutral1_10);
-                cShadow = 0x33000000;
-                cPill = c.getColor(android.R.color.system_accent2_100);
-                cPillText = c.getColor(android.R.color.system_accent2_900);
+                cAccent = c.getColor(android.R.color.system_accent1_200);
+                cAccentText = c.getColor(android.R.color.system_neutral1_900);
             }
             return true;
         } catch (RuntimeException e) {
@@ -215,15 +208,23 @@ final class KeyboardView extends View {
         }
     }
 
+    /** Mixes a little of {@code top} into {@code base}. */
+    private static int blend(int top, int base, float amount) {
+        int r = Math.round(((base >> 16) & 0xFF) * (1 - amount) + ((top >> 16) & 0xFF) * amount);
+        int g = Math.round(((base >> 8) & 0xFF) * (1 - amount) + ((top >> 8) & 0xFF) * amount);
+        int b = Math.round((base & 0xFF) * (1 - amount) + (top & 0xFF) * amount);
+        return 0xFF000000 | (r << 16) | (g << 8) | b;
+    }
+
     private void computeSizes() {
         DisplayMetrics dm = getResources().getDisplayMetrics();
         float screenHeightDp = Math.max(dm.heightPixels, 1) / dm.density;
-        float rowDp = clamp(screenHeightDp * 0.075f, 34f, 52f);
+        float rowDp = clamp(screenHeightDp * 0.075f, 34f, 50.5f);
         String h = values == null ? "normal" : values.height;
         if ("small".equals(h)) rowDp *= 0.85f;
         else if ("large".equals(h)) rowDp *= 1.18f;
         rowH = rowDp * dp;
-        stripH = Math.round(rowH * 0.72f);
+        stripH = Math.round(rowH * (screenHeightDp < 600 ? 0.8f : 0.92f));
         bottomPad = 4 * dp;
     }
 
@@ -377,14 +378,16 @@ final class KeyboardView extends View {
     }
 
     private void drawKey(Canvas canvas, Key k, boolean pressed) {
-        float padX = Math.max(1.5f * dp, Math.min(3 * dp, k.rect.width() * 0.06f));
-        float padY = Math.max(2 * dp, Math.min(4.5f * dp, rowH * 0.09f));
+        float unitW = k.rect.width() / k.units;
+        float padX = Math.max(1.2f * dp, Math.min(2.4f * dp, unitW * 0.06f));
+        float padY = rowH * 0.12f;
         r1.set(k.rect.left + padX, k.rect.top + padY, k.rect.right - padX, k.rect.bottom - padY);
-        float rad = Math.min(8 * dp, r1.height() * 0.2f);
+        float rad = Math.min(6.5f * dp, r1.height() * 0.17f);
 
         int color;
         if (k.type == Key.ENTER) color = pressed ? cAccentPressed : cAccent;
-        else if (k.isFunction()) color = pressed ? cKeyFnPressed : cKeyFn;
+        else if (k.tone == Key.TONE_STRONG) color = pressed ? cKeyStrongPressed : cKeyStrong;
+        else if (k.tone == Key.TONE_FUNCTION) color = pressed ? cKeyFnPressed : cKeyFn;
         else color = pressed ? cKeyPressed : cKey;
 
         fill.setColor(color);
@@ -414,14 +417,14 @@ final class KeyboardView extends View {
                 break;
             }
             case Key.SPACE:
-                drawLabel(canvas, k.label, Fonts.DEFAULT, rowH * 0.25f, r1.width() * 0.9f, cx, cy, cHint);
+                drawLabel(canvas, k.label, Fonts.DEFAULT, rowH * 0.25f, r1.width() * 0.9f, cx, cy, blend(cText, cKey, 0.55f));
                 break;
             case Key.TO_SYMBOLS:
             case Key.TO_MORE:
-                drawLabel(canvas, k.label, Fonts.DEFAULT, rowH * 0.28f, r1.width() * 0.85f, cx, cy, cText);
+                drawLabel(canvas, k.label, Fonts.DEFAULT, rowH * 0.28f, r1.width() * 0.85f, cx, cy, cKeyStrongText);
                 break;
             case Key.TO_LETTERS:
-                drawLabel(canvas, k.label, k.font, rowH * 0.34f, r1.width() * 0.85f, cx, cy, cText);
+                drawLabel(canvas, k.label, k.font, rowH * 0.34f, r1.width() * 0.85f, cx, cy, cKeyStrongText);
                 break;
             case Key.BACKSPACE:
                 drawBackspace(canvas, cx, cy, icon, cText);

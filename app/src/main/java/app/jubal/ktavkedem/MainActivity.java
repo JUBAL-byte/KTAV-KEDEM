@@ -49,11 +49,11 @@ public final class MainActivity extends Activity {
         night = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
                 == Configuration.UI_MODE_NIGHT_YES;
         if (night) {
-            cBg = 0xFF202124; cCard = 0xFF2D2E31; cText = 0xFFE8EAED; cMuted = 0xFF9AA0A6;
-            cAccent = 0xFF8AB4F8; cAccentText = 0xFF202124; cField = 0xFF202124;
+            cBg = 0xFF191C1E; cCard = 0xFF2E3133; cText = 0xFFF0F0F3; cMuted = 0xFFAAADB0;
+            cAccent = 0xFF8ECDF5; cAccentText = 0xFF191C1E; cField = 0xFF191C1E;
         } else {
-            cBg = 0xFFF1F3F4; cCard = 0xFFFFFFFF; cText = 0xFF202124; cMuted = 0xFF5F6368;
-            cAccent = 0xFF1A73E8; cAccentText = 0xFFFFFFFF; cField = 0xFFF1F3F4;
+            cBg = 0xFFF0F0F3; cCard = 0xFFFFFFFF; cText = 0xFF191C1E; cMuted = 0xFF5D6064;
+            cAccent = 0xFF00668A; cAccentText = 0xFFFFFFFF; cField = 0xFFF0F0F3;
         }
         styleSystemBars();
 
@@ -253,13 +253,13 @@ public final class MainActivity extends Activity {
         card.addView(text("אוגריתית – מילות המספר", 14, cText, true), margins(0, 12, 0, 4));
         row = null;
         for (int i = 0; i < Scripts.UGARITIC_NUMBER_WORDS.length; i++) {
-            if (i % 5 == 0) {
+            if (i % 4 == 0) {
                 row = gridRow(true);
                 card.addView(row);
             }
-            row.addView(cell(Scripts.UGARITIC_NUMBER_WORDS[i], Fonts.UGARITIC, Scripts.UGARITIC_NUMBER_VALUES[i], null));
+            row.addView(cell(Scripts.UGARITIC_NUMBER_WORDS[i], Fonts.UGARITIC, Scripts.UGARITIC_NUMBER_VALUES[i], null, 17));
         }
-        padRow(row, Scripts.UGARITIC_NUMBER_WORDS.length, 5);
+        padRow(row, Scripts.UGARITIC_NUMBER_WORDS.length, 4);
 
         card.addView(text("אוגריתית – מספרי היתדות (בתעודות מנהל)", 14, cText, true), margins(0, 12, 0, 4));
         row = null;
@@ -442,6 +442,10 @@ public final class MainActivity extends Activity {
     }
 
     private View cell(String glyph, int font, String line1, String line2) {
+        return cell(glyph, font, line1, line2, 26);
+    }
+
+    private View cell(String glyph, int font, String line1, String line2, int glyphSp) {
         LinearLayout c = new LinearLayout(this);
         c.setOrientation(LinearLayout.VERTICAL);
         c.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -449,7 +453,8 @@ public final class MainActivity extends Activity {
         TextView g = new TextView(this);
         g.setText(glyph);
         g.setTypeface(Fonts.get(this, font));
-        g.setTextSize(TypedValue.COMPLEX_UNIT_SP, 26);
+        g.setTextSize(TypedValue.COMPLEX_UNIT_SP, glyphSp);
+        g.setSingleLine(true);
         g.setTextColor(cText);
         g.setGravity(Gravity.CENTER);
         c.addView(g);
