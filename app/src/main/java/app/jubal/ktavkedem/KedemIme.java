@@ -7,6 +7,8 @@ import android.inputmethodservice.InputMethodService;
 import android.media.AudioManager;
 import android.os.Build;
 import android.os.IBinder;
+import android.os.SystemClock;
+import android.util.Log;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.text.InputType;
@@ -16,7 +18,6 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
-import android.view.inputmethod.InputMethodInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.view.inputmethod.InputMethodSubtype;
 
@@ -32,6 +33,15 @@ public final class KedemIme extends InputMethodService
     private int page = Layouts.LETTERS;
     /** The last subtype the system gave us, to notice when the globe or the picker changes it. */
     private int lastSubtypeHash;
+    /** The languages that are on, kept between openings so the keyboard can show at once. */
+    private java.util.List<String> langsOn;
+    private final java.util.concurrent.ExecutorService background =
+            java.util.concurrent.Executors.newSingleThreadExecutor();
+    /** A tab was tapped: the language Android was told about, and when (its answer may lag behind). */
+    private String toldScript;
+    private long toldAt;
+    private Runnable pendingTell;
+    private long globeAt;
 
     @Override public void onCreate() {
         super.onCreate();
@@ -40,10 +50,12 @@ public final class KedemIme extends InputMethodService
         sp.registerOnSharedPreferenceChangeListener(this);
         vibrator = (Vibrator) getSystemService(VIBRATOR_SERVICE);
         audio = (AudioManager) getSystemService(AUDIO_SERVICE);
+        Langs.turnAllOnOnce(this);
     }
 
     @Override public void onDestroy() {
         sp.unregisterOnSharedPreferenceChangeListener(this);
+        background.shutdownNow();
         super.onDestroy();
     }
 
@@ -81,7 +93,9 @@ public final class KedemIme extends InputMethodService
             page = numbers ? Layouts.MORE : Layouts.LETTERS;
         }
         if (view != null) {
-            view.setLanguages(Langs.enabled(this));
+            if (langsOn == null) langsOn = Langs.enabled(this);
+            view.setLanguages(langsOn);
+            refreshLanguagesLater();
             view.setEnterIcon(enterIconFor(info));
             view.configure(values, values.script, page);
         }
@@ -93,9 +107,37 @@ public final class KedemIme extends InputMethodService
         super.onCurrentInputMethodSubtypeChanged(subtype);
         lastSubtypeHash = subtype == null ? 0 : subtype.hashCode();
         String sc = Langs.scriptOf(subtype);
+        if (sc != null && toldScript != null && SystemClock.uptimeMillis() - toldAt < 1500) {
+            // Android answering a tab tap: the keyboard already shows that language. An answer to an
+            // earlier, quicker tap must not take the keyboard back to it.
+            if (sc.equals(toldScript)) toldScript = null;
+            return;
+        }
+        if (globeAt != 0) {
+            if (values.demo) Log.i("KedemTiming", "globe-to-language ms=" + (SystemClock.uptimeMillis() - globeAt));
+            if (view != null) view.markSwitch(globeAt);
+            globeAt = 0;
+        }
         if (sc != null && !sc.equals(values.script)) {
             page = Layouts.LETTERS;
             sp.edit().putString(Prefs.SCRIPT, sc).apply();
+        }
+    }
+
+    /** Checks which languages are on without holding up the keyboard; redraws the tabs if they changed. */
+    private void refreshLanguagesLater() {
+        final KeyboardView v = view;
+        try {
+            background.execute(() -> {
+                final java.util.List<String> now = Langs.enabled(KedemIme.this);
+                v.post(() -> {
+                    if (now.equals(langsOn)) return;
+                    langsOn = now;
+                    if (view != null) view.setLanguages(now);
+                });
+            });
+        } catch (RuntimeException ignored) {
+            // Shutting down.
         }
     }
 
@@ -190,15 +232,45 @@ public final class KedemIme extends InputMethodService
         }
     }
 
-    /** A tab in the toolbar: show that language now, and tell the system (as its subtype). */
-    @SuppressWarnings("deprecation")
+    /**
+     * A tab in the toolbar: the keyboard shows that language at once, as before; Android is told
+     * (it is this keyboard's subtype there) only after the new letters are on the screen.
+     */
     @Override public void onScript(String script) {
+        long started = SystemClock.uptimeMillis();
         page = Layouts.LETTERS;
         if (script.equals(values.script)) {
             if (view != null) view.configure(values, script, page);
         } else {
             sp.edit().putString(Prefs.SCRIPT, script).apply();
         }
+        if (view != null) view.markSwitch(started);
+        tellSystemAfterDraw(script);
+    }
+
+    private void tellSystemAfterDraw(final String script) {
+        final KeyboardView v = view;
+        if (pendingTell != null && v != null) v.removeCallbacks(pendingTell);
+        toldScript = script;
+        toldAt = SystemClock.uptimeMillis();
+        final Runnable tell = new Runnable() {
+            @Override public void run() {
+                if (pendingTell != this) return;
+                pendingTell = null;
+                tellSystem(script);
+            }
+        };
+        pendingTell = tell;
+        if (v == null) {
+            tell.run();
+            return;
+        }
+        // The next frame draws the new language; the message after it does the slower talk with Android.
+        v.postOnAnimation(() -> v.post(tell));
+    }
+
+    @SuppressWarnings("deprecation")
+    private void tellSystem(String script) {
         InputMethodSubtype target = Langs.subtypeFor(this, script);
         if (target == null) return;
         try {
@@ -232,74 +304,14 @@ public final class KedemIme extends InputMethodService
     }
 
     /**
-     * As in Android's own keyboard: the next of this keyboard's languages that are on, and after the
-     * last one the next keyboard in the phone's list (with its first language).
+     * The globe goes to the next language on the phone, exactly as in other keyboards: Android keeps
+     * one list of every language of every keyboard that is on (Phoenician, Ugaritic, Hebrew, Arabic,
+     * English...), and each press moves to the next one in it, all the way round.
      */
     private void globe() {
-        InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
-        InputMethodInfo me = Langs.info(this);
-        if (imm == null || me == null) {
-            nextKeyboard();
-            return;
-        }
-        java.util.List<String> mine = new java.util.ArrayList<>();
-        try {
-            for (InputMethodSubtype st : imm.getEnabledInputMethodSubtypeList(me, true)) {
-                String sc = Langs.scriptOf(st);
-                if (sc != null && !mine.contains(sc)) mine.add(sc);
-            }
-        } catch (RuntimeException ignored) {
-            // Treated as no languages: go to the next keyboard.
-        }
-        java.util.List<String> ordered = new java.util.ArrayList<>();
-        for (String id : Langs.ALL) if (mine.contains(id)) ordered.add(id);
-        int i = ordered.indexOf(values.script);
-        if (i >= 0 && i < ordered.size() - 1) {
-            onScript(ordered.get(i + 1));
-            return;
-        }
-        if (i < 0 && !ordered.isEmpty() && !ordered.get(0).equals(values.script)) {
-            onScript(ordered.get(0));
-            return;
-        }
-        switchToNextKeyboardApp(imm);
-    }
-
-    /** The keyboard after this one in the phone's list (skipping voice-only ones), at its first language. */
-    @SuppressWarnings("deprecation")
-    private void switchToNextKeyboardApp(InputMethodManager imm) {
-        try {
-            java.util.List<InputMethodInfo> all = imm.getEnabledInputMethodList();
-            String myId = Langs.imeId(this);
-            int me = -1;
-            for (int k = 0; k < all.size(); k++) if (myId.equals(all.get(k).getId())) me = k;
-            for (int step = 1; step < all.size(); step++) {
-                InputMethodInfo next = all.get(((me < 0 ? 0 : me) + step) % all.size());
-                if (myId.equals(next.getId())) continue;
-                java.util.List<InputMethodSubtype> subs = imm.getEnabledInputMethodSubtypeList(next, true);
-                InputMethodSubtype first = null;
-                boolean onlyAuxiliary = !subs.isEmpty();
-                for (InputMethodSubtype st : subs) {
-                    if (!st.isAuxiliary()) {
-                        onlyAuxiliary = false;
-                        if (first == null) first = st;
-                    }
-                }
-                if (onlyAuxiliary) continue;
-                if (Build.VERSION.SDK_INT >= 28) {
-                    if (first != null) switchInputMethod(next.getId(), first);
-                    else switchInputMethod(next.getId());
-                } else {
-                    IBinder token = windowToken();
-                    if (token == null) break;
-                    if (first != null) imm.setInputMethodAndSubtype(token, next.getId(), first);
-                    else imm.setInputMethod(token, next.getId());
-                }
-                return;
-            }
-        } catch (RuntimeException ignored) {
-            // Fall back to Android's own switching below.
-        }
+        pendingTell = null;
+        toldScript = null;
+        globeAt = SystemClock.uptimeMillis();
         nextKeyboard();
     }
 

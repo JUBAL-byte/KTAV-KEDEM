@@ -131,6 +131,13 @@ final class KeyboardView extends View {
         invalidate();
     }
 
+    /** Since when a language switch has been waiting to be drawn (logged in the emulator check). */
+    private long switchSince;
+
+    void markSwitch(long since) {
+        switchSince = since;
+    }
+
     void setLanguages(List<String> on) {
         langs = on == null || on.isEmpty() ? java.util.Arrays.asList(Langs.ALL) : on;
         if (getWidth() > 0) layoutKeys(getWidth());
@@ -350,6 +357,12 @@ final class KeyboardView extends View {
         }
         if (activeKey != null && activeKey.type == Key.CHAR && !longFired && values != null && values.preview) {
             drawPreview(canvas, activeKey);
+        }
+        if (switchSince != 0) {
+            if (values != null && values.demo) {
+                Log.i("KedemTiming", "switch-to-draw ms=" + (android.os.SystemClock.uptimeMillis() - switchSince));
+            }
+            switchSince = 0;
         }
     }
 

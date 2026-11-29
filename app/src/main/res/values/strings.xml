@@ -3,4 +3,6 @@
     <string name="app_name">Qedem - ancient keyboard</string>
     <!-- %s: the language's standard name in the phone's language, e.g. "Phoenician" -->
     <string name="subtype_name" formatted="false">%s (Qedem)</string>
+    <!-- Standard names (Unicode CLDR) in other languages: values-*/strings.xml -->
+    <string name="subtype_phoenician">Phoenician (Qedem)</string>
 </resources>

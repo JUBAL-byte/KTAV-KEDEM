@@ -1,17 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Each language is its own input method subtype, as in other keyboards: the phone lists
-  "Phoenician (Qedem)" and "Ugaritic (Qedem)" separately, in its own language (%s is replaced by
-  the standard name of the subtype's language), and the globe key goes through them.
+  "פיניקית (קדם)" and "אוגריתית (קדם)" (in the phone's language) on separate lines.
+
+  The Phoenician keyboard writes Hebrew in the Phoenician (Paleo-Hebrew) script, so its language tag
+  is he-Phnx. On a phone in Hebrew, Android therefore turns it on by default, and with it every
+  subtype marked EnabledWhenDefaultIsNotAsciiCapable (Ugaritic): both are on from the start, and
+  either can be turned off. On Android 14+ the app turns both on itself (see Langs.enableAll).
 -->
 <input-method xmlns:android="http://schemas.android.com/apk/res/android"
     android:settingsActivity="app.jubal.ktavkedem.MainActivity"
     android:supportsSwitchingToNextInputMethod="true">
     <subtype
-        android:label="@string/subtype_name"
+        android:label="@string/subtype_phoenician"
         android:subtypeId="1363148801"
-        android:imeSubtypeLocale="phn"
-        android:languageTag="phn"
+        android:imeSubtypeLocale="iw"
+        android:languageTag="he-Phnx"
         android:imeSubtypeMode="keyboard"
         android:imeSubtypeExtraValue="QedemScript=paleo" />
     <subtype
@@ -20,5 +24,5 @@
         android:imeSubtypeLocale="uga"
         android:languageTag="uga"
         android:imeSubtypeMode="keyboard"
-        android:imeSubtypeExtraValue="QedemScript=ugaritic" />
+        android:imeSubtypeExtraValue="QedemScript=ugaritic,EnabledWhenDefaultIsNotAsciiCapable" />
 </input-method>

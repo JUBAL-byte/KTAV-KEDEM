@@ -20,6 +20,7 @@ final class Prefs {
     static final String HEIGHT = "height_v2";
     static final String DYNAMIC = "dynamic";          // wallpaper colours on Android 12+, as Gboard does
     static final String DEMO = "demo";
+    static final String ALL_LANGS_ON = "all_langs_on"; // Android 14+: every language was turned on once
     static final String DEMO_SCRIPT = "demo_script";  // emulator check: switch to this language once                // set only by the automatic emulator check
 
     static final String HINTS_LATIN = "latin";

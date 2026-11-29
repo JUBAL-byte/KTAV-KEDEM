@@ -241,9 +241,9 @@ public final class MainActivity extends Activity {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.setMargins(px(8), px(4), px(8), px(12));
         root.addView(manage, lp);
-        TextView note = text("כל שפה מופיעה בנפרד ברשימת שיטות ההזנה של הטלפון, כמו בשאר המקלדות: " + P() + ", " + U()
-                + ". הגלובוס עובר ביניהן ואל המקלדות האחרות, ולחיצה ארוכה עליו פותחת את הרשימה. "
-                + "בחלון של אנדרואיד מסמנים את השפות הרצויות (אם מופיע למעלה \"שפות המערכת\", מכבים אותו קודם).", 13, cMuted, false);
+        TextView note = text("כל השפות פועלות מההתחלה, וכל אחת מופיעה בנפרד ברשימת שיטות ההזנה של הטלפון: " + P() + ", " + U()
+                + ". הגלובוס עובר לשפה הבאה בטלפון, אחת אחרי השנייה, גם בשפות של המקלדות האחרות. "
+                + "כדי לכבות שפה: \"הוספה או הסרה של שפות\", מכבים למעלה את המתג של אנדרואיד (\"שפות המערכת\"), ומורידים את הסימון מהשפה.", 13, cMuted, false);
         note.setPadding(px(12), px(4), px(12), 0);
         root.addView(note);
     }
@@ -443,14 +443,7 @@ public final class MainActivity extends Activity {
         enabledStatus = text("", 14, cText, false);
         card.addView(enabledStatus, margins(0, 6, 0, 14));
 
-        card.addView(text("2. לבחור שפות", 16, cText, true));
-        card.addView(text("כדי ש" + P() + " ו" + U() + " יופיעו כל אחת בנפרד ברשימת המקלדות, כמו בשאר המקלדות: "
-                + "בחלון שייפתח מסמנים את שתיהן (אם מופיע למעלה \"שפות המערכת\", מכבים אותו קודם).", 14, cMuted, false));
-        card.addView(button("בחירת שפות", v -> openLanguageEnabler()), margins(0, 6, 0, 0));
-        List<String> onNow = Langs.enabled(this);
-        card.addView(text(onNow.size() == Langs.ALL.length ? "✅ שתי השפות נבחרו" : "⬜ נבחרו: " + onNow.size() + " מתוך " + Langs.ALL.length, 14, cText, false), margins(0, 6, 0, 14));
-
-        card.addView(text("3. לבחור בה", 16, cText, true));
+        card.addView(text("2. לבחור בה", 16, cText, true));
         card.addView(text("בחלון שייפתח, בוחרים \"Qedem\". חוזרים למקלדת הרגילה בכל רגע עם מקש הגלובוס שבמקלדת.", 14, cMuted, false));
         card.addView(button("בחירת מקלדת", v -> {
             InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
@@ -474,7 +467,7 @@ public final class MainActivity extends Activity {
                     + "באוגריתית מספרי היתדות שבתעודות המנהל, ובמקש " + Scripts.UGARITIC_NUMBER_WORDS[0]
                     + " מילות המספר, כי כך כתבו בדרך כלל מספרים (ʾaḥd = 1, ṯn = 2…).",
             LTR("=\\<") + " – הספרות הרגילות וסימנים נוספים.",
-            "הגלובוס – השפה או המקלדת הבאה ברשימה של הטלפון. לחיצה ארוכה על הגלובוס או על הרווח – רשימת שיטות ההזנה.",
+            "הגלובוס – השפה הבאה בטלפון, אחת אחרי השנייה (גם בשפות של המקלדות האחרות). לחיצה ארוכה על הגלובוס או על הרווח – רשימת שיטות ההזנה.",
             "ארבעת הריבועים בפס העליון פותחים את המסך הזה, והחץ למטה מסתיר את המקלדת. המראה, והמעבר בין בהיר לכהה, כמו ב-Gboard.",
             "שמות השפות מוצגים בשפת הטלפון, בשמות התקניים: בטלפון באנגלית למשל " + LTR("Phoenician (Qedem)") + ".",
         };

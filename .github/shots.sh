@@ -117,8 +117,8 @@ tap abc
 geom
 tap space
 
-# Ugaritic: the globe goes to the next language in the phone's list (our Ugaritic subtype)
-tap globe
+# Ugaritic: with its tab in the toolbar (Android is told too: it is our Ugaritic subtype)
+tap tab-ugaritic
 sleep 1
 adb shell dumpsys input_method | grep -i -E "mCurrentSubtype|mCurMethodId" > shots/subtype-after-globe.txt
 geom
@@ -199,7 +199,7 @@ adb shell ime set $IME
 demo paleo --ez dynamic false
 geom
 shot 40-small-paleo
-tap globe
+tap tab-ugaritic
 shot 41-small-ugaritic
 adb shell input keyevent KEYCODE_BACK
 adb shell am start -n $PKG/.MainActivity
@@ -214,14 +214,28 @@ demo paleo
 shot 37-only-phoenician
 enable_langs
 
-# After the last language, the globe goes on to the next keyboard (as in other keyboards)
+# The globe goes through every language on the phone in turn, as in other keyboards (Android's own
+# list: each press the next one; typing makes a language the latest). Type in Ugaritic, then in
+# Phoenician: the globe then goes Phoenician -> Ugaritic -> the next keyboard (English).
 adb shell ime set $IME
 demo ugaritic
 geom
-tap globe
-sleep 2
-adb shell settings get secure default_input_method > shots/globe-next-keyboard.txt
-shot 35-globe-to-next-keyboard
+tap cp1038C
+tap tab-paleo
+sleep 1
+geom
+tap cp10900
+: > shots/globe-sequence.txt
+for n in 1 2 3; do
+  tap globe
+  sleep 2
+  echo "press $n: $(adb shell settings get secure default_input_method | tr -d '\r') subtype=$(adb shell settings get secure selected_input_method_subtype | tr -d '\r')" >> shots/globe-sequence.txt
+  shot "35-globe-$n"
+  cur=$(adb shell settings get secure default_input_method | tr -d '\r')
+  [ "$cur" = "$IME" ] || break
+  geom
+done
+adb shell dumpsys input_method | grep -i -A12 "SwitchingController\|mUsageHistory" > shots/globe-rotation.txt
 adb shell ime set $IME
 
 # Size check: Gboard and this keyboard on several screen sizes, to compare key heights.
@@ -272,7 +286,15 @@ if adb root >/dev/null 2>&1; then
   adb shell start
   for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break; sleep 3; done
   sleep 8
+  # No language chosen by hand ("system languages", as after installing): on a phone in Hebrew both
+  # Phoenician and Ugaritic are on by themselves.
+  others=$(adb shell settings get secure enabled_input_methods | tr -d '\r' | tr ':' '\n' | grep -v "^$PKG/" | paste -sd: -)
+  adb shell "settings put secure enabled_input_methods '$IME${others:+:$others}'"
+  sleep 1
   adb shell ime set $IME
+  adb shell am start -n $PKG/.MainActivity --es page languages
+  shot 48-hebrew-languages-default 2
+  adb shell input keyevent KEYCODE_BACK
   demo paleo
   geom
   shot 49-hebrew-keyboard
@@ -282,5 +304,6 @@ if adb root >/dev/null 2>&1; then
 fi
 
 adb logcat -d -s KedemNames:I > shots/names.txt
+adb logcat -d -s KedemTiming:I > shots/timing.txt
 adb logcat -d -s AndroidRuntime:E > shots/crashes.txt
 exit 0
