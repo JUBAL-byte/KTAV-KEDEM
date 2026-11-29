@@ -181,7 +181,7 @@ public final class MainActivity extends Activity {
             mark.setText(Scripts.cp(0x10900));
             mark.setTypeface(Fonts.get(this, Fonts.PALEO));
             mark.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24);
-            mark.setTextColor(0xFF000000);
+            mark.setTextColor(0xFF1F5F82);
             mark.setGravity(Gravity.CENTER);
             mark.setBackground(rounded(0xFFFFFFFF, 10));
             mark.setElevation(px(2));
