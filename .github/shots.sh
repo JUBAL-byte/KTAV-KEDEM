@@ -207,6 +207,13 @@ shot 42-small-app 3
 adb shell wm size reset
 adb shell wm density reset
 
+# Only Phoenician turned on: one tab
+adb shell "settings put secure enabled_input_methods '$IME;1363148801:$(adb shell settings get secure enabled_input_methods | tr -d '\r' | tr ':' '\n' | grep -v "^$PKG/" | paste -sd: -)'"
+sleep 1
+demo paleo
+shot 37-only-phoenician
+enable_langs
+
 # After the last language, the globe goes on to the next keyboard (as in other keyboards)
 adb shell ime set $IME
 demo ugaritic
@@ -254,6 +261,25 @@ if [ -n "$GBOARD" ]; then
 fi
 adb shell ime set $IME; demo paleo; geom; cp shots/geom.txt shots/size-landscape-geom.txt; shot size-landscape-ours 1
 adb shell settings put system user_rotation 0
+
+# The input method list on a phone in Hebrew (best effort: needs a root emulator image)
+adb shell input keyevent KEYCODE_BACK
+if adb root >/dev/null 2>&1; then
+  sleep 3
+  adb wait-for-device
+  adb shell setprop persist.sys.locale he-IL
+  adb shell stop
+  adb shell start
+  for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break; sleep 3; done
+  sleep 8
+  adb shell ime set $IME
+  demo paleo
+  geom
+  shot 49-hebrew-keyboard
+  hold space 50-picker-hebrew
+  shot 51-picker-hebrew-open 1
+  adb shell input keyevent KEYCODE_BACK
+fi
 
 adb logcat -d -s KedemNames:I > shots/names.txt
 adb logcat -d -s AndroidRuntime:E > shots/crashes.txt

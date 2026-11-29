@@ -16,6 +16,7 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputMethodInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.view.inputmethod.InputMethodSubtype;
 
@@ -80,6 +81,7 @@ public final class KedemIme extends InputMethodService
             page = numbers ? Layouts.MORE : Layouts.LETTERS;
         }
         if (view != null) {
+            view.setLanguages(Langs.enabled(this));
             view.setEnterIcon(enterIconFor(info));
             view.configure(values, values.script, page);
         }
@@ -229,8 +231,75 @@ public final class KedemIme extends InputMethodService
         if (imm != null) imm.showInputMethodPicker();
     }
 
-    /** As in other keyboards: the next language in the phone's list (ours or another keyboard's). */
+    /**
+     * As in Android's own keyboard: the next of this keyboard's languages that are on, and after the
+     * last one the next keyboard in the phone's list (with its first language).
+     */
     private void globe() {
+        InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        InputMethodInfo me = Langs.info(this);
+        if (imm == null || me == null) {
+            nextKeyboard();
+            return;
+        }
+        java.util.List<String> mine = new java.util.ArrayList<>();
+        try {
+            for (InputMethodSubtype st : imm.getEnabledInputMethodSubtypeList(me, true)) {
+                String sc = Langs.scriptOf(st);
+                if (sc != null && !mine.contains(sc)) mine.add(sc);
+            }
+        } catch (RuntimeException ignored) {
+            // Treated as no languages: go to the next keyboard.
+        }
+        java.util.List<String> ordered = new java.util.ArrayList<>();
+        for (String id : Langs.ALL) if (mine.contains(id)) ordered.add(id);
+        int i = ordered.indexOf(values.script);
+        if (i >= 0 && i < ordered.size() - 1) {
+            onScript(ordered.get(i + 1));
+            return;
+        }
+        if (i < 0 && !ordered.isEmpty() && !ordered.get(0).equals(values.script)) {
+            onScript(ordered.get(0));
+            return;
+        }
+        switchToNextKeyboardApp(imm);
+    }
+
+    /** The keyboard after this one in the phone's list (skipping voice-only ones), at its first language. */
+    @SuppressWarnings("deprecation")
+    private void switchToNextKeyboardApp(InputMethodManager imm) {
+        try {
+            java.util.List<InputMethodInfo> all = imm.getEnabledInputMethodList();
+            String myId = Langs.imeId(this);
+            int me = -1;
+            for (int k = 0; k < all.size(); k++) if (myId.equals(all.get(k).getId())) me = k;
+            for (int step = 1; step < all.size(); step++) {
+                InputMethodInfo next = all.get(((me < 0 ? 0 : me) + step) % all.size());
+                if (myId.equals(next.getId())) continue;
+                java.util.List<InputMethodSubtype> subs = imm.getEnabledInputMethodSubtypeList(next, true);
+                InputMethodSubtype first = null;
+                boolean onlyAuxiliary = !subs.isEmpty();
+                for (InputMethodSubtype st : subs) {
+                    if (!st.isAuxiliary()) {
+                        onlyAuxiliary = false;
+                        if (first == null) first = st;
+                    }
+                }
+                if (onlyAuxiliary) continue;
+                if (Build.VERSION.SDK_INT >= 28) {
+                    if (first != null) switchInputMethod(next.getId(), first);
+                    else switchInputMethod(next.getId());
+                } else {
+                    IBinder token = windowToken();
+                    if (token == null) break;
+                    if (first != null) imm.setInputMethodAndSubtype(token, next.getId(), first);
+                    else imm.setInputMethod(token, next.getId());
+                }
+                return;
+            }
+        } catch (RuntimeException ignored) {
+            // Fall back to Android's own switching below.
+        }
         nextKeyboard();
     }
 

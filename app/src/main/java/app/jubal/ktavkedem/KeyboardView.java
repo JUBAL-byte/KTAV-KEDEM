@@ -70,6 +70,8 @@ final class KeyboardView extends View {
     private String script = Scripts.PALEO;
     private int page = Layouts.LETTERS;
     private int enterIcon = ENTER_RETURN;
+    /** The languages turned on in the phone's settings: only these get a tab. */
+    private List<String> langs = java.util.Arrays.asList(Langs.ALL);
 
     private float rowH;
     private float stripH;
@@ -126,6 +128,12 @@ final class KeyboardView extends View {
         computeSizes();
         if (getWidth() > 0) layoutKeys(getWidth());
         requestLayout();
+        invalidate();
+    }
+
+    void setLanguages(List<String> on) {
+        langs = on == null || on.isEmpty() ? java.util.Arrays.asList(Langs.ALL) : on;
+        if (getWidth() > 0) layoutKeys(getWidth());
         invalidate();
     }
 
@@ -296,8 +304,15 @@ final class KeyboardView extends View {
             }
         }
         zones[ZONE_SETTINGS].set(0, 0, w * 0.13f, stripH);
-        zones[ZONE_UGARITIC].set(w * 0.13f, 0, w * 0.5f, stripH);
-        zones[ZONE_PALEO].set(w * 0.5f, 0, w * 0.87f, stripH);
+        if (langs.size() == 1) {
+            // One language on: one tab, in the middle.
+            boolean paleoOnly = Scripts.PALEO.equals(langs.get(0));
+            zones[paleoOnly ? ZONE_PALEO : ZONE_UGARITIC].set(w * 0.3f, 0, w * 0.7f, stripH);
+            zones[paleoOnly ? ZONE_UGARITIC : ZONE_PALEO].setEmpty();
+        } else {
+            zones[ZONE_UGARITIC].set(w * 0.13f, 0, w * 0.5f, stripH);
+            zones[ZONE_PALEO].set(w * 0.5f, 0, w * 0.87f, stripH);
+        }
         zones[ZONE_HIDE].set(w * 0.87f, 0, w, stripH);
     }
 
@@ -340,8 +355,12 @@ final class KeyboardView extends View {
 
     private void drawStrip(Canvas canvas) {
         boolean paleo = !Scripts.UGARITIC.equals(script);
-        drawTab(canvas, zones[ZONE_PALEO], paleo, Scripts.cp(0x10900), Fonts.PALEO, Langs.base(getContext(), Scripts.PALEO));
-        drawTab(canvas, zones[ZONE_UGARITIC], !paleo, Scripts.cp(0x10380), Fonts.UGARITIC, Langs.base(getContext(), Scripts.UGARITIC));
+        if (!zones[ZONE_PALEO].isEmpty()) {
+            drawTab(canvas, zones[ZONE_PALEO], paleo, Scripts.cp(0x10900), Fonts.PALEO, Langs.base(getContext(), Scripts.PALEO));
+        }
+        if (!zones[ZONE_UGARITIC].isEmpty()) {
+            drawTab(canvas, zones[ZONE_UGARITIC], !paleo, Scripts.cp(0x10380), Fonts.UGARITIC, Langs.base(getContext(), Scripts.UGARITIC));
+        }
 
         float s = stripH * 0.62f;
         // Left: four rounded squares (like Gboard's menu button) — opens the settings.
@@ -707,7 +726,7 @@ final class KeyboardView extends View {
 
     private int zoneAt(float x) {
         for (int i = 0; i < zones.length; i++) {
-            if (x >= zones[i].left && x < zones[i].right) return i;
+            if (!zones[i].isEmpty() && x >= zones[i].left && x < zones[i].right) return i;
         }
         return ZONE_NONE;
     }
