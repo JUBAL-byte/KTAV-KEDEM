@@ -69,7 +69,8 @@ enable_langs() {
   local cur
   cur=$(adb shell settings get secure enabled_input_methods | tr -d '\r')
   cur=$(echo "$cur" | tr ':' '\n' | grep -v "^$PKG/" | paste -sd: -)
-  adb shell settings put secure enabled_input_methods "$IME;1363148801;1363148802${cur:+:$cur}"
+  # Quoted for the phone's shell too: ";" separates the subtypes in this setting.
+  adb shell "settings put secure enabled_input_methods '$IME;1363148801;1363148802${cur:+:$cur}'"
   sleep 1
 }
 enable_langs
