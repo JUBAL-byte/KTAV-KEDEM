@@ -1,16 +1,20 @@
 package app.jubal.ktavkedem;
 
+import android.content.ComponentName;
 import android.content.Context;
 import android.icu.text.DisplayContext;
 import android.icu.text.LocaleDisplayNames;
 import android.icu.util.ULocale;
+import android.view.inputmethod.InputMethodInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.view.inputmethod.InputMethodSubtype;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
 /**
- * The keyboard's languages, each a separate keyboard as in Gboard, and their names in the phone's
+ * The keyboard's languages, each its own input method subtype as in other keyboards, and their names in the phone's
  * language. The names are the standard ones from Unicode's CLDR (built into Android), so a phone in
  * English shows "Phoenician (Qedem)", in Hebrew "פיניקית (קדם)", in Russian "Финикийский (Qedem)".
  */
@@ -67,23 +71,66 @@ final class Langs {
         return Scripts.UGARITIC.equals(id) ? Fonts.UGARITIC : Fonts.PALEO;
     }
 
-    /** The languages turned on in the settings, in globe order (never empty). */
-    static List<String> enabled(String csv) {
-        List<String> out = new ArrayList<>();
-        for (String id : ALL) {
-            if (csv == null || ("," + csv + ",").contains("," + id + ",")) out.add(id);
-        }
-        if (out.isEmpty()) out.add(ALL[0]);
-        return out;
+    /** Our keyboard's id, as the system knows it ("app.jubal.ktavkedem/.KedemIme"). */
+    static String imeId(Context c) {
+        return new ComponentName(c, KedemIme.class).flattenToShortString();
     }
 
-    static String join(List<String> ids) {
-        StringBuilder b = new StringBuilder();
-        for (String id : ids) {
-            if (b.length() > 0) b.append(',');
-            b.append(id);
+    /** Which language a subtype of this keyboard is, or null. */
+    static String scriptOf(InputMethodSubtype s) {
+        if (s == null) return null;
+        String extra = s.getExtraValue();
+        if (extra != null && extra.contains("QedemScript=" + Scripts.UGARITIC)) return Scripts.UGARITIC;
+        if (extra != null && extra.contains("QedemScript=" + Scripts.PALEO)) return Scripts.PALEO;
+        String l = s.getLocale();
+        if ("uga".equals(l)) return Scripts.UGARITIC;
+        if ("phn".equals(l)) return Scripts.PALEO;
+        return null;
+    }
+
+    /** This keyboard's subtype for a language. */
+    static InputMethodSubtype subtypeFor(Context c, String id) {
+        InputMethodInfo info = info(c);
+        if (info == null) return null;
+        for (int i = 0; i < info.getSubtypeCount(); i++) {
+            InputMethodSubtype s = info.getSubtypeAt(i);
+            if (id.equals(scriptOf(s))) return s;
         }
-        return b.toString();
+        return null;
+    }
+
+    /** The languages turned on in the phone's settings (as for any keyboard), in our order. */
+    static List<String> enabled(Context c) {
+        List<String> on = new ArrayList<>();
+        try {
+            InputMethodManager imm = (InputMethodManager) c.getSystemService(Context.INPUT_METHOD_SERVICE);
+            String id = imeId(c);
+            for (InputMethodInfo info : imm.getEnabledInputMethodList()) {
+                if (!id.equals(info.getId())) continue;
+                for (InputMethodSubtype s : imm.getEnabledInputMethodSubtypeList(info, true)) {
+                    String sc = scriptOf(s);
+                    if (sc != null && !on.contains(sc)) on.add(sc);
+                }
+            }
+        } catch (RuntimeException ignored) {
+            // Shown as "none" below.
+        }
+        List<String> ordered = new ArrayList<>();
+        for (String x : ALL) if (on.contains(x)) ordered.add(x);
+        return ordered;
+    }
+
+    static InputMethodInfo info(Context c) {
+        try {
+            InputMethodManager imm = (InputMethodManager) c.getSystemService(Context.INPUT_METHOD_SERVICE);
+            String id = imeId(c);
+            for (InputMethodInfo info : imm.getInputMethodList()) {
+                if (id.equals(info.getId())) return info;
+            }
+        } catch (RuntimeException ignored) {
+            // Not found.
+        }
+        return null;
     }
 
     private static Locale locale(Context c) {

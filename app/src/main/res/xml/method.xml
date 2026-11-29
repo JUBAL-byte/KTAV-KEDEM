@@ -1,4 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Each language is its own input method subtype, as in other keyboards: the phone lists
+  "Phoenician (Qedem)" and "Ugaritic (Qedem)" separately, in its own language (%s is replaced by
+  the standard name of the subtype's language), and the globe key goes through them.
+-->
 <input-method xmlns:android="http://schemas.android.com/apk/res/android"
     android:settingsActivity="app.jubal.ktavkedem.MainActivity"
-    android:supportsSwitchingToNextInputMethod="true" />
+    android:supportsSwitchingToNextInputMethod="true">
+    <subtype
+        android:label="@string/subtype_name"
+        android:subtypeId="1363148801"
+        android:imeSubtypeLocale="phn"
+        android:languageTag="phn"
+        android:imeSubtypeMode="keyboard"
+        android:imeSubtypeExtraValue="QedemScript=paleo" />
+    <subtype
+        android:label="@string/subtype_name"
+        android:subtypeId="1363148802"
+        android:imeSubtypeLocale="uga"
+        android:languageTag="uga"
+        android:imeSubtypeMode="keyboard"
+        android:imeSubtypeExtraValue="QedemScript=ugaritic" />
+</input-method>

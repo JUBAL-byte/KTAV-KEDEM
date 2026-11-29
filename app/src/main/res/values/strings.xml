@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Qedem - ancient keyboard</string>
+    <!-- %s: the language's standard name in the phone's language, e.g. "Phoenician" -->
+    <string name="subtype_name" formatted="false">%s (Qedem)</string>
 </resources>

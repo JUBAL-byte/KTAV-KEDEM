@@ -17,6 +17,7 @@ import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.view.inputmethod.InputMethodManager;
+import android.view.inputmethod.InputMethodSubtype;
 
 /** The keyboard service that Android talks to. */
 public final class KedemIme extends InputMethodService
@@ -28,6 +29,8 @@ public final class KedemIme extends InputMethodService
     private Vibrator vibrator;
     private AudioManager audio;
     private int page = Layouts.LETTERS;
+    /** The last subtype the system gave us, to notice when the globe or the picker changes it. */
+    private int lastSubtypeHash;
 
     @Override public void onCreate() {
         super.onCreate();
@@ -63,6 +66,13 @@ public final class KedemIme extends InputMethodService
     @Override public void onStartInputView(EditorInfo info, boolean restarting) {
         super.onStartInputView(info, restarting);
         values = Prefs.load(sp);
+        followSystemSubtype();
+        String demo = sp.getString(Prefs.DEMO_SCRIPT, null);
+        if (demo != null) {
+            sp.edit().remove(Prefs.DEMO_SCRIPT).apply();
+            onScript(demo);
+            values = Prefs.load(sp);
+        }
         if (!restarting) {
             int cls = info.inputType & InputType.TYPE_MASK_CLASS;
             boolean numbers = cls == InputType.TYPE_CLASS_NUMBER || cls == InputType.TYPE_CLASS_PHONE
@@ -74,6 +84,34 @@ public final class KedemIme extends InputMethodService
             view.configure(values, values.script, page);
         }
         tintNavigationBar();
+    }
+
+    /** The language chosen in the phone's keyboard list (or with the globe) becomes the keyboard's. */
+    @Override protected void onCurrentInputMethodSubtypeChanged(InputMethodSubtype subtype) {
+        super.onCurrentInputMethodSubtypeChanged(subtype);
+        lastSubtypeHash = subtype == null ? 0 : subtype.hashCode();
+        String sc = Langs.scriptOf(subtype);
+        if (sc != null && !sc.equals(values.script)) {
+            page = Layouts.LETTERS;
+            sp.edit().putString(Prefs.SCRIPT, sc).apply();
+        }
+    }
+
+    private void followSystemSubtype() {
+        try {
+            InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+            InputMethodSubtype current = imm == null ? null : imm.getCurrentInputMethodSubtype();
+            if (current == null || current.hashCode() == lastSubtypeHash) return;
+            lastSubtypeHash = current.hashCode();
+            String sc = Langs.scriptOf(current);
+            if (sc != null && !sc.equals(values.script)) {
+                values.script = sc;
+                page = Layouts.LETTERS;
+                sp.edit().putString(Prefs.SCRIPT, sc).apply();
+            }
+        } catch (RuntimeException ignored) {
+            // Keep the keyboard's own choice.
+        }
     }
 
     @Override public void onSharedPreferenceChanged(SharedPreferences p, String key) {
@@ -150,12 +188,27 @@ public final class KedemIme extends InputMethodService
         }
     }
 
+    /** A tab in the toolbar: show that language now, and tell the system (as its subtype). */
+    @SuppressWarnings("deprecation")
     @Override public void onScript(String script) {
         page = Layouts.LETTERS;
         if (script.equals(values.script)) {
             if (view != null) view.configure(values, script, page);
         } else {
             sp.edit().putString(Prefs.SCRIPT, script).apply();
+        }
+        InputMethodSubtype target = Langs.subtypeFor(this, script);
+        if (target == null) return;
+        try {
+            if (Build.VERSION.SDK_INT >= 28) {
+                switchInputMethod(Langs.imeId(this), target);
+            } else {
+                InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+                IBinder token = windowToken();
+                if (imm != null && token != null) imm.setInputMethodAndSubtype(token, Langs.imeId(this), target);
+            }
+        } catch (RuntimeException ignored) {
+            // The keyboard already shows the language; the system's record is a nicety.
         }
     }
 
@@ -176,17 +229,9 @@ public final class KedemIme extends InputMethodService
         if (imm != null) imm.showInputMethodPicker();
     }
 
-    /** Like Gboard's language key: the next script, and after the last one the next keyboard. */
+    /** As in other keyboards: the next language in the phone's list (ours or another keyboard's). */
     private void globe() {
-        java.util.List<String> langs = values.langs;
-        int i = langs.indexOf(values.script);
-        if (i >= 0 && i < langs.size() - 1) {
-            onScript(langs.get(i + 1));
-        } else {
-            // After the last language: the next keyboard. Next time, this one starts from its first language.
-            if (!langs.get(0).equals(values.script)) sp.edit().putString(Prefs.SCRIPT, langs.get(0)).apply();
-            nextKeyboard();
-        }
+        nextKeyboard();
     }
 
     private void setPage(int p) {

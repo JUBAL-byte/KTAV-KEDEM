@@ -64,7 +64,17 @@ for i in $(seq 1 10); do
   [ "$cur" = "$IME" ] && break
   sleep 3
 done
+# Turn on both languages (input method subtypes), as a user does in Android's language screen.
+enable_langs() {
+  local cur
+  cur=$(adb shell settings get secure enabled_input_methods | tr -d '\r')
+  cur=$(echo "$cur" | tr ':' '\n' | grep -v "^$PKG/" | paste -sd: -)
+  adb shell settings put secure enabled_input_methods "$IME;1363148801;1363148802${cur:+:$cur}"
+  sleep 1
+}
+enable_langs
 adb shell ime list -s > shots/ime.txt
+adb shell settings get secure enabled_input_methods >> shots/ime.txt
 adb shell settings get secure default_input_method >> shots/ime.txt
 
 # The app's screens
@@ -106,8 +116,10 @@ tap abc
 geom
 tap space
 
-# Ugaritic: the globe goes to the next language
+# Ugaritic: the globe goes to the next language in the phone's list (our Ugaritic subtype)
 tap globe
+sleep 1
+adb shell dumpsys input_method | grep -i -E "mCurrentSubtype|mCurMethodId" > shots/subtype-after-globe.txt
 geom
 shot 20-ugaritic
 for k in cp1038C cp1038D cp1038E; do tap $k; done
@@ -131,24 +143,23 @@ shot 26-ugaritic-more
 tap abc
 geom
 
-# The language list: long-press on the globe, then pick Phoenician from it
-hold globe 27-language-menu
-geom
-shot 28-language-menu-open 0.5
-tap menu-paleo
-geom
-shot 29-after-menu
-tap lang
-geom
-shot 29b-menu-from-toolbar 0.5
-tap menu-ugaritic
-geom
-tap lang
-geom
-tap menu-settings
-shot 29c-language-settings-from-keyboard 2
 geom
 dump ui-4-numbers
+
+# The tabs, as before
+tap tab-paleo
+geom
+shot 27-tab-paleo
+tap tab-ugaritic
+geom
+shot 28-tab-ugaritic
+adb shell dumpsys input_method | grep -i -E "mCurrentSubtype" > shots/subtype-after-tab.txt
+
+# Android's list of input methods (long-press on the space bar): each language on its own line
+hold space 29-system-picker
+shot 29b-system-picker-open 1
+adb shell input keyevent KEYCODE_BACK
+sleep 1
 
 # Gboard's classic colours (phones before Android 12), light
 demo paleo --ez dynamic false
@@ -161,9 +172,7 @@ sleep 2
 demo ugaritic
 geom
 shot 30-dark-ugaritic
-tap lang
-geom
-tap menu-paleo
+tap tab-paleo
 shot 31-dark-paleo
 demo paleo --ez dynamic false
 shot 33-classic-dark-paleo
@@ -184,6 +193,7 @@ adb shell wm density 320
 sleep 3
 adb shell am force-stop $PKG
 adb shell ime enable $IME
+enable_langs
 adb shell ime set $IME
 demo paleo --ez dynamic false
 geom
@@ -196,7 +206,8 @@ shot 42-small-app 3
 adb shell wm size reset
 adb shell wm density reset
 
-# After the last language, the globe goes on to the next keyboard (as in Gboard)
+# After the last language, the globe goes on to the next keyboard (as in other keyboards)
+adb shell ime set $IME
 demo ugaritic
 geom
 tap globe

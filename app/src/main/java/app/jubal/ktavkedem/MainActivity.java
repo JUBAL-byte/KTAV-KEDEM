@@ -97,7 +97,7 @@ public final class MainActivity extends Activity {
         super.onResume();
         // Once the keyboard is on and picked, the setup steps leave the main page.
         boolean ready = isReady();
-        if (ready != lastReady && "home".equals(page)) showPage("home");
+        if ("languages".equals(page) || ("home".equals(page) && (ready != lastReady || !ready))) showPage(page);
         lastReady = ready;
         refreshStatus();
     }
@@ -125,9 +125,6 @@ public final class MainActivity extends Activity {
         } else if ("languages".equals(p)) {
             appBar("שפות", true);
             buildLanguages(root);
-        } else if ("add".equals(p)) {
-            appBar("הוספת מקלדת", true);
-            buildAddLanguage(root);
         } else if (p.startsWith("lang:")) {
             String id = p.substring(5);
             appBar(Langs.name(this, id), true);
@@ -160,7 +157,7 @@ public final class MainActivity extends Activity {
     }
 
     private static String parentOf(String p) {
-        return p.startsWith("lang:") || "add".equals(p) ? "languages" : "home";
+        return p.startsWith("lang:") ? "languages" : "home";
     }
 
     /** The bar at the top: a back arrow on the sub-pages, and the page's title. */
@@ -214,13 +211,13 @@ public final class MainActivity extends Activity {
     /** Gboard's main settings list. */
     private void buildHomeList(LinearLayout root) {
         LinearLayout g = group(root);
-        List<String> on = Langs.enabled(sp.getString(Prefs.LANGS, null));
+        List<String> on = Langs.enabled(this);
         StringBuilder names = new StringBuilder();
         for (String id : on) {
             if (names.length() > 0) names.append(", ");
             names.append(Langs.name(this, id));
         }
-        g.addView(navRow(Icon.LANGUAGES, "שפות", names.toString(), () -> showPage("languages")));
+        g.addView(navRow(Icon.LANGUAGES, "שפות", names.length() > 0 ? names.toString() : "עוד לא נבחרו", () -> showPage("languages")));
         g.addView(navRow(Icon.PREFERENCES, "העדפות", "צליל, רטט, הגדלת האות, גובה המקלדת", () -> showPage("prefs")));
         g.addView(navRow(Icon.THEME, "ערכת נושא", "בהיר וכהה לפי הטלפון, צבעים כמו ב-Gboard", () -> showPage("theme")));
         LinearLayout g2 = group(root);
@@ -231,44 +228,35 @@ public final class MainActivity extends Activity {
         g3.addView(navRow(Icon.ABOUT, "אודות", "גרסה " + versionName(), () -> showPage("about")));
     }
 
-    /** Like Gboard's Languages page: the keyboards that are on, and "Add keyboard". */
+    /**
+     * Like other keyboards: each language is its own entry in the phone's list of input methods,
+     * turned on or off in Android's own language screen for this keyboard.
+     */
     private void buildLanguages(LinearLayout root) {
-        List<String> on = Langs.enabled(sp.getString(Prefs.LANGS, null));
+        List<String> on = Langs.enabled(this);
         LinearLayout g = group(root);
-        for (String id : on) {
-            View row = languageRow(id, on.size() > 1 ? () -> {
-                List<String> left = new ArrayList<>(on);
-                left.remove(id);
-                sp.edit().putString(Prefs.LANGS, Langs.join(left)).apply();
-                showPage("languages");
-            } : null, () -> showPage("lang:" + id));
-            g.addView(row);
-        }
-        if (on.size() < Langs.ALL.length) {
-            Button add = button("הוספת מקלדת", v -> showPage("add"));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.setMargins(px(8), px(4), px(8), px(12));
-            root.addView(add, lp);
-        }
-        TextView note = text("הגלובוס שבמקלדת עובר בין השפות האלה לפי הסדר, ואחרי האחרונה – למקלדת הבאה בטלפון. "
-                + "לחיצה ארוכה על הגלובוס פותחת את הרשימה.", 13, cMuted, false);
+        if (on.isEmpty()) g.addView(infoRow("עוד לא נבחרו שפות. מפעילים את המקלדת במסך הראשי, ואז בוחרים כאן שפות."));
+        for (String id : on) g.addView(languageRow(id, null, () -> showPage("lang:" + id)));
+        Button manage = button("הוספה או הסרה של שפות", v -> openLanguageEnabler());
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(px(8), px(4), px(8), px(12));
+        root.addView(manage, lp);
+        TextView note = text("כל שפה מופיעה בנפרד ברשימת שיטות ההזנה של הטלפון, כמו בשאר המקלדות: " + P() + ", " + U()
+                + ". הגלובוס עובר ביניהן ואל המקלדות האחרות, ולחיצה ארוכה עליו פותחת את הרשימה. "
+                + "בחלון של אנדרואיד מסמנים את השפות הרצויות (אם מופיע למעלה \"שפות המערכת\", מכבים אותו קודם).", 13, cMuted, false);
         note.setPadding(px(12), px(4), px(12), 0);
         root.addView(note);
     }
 
-    private void buildAddLanguage(LinearLayout root) {
-        List<String> on = Langs.enabled(sp.getString(Prefs.LANGS, null));
-        LinearLayout g = group(root);
-        for (String id : Langs.ALL) {
-            if (on.contains(id)) continue;
-            g.addView(languageRow(id, null, () -> {
-                List<String> ids = new ArrayList<>(on);
-                ids.add(id);
-                List<String> ordered = new ArrayList<>();
-                for (String x : Langs.ALL) if (ids.contains(x)) ordered.add(x);
-                sp.edit().putString(Prefs.LANGS, Langs.join(ordered)).apply();
-                showPage("languages");
-            }));
+    /** Android's own screen for choosing this keyboard's languages, as for any keyboard. */
+    private void openLanguageEnabler() {
+        try {
+            InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+            imm.showInputMethodAndSubtypeEnabler(Langs.imeId(this));
+        } catch (RuntimeException e) {
+            Intent i = new Intent(Settings.ACTION_INPUT_METHOD_SUBTYPE_SETTINGS);
+            i.putExtra(Settings.EXTRA_INPUT_METHOD_ID, Langs.imeId(this));
+            openSafely(i);
         }
     }
 
@@ -455,7 +443,14 @@ public final class MainActivity extends Activity {
         enabledStatus = text("", 14, cText, false);
         card.addView(enabledStatus, margins(0, 6, 0, 14));
 
-        card.addView(text("2. לבחור בה", 16, cText, true));
+        card.addView(text("2. לבחור שפות", 16, cText, true));
+        card.addView(text("כדי ש" + P() + " ו" + U() + " יופיעו כל אחת בנפרד ברשימת המקלדות, כמו בשאר המקלדות: "
+                + "בחלון שייפתח מסמנים את שתיהן (אם מופיע למעלה \"שפות המערכת\", מכבים אותו קודם).", 14, cMuted, false));
+        card.addView(button("בחירת שפות", v -> openLanguageEnabler()), margins(0, 6, 0, 0));
+        List<String> onNow = Langs.enabled(this);
+        card.addView(text(onNow.size() == Langs.ALL.length ? "✅ שתי השפות נבחרו" : "⬜ נבחרו: " + onNow.size() + " מתוך " + Langs.ALL.length, 14, cText, false), margins(0, 6, 0, 14));
+
+        card.addView(text("3. לבחור בה", 16, cText, true));
         card.addView(text("בחלון שייפתח, בוחרים \"Qedem\". חוזרים למקלדת הרגילה בכל רגע עם מקש הגלובוס שבמקלדת.", 14, cMuted, false));
         card.addView(button("בחירת מקלדת", v -> {
             InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
@@ -471,7 +466,7 @@ public final class MainActivity extends Activity {
         String sep1 = Scripts.cp(Scripts.PALEO_WORD_SEPARATOR);
         String sep2 = Scripts.cp(Scripts.UGARITIC_WORD_DIVIDER);
         String[] lines = {
-            "כל שפה היא מקלדת נפרדת, כמו ב-Gboard: " + P() + " ו" + U() + ". המראה, והמעבר בין בהיר לכהה, כמו ב-Gboard.",
+            "כל שפה היא שיטת הזנה נפרדת ברשימה של הטלפון, כמו בשאר המקלדות: " + P() + " ו" + U() + ". בפס העליון של המקלדת עוברים ביניהן בנגיעה.",
             P() + " מסודרת כמו המקלדת העברית, בלי האותיות הסופיות (ך ם ן ף ץ), כי בכתב הפיניקי אין סופיות.",
             U() + " מסודרת לפי סדר האלף-בית האוגריתי (ʾa b g ḫ d…): 11 אותיות בשורה הראשונה והשנייה ו-8 בשלישית.",
             "המקש " + sep1 + " / " + sep2 + " הוא מפריד מילים, כמו בכתובות העתיקות.",
@@ -479,8 +474,8 @@ public final class MainActivity extends Activity {
                     + "באוגריתית מספרי היתדות שבתעודות המנהל, ובמקש " + Scripts.UGARITIC_NUMBER_WORDS[0]
                     + " מילות המספר, כי כך כתבו בדרך כלל מספרים (ʾaḥd = 1, ṯn = 2…).",
             LTR("=\\<") + " – הספרות הרגילות וסימנים נוספים.",
-            "הגלובוס – כמו ב-Gboard: מעבר לשפה הבאה, ואחרי האחרונה למקלדת הבאה. לחיצה ארוכה על הגלובוס, או נגיעה בשם השפה בפס העליון, פותחת את רשימת השפות.",
-            "לחיצה ארוכה על הרווח – בחירת מקלדת אחרת. ארבעת הריבועים בפס העליון פותחים את המסך הזה, והחץ למטה מסתיר את המקלדת.",
+            "הגלובוס – השפה או המקלדת הבאה ברשימה של הטלפון. לחיצה ארוכה על הגלובוס או על הרווח – רשימת שיטות ההזנה.",
+            "ארבעת הריבועים בפס העליון פותחים את המסך הזה, והחץ למטה מסתיר את המקלדת. המראה, והמעבר בין בהיר לכהה, כמו ב-Gboard.",
             "שמות השפות מוצגים בשפת הטלפון, בשמות התקניים: בטלפון באנגלית למשל " + LTR("Phoenician (Qedem)") + ".",
         };
         for (String l : lines) {
@@ -629,8 +624,7 @@ public final class MainActivity extends Activity {
         SharedPreferences.Editor e = sp.edit().putBoolean(Prefs.DEMO, true);
         String script = intent.getStringExtra("script");
         if (script != null) e.putString(Prefs.SCRIPT, script);
-        String langs = intent.getStringExtra("langs");
-        if (langs != null) e.putString(Prefs.LANGS, langs);
+        if (script != null) e.putString(Prefs.DEMO_SCRIPT, script);
         if (intent.hasExtra("dynamic")) e.putBoolean(Prefs.DYNAMIC, intent.getBooleanExtra("dynamic", true));
         e.apply();
         for (String tag : new String[]{"en", "he", "ru", "ar", "de", "fr", "es"}) {
