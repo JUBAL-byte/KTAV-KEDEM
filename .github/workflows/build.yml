@@ -89,7 +89,7 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk "$APK"
           gh release create "v${{ github.run_number }}" "$APK" \
             --target "${{ github.sha }}" \
-            --title "Qedem ${{ github.run_number }}" \
+            --title "Qedem - ancient keyboard ${{ github.run_number }}" \
             --notes "Qedem – מקלדת לפיניקית (קדם) ולאוגריתית (קדם). מורידים את $APK לטלפון ומתקינים (גם מעל גרסה קודמת)." \
             --latest
 

@@ -118,7 +118,7 @@ public final class MainActivity extends Activity {
         enabledStatus = null;
         selectedStatus = null;
         if ("home".equals(p)) {
-            appBar("Qedem", false);
+            appBar(getString(R.string.app_name), false);
             if (!isReady()) buildSetup(root);
             buildTry(root);
             buildHomeList(root);
@@ -181,15 +181,15 @@ public final class MainActivity extends Activity {
             mark.setText(Scripts.cp(0x10900));
             mark.setTypeface(Fonts.get(this, Fonts.PALEO));
             mark.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24);
-            mark.setTextColor(0xFF263238);
+            mark.setTextColor(0xFF000000);
             mark.setGravity(Gravity.CENTER);
-            mark.setBackground(rounded(0xFFEEF1F4, 10));
+            mark.setBackground(rounded(0xFFFFFFFF, 10));
             mark.setElevation(px(2));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(px(40), px(40));
             lp.setMargins(px(4), 0, px(4), 0);
             bar.addView(mark, lp);
         }
-        TextView t = text(title, back ? 22 : 26, cText, false);
+        TextView t = text(title, 22, cText, false);
         t.setPadding(px(12), 0, px(12), 0);
         bar.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         root.addView(bar, margins(0, 0, 0, 8));
