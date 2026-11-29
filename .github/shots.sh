@@ -73,10 +73,13 @@ adb shell am start -n $PKG/.MainActivity
 sleep 3
 clear_dialogs
 shot 01-app 1
-for i in 2 3 4 5 6; do
-  adb shell input swipe 540 1900 540 700 400
-  shot 0$i-app 1
+# The settings pages, as in Gboard
+for pg in languages prefs theme lang:paleo lang:ugaritic letters numbers help about; do
+  adb shell am start -n $PKG/.MainActivity --es page "$pg"
+  shot "02-page-${pg/:/-}" 1.5
 done
+adb shell input keyevent KEYCODE_BACK
+shot 02-page-back-to-home 1
 
 # Paleo-Hebrew: type שלום·עליכם
 adb logcat -c
@@ -140,6 +143,10 @@ geom
 shot 29b-menu-from-toolbar 0.5
 tap menu-ugaritic
 geom
+tap lang
+geom
+tap menu-settings
+shot 29c-language-settings-from-keyboard 2
 geom
 dump ui-4-numbers
 
@@ -164,6 +171,10 @@ demo paleo --ez dynamic true
 adb shell input keyevent KEYCODE_BACK
 adb shell am start -n $PKG/.MainActivity
 shot 32-dark-app 3
+adb shell am start -n $PKG/.MainActivity --es page languages
+shot 32b-dark-languages 1.5
+adb shell am start -n $PKG/.MainActivity --es page prefs
+shot 32c-dark-prefs 1.5
 adb shell cmd uimode night no
 sleep 2
 

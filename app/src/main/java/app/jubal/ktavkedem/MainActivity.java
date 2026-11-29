@@ -32,7 +32,11 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Setup (turn the keyboard on and pick it), a place to try it, the letter tables and settings. */
+/**
+ * Settings, laid out like Gboard's: a main list (Languages, Preferences, Theme, …) whose items open
+ * their own pages, with a back arrow. Until the keyboard is turned on and picked, the main page
+ * starts with the two setup steps. There is always a field to try the keyboard.
+ */
 public final class MainActivity extends Activity {
 
     private SharedPreferences sp;
@@ -41,6 +45,9 @@ public final class MainActivity extends Activity {
     private int cBg, cCard, cText, cMuted, cAccent, cAccentText, cField;
 
     private ScrollView scroll;
+    private LinearLayout root;
+    private String page = "home";
+    private boolean lastReady;
     private LinearLayout tryCard;
     private EditText tryField;
     private TextView enabledStatus;
@@ -64,34 +71,369 @@ public final class MainActivity extends Activity {
         scroll = new ScrollView(this);
         scroll.setBackgroundColor(cBg);
         scroll.setFillViewport(true);
-        LinearLayout root = new LinearLayout(this);
+        root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        root.setPadding(px(16), px(20), px(16), px(28));
+        root.setPadding(px(12), px(8), px(12), px(28));
         scroll.addView(root, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         setContentView(scroll);
 
-        buildHeader(root);
-        buildSetup(root);
-        buildHowTo(root);
-        buildDisplayCheck(root);
-        buildTables(root);
-        buildNumbers(root);
-        buildSettings(root);
-        buildAbout(root);
-
+        lastReady = isReady();
+        String first = getIntent().getStringExtra("page");
+        showPage(first != null ? first : "home");
         handleDemo(getIntent());
     }
 
     @Override protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
+        String p = intent.getStringExtra("page");
+        if (p != null) showPage(p);
+        else if (intent.getBooleanExtra("demo", false)) showPage("home");
         handleDemo(intent);
     }
 
     @Override protected void onResume() {
         super.onResume();
+        // Once the keyboard is on and picked, the setup steps leave the main page.
+        boolean ready = isReady();
+        if (ready != lastReady && "home".equals(page)) showPage("home");
+        lastReady = ready;
         refreshStatus();
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override public void onBackPressed() {
+        if ("home".equals(page)) super.onBackPressed();
+        else showPage(parentOf(page));
+    }
+
+    // ---------------------------------------------------------------- pages
+
+    private void showPage(String p) {
+        page = p;
+        root.removeAllViews();
+        tryField = null;
+        tryCard = null;
+        enabledStatus = null;
+        selectedStatus = null;
+        if ("home".equals(p)) {
+            appBar("Qedem", false);
+            if (!isReady()) buildSetup(root);
+            buildTry(root);
+            buildHomeList(root);
+        } else if ("languages".equals(p)) {
+            appBar("שפות", true);
+            buildLanguages(root);
+        } else if ("add".equals(p)) {
+            appBar("הוספת מקלדת", true);
+            buildAddLanguage(root);
+        } else if (p.startsWith("lang:")) {
+            String id = p.substring(5);
+            appBar(Langs.name(this, id), true);
+            buildLanguage(root, id);
+        } else if ("prefs".equals(p)) {
+            appBar("העדפות", true);
+            buildPreferences(root);
+        } else if ("theme".equals(p)) {
+            appBar("ערכת נושא", true);
+            buildTheme(root);
+        } else if ("letters".equals(p)) {
+            appBar("לוח האותיות", true);
+            buildTables(root);
+        } else if ("numbers".equals(p)) {
+            appBar("מספרים", true);
+            buildNumbers(root);
+        } else if ("help".equals(p)) {
+            appBar("עזרה", true);
+            buildHowTo(root);
+            buildDisplayCheck(root);
+        } else if ("about".equals(p)) {
+            appBar("אודות", true);
+            buildAbout(root);
+        } else {
+            showPage("home");
+            return;
+        }
+        scroll.scrollTo(0, 0);
+        refreshStatus();
+    }
+
+    private static String parentOf(String p) {
+        return p.startsWith("lang:") || "add".equals(p) ? "languages" : "home";
+    }
+
+    /** The bar at the top: a back arrow on the sub-pages, and the page's title. */
+    private void appBar(String title, boolean back) {
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setMinimumHeight(px(64));
+        if (back) {
+            Icon arrow = new Icon(this, Icon.BACK, cText);
+            arrow.setContentDescription("חזרה");
+            arrow.setBackground(ripple(true));
+            arrow.setOnClickListener(v -> showPage(parentOf(page)));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(px(48), px(48));
+            bar.addView(arrow, lp);
+        } else {
+            TextView mark = new TextView(this);
+            mark.setText(Scripts.cp(0x10900));
+            mark.setTypeface(Fonts.get(this, Fonts.PALEO));
+            mark.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24);
+            mark.setTextColor(0xFF1F5F82);
+            mark.setGravity(Gravity.CENTER);
+            mark.setBackground(rounded(0xFFFFFFFF, 10));
+            mark.setElevation(px(2));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(px(40), px(40));
+            lp.setMargins(px(4), 0, px(4), 0);
+            bar.addView(mark, lp);
+        }
+        TextView t = text(title, back ? 22 : 26, cText, false);
+        t.setPadding(px(12), 0, px(12), 0);
+        bar.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        root.addView(bar, margins(0, 0, 0, 8));
+    }
+
+    private void buildTry(LinearLayout root) {
+        LinearLayout card = card(root);
+        card.addView(text("לנסות את המקלדת", 15, cText, true));
+        tryField = new EditText(this);
+        tryField.setHint("לוחצים כאן ומקלידים…");
+        tryField.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
+        tryField.setTextColor(cText);
+        tryField.setHintTextColor(cMuted);
+        tryField.setMinLines(2);
+        tryField.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
+        tryField.setBackground(rounded(cField, 12));
+        tryField.setPadding(px(12), px(10), px(12), px(10));
+        card.addView(tryField, margins(0, 8, 0, 0));
+        tryCard = card;
+    }
+
+    /** Gboard's main settings list. */
+    private void buildHomeList(LinearLayout root) {
+        LinearLayout g = group(root);
+        List<String> on = Langs.enabled(sp.getString(Prefs.LANGS, null));
+        StringBuilder names = new StringBuilder();
+        for (String id : on) {
+            if (names.length() > 0) names.append(", ");
+            names.append(Langs.name(this, id));
+        }
+        g.addView(navRow(Icon.LANGUAGES, "שפות", names.toString(), () -> showPage("languages")));
+        g.addView(navRow(Icon.PREFERENCES, "העדפות", "צליל, רטט, הגדלת האות, גובה המקלדת", () -> showPage("prefs")));
+        g.addView(navRow(Icon.THEME, "ערכת נושא", "בהיר וכהה לפי הטלפון, צבעים כמו ב-Gboard", () -> showPage("theme")));
+        LinearLayout g2 = group(root);
+        g2.addView(navRow(Icon.LETTERS, "לוח האותיות", "כל האותיות, עם התעתיק והאות העברית", () -> showPage("letters")));
+        g2.addView(navRow(Icon.NUMBERS, "מספרים", "ספרות כנעניות, מספרי יתדות ומילות מספר", () -> showPage("numbers")));
+        LinearLayout g3 = group(root);
+        g3.addView(navRow(Icon.HELP, "עזרה", "איך משתמשים, ובדיקת תצוגה בטלפון", () -> showPage("help")));
+        g3.addView(navRow(Icon.ABOUT, "אודות", "גרסה " + versionName(), () -> showPage("about")));
+    }
+
+    /** Like Gboard's Languages page: the keyboards that are on, and "Add keyboard". */
+    private void buildLanguages(LinearLayout root) {
+        List<String> on = Langs.enabled(sp.getString(Prefs.LANGS, null));
+        LinearLayout g = group(root);
+        for (String id : on) {
+            View row = languageRow(id, on.size() > 1 ? () -> {
+                List<String> left = new ArrayList<>(on);
+                left.remove(id);
+                sp.edit().putString(Prefs.LANGS, Langs.join(left)).apply();
+                showPage("languages");
+            } : null, () -> showPage("lang:" + id));
+            g.addView(row);
+        }
+        if (on.size() < Langs.ALL.length) {
+            Button add = button("הוספת מקלדת", v -> showPage("add"));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.setMargins(px(8), px(4), px(8), px(12));
+            root.addView(add, lp);
+        }
+        TextView note = text("הגלובוס שבמקלדת עובר בין השפות האלה לפי הסדר, ואחרי האחרונה – למקלדת הבאה בטלפון. "
+                + "לחיצה ארוכה על הגלובוס פותחת את הרשימה.", 13, cMuted, false);
+        note.setPadding(px(12), px(4), px(12), 0);
+        root.addView(note);
+    }
+
+    private void buildAddLanguage(LinearLayout root) {
+        List<String> on = Langs.enabled(sp.getString(Prefs.LANGS, null));
+        LinearLayout g = group(root);
+        for (String id : Langs.ALL) {
+            if (on.contains(id)) continue;
+            g.addView(languageRow(id, null, () -> {
+                List<String> ids = new ArrayList<>(on);
+                ids.add(id);
+                List<String> ordered = new ArrayList<>();
+                for (String x : Langs.ALL) if (ids.contains(x)) ordered.add(x);
+                sp.edit().putString(Prefs.LANGS, Langs.join(ordered)).apply();
+                showPage("languages");
+            }));
+        }
+    }
+
+    /** One language's own settings, as when tapping a language in Gboard. */
+    private void buildLanguage(LinearLayout root, String id) {
+        sectionHeader(root, "פריסה");
+        LinearLayout g = group(root);
+        String layout = Scripts.UGARITIC.equals(id)
+                ? "סדר האלף-בית האוגריתי: 11, 11 ו-8 אותיות בשורות"
+                : "כמו המקלדת העברית, בלי האותיות הסופיות";
+        g.addView(infoRow(layout));
+        sectionHeader(root, "מקשים");
+        LinearLayout k = group(root);
+        if (Scripts.UGARITIC.equals(id)) {
+            TextView t = text("מה להציג בפינת המקש", 16, cText, false);
+            t.setPadding(px(16), px(14), px(16), px(2));
+            k.addView(t);
+            RadioGroup rg = choice(Prefs.UGARITIC_HINTS, Prefs.HINTS_LATIN,
+                    new String[]{"תעתיק לטיני (ʾa, b, g, ḫ…)", "הצליל באותיות עבריות (אַ, ב, ג, ח׳…)", "כלום"},
+                    new String[]{Prefs.HINTS_LATIN, Prefs.HINTS_HEBREW, Prefs.HINTS_NONE});
+            rg.setPadding(px(12), 0, px(12), px(10));
+            k.addView(rg);
+        } else {
+            k.addView(switchRow("האות העברית בפינת המקש", "א, ב, ג… ליד כל אות פיניקית", Prefs.PALEO_HINTS, true));
+        }
+    }
+
+    /** Like Gboard's Preferences: key press, and layout. */
+    private void buildPreferences(LinearLayout root) {
+        sectionHeader(root, "לחיצה על מקש");
+        LinearLayout g = group(root);
+        g.addView(switchRow("צליל בלחיצה", null, Prefs.SOUND, false));
+        g.addView(switchRow("רטט בלחיצה", null, Prefs.VIBRATE, true));
+        g.addView(switchRow("הגדלת האות בזמן הלחיצה", "חלונית מעל המקש", Prefs.PREVIEW, true));
+        sectionHeader(root, "פריסה");
+        LinearLayout h = group(root);
+        TextView t = text("גובה המקלדת", 16, cText, false);
+        t.setPadding(px(16), px(14), px(16), px(2));
+        h.addView(t);
+        RadioGroup rg = choice(Prefs.HEIGHT, "normal",
+                new String[]{"אוטומטי – באותן מידות כמו Gboard בטלפון הזה (מומלץ)", "נמוך יותר", "גבוה יותר"},
+                new String[]{"normal", "small", "large"});
+        rg.setPadding(px(12), 0, px(12), px(10));
+        h.addView(rg);
+    }
+
+    private void buildTheme(LinearLayout root) {
+        LinearLayout g = group(root);
+        g.addView(infoRow("בהיר או כהה – לפי הגדרת הטלפון, כמו ב-Gboard."));
+        if (Build.VERSION.SDK_INT >= 31) {
+            g.addView(switchRow("צבעים לפי הטפט", "כמו Gboard באנדרואיד 12 ומעלה", Prefs.DYNAMIC, true));
+        } else {
+            g.addView(infoRow("הצבעים הם הצבעים הרגילים של Gboard (צבעים לפי הטפט יש רק מאנדרואיד 12)."));
+        }
+    }
+
+    // ---------------------------------------------------------------- Gboard-style rows
+
+    /** A rounded group of rows. */
+    private LinearLayout group(LinearLayout root) {
+        LinearLayout g = new LinearLayout(this);
+        g.setOrientation(LinearLayout.VERTICAL);
+        g.setBackground(rounded(cCard, 20));
+        g.setPadding(0, px(6), 0, px(6));
+        g.setClipToOutline(true);
+        root.addView(g, margins(0, 0, 0, 12));
+        return g;
+    }
+
+    private void sectionHeader(LinearLayout root, String title) {
+        TextView t = text(title, 14, cAccent, true);
+        t.setPadding(px(16), px(10), px(16), px(8));
+        root.addView(t);
+    }
+
+    private View navRow(int icon, String title, String summary, Runnable click) {
+        LinearLayout row = rowBase(click);
+        Icon i = new Icon(this, icon, cMuted);
+        row.addView(i, new LinearLayout.LayoutParams(px(24), px(24)));
+        row.addView(titles(title, summary), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        return row;
+    }
+
+    private View languageRow(String id, Runnable remove, Runnable click) {
+        LinearLayout row = rowBase(click);
+        TextView g = new TextView(this);
+        g.setText(Langs.sample(id));
+        g.setTypeface(Fonts.get(this, Langs.font(id)));
+        g.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
+        g.setTextColor(cText);
+        g.setGravity(Gravity.CENTER);
+        row.addView(g, new LinearLayout.LayoutParams(px(28), ViewGroup.LayoutParams.WRAP_CONTENT));
+        String summary = Scripts.UGARITIC.equals(id) ? "סדר האלף-בית האוגריתי" : "כמו המקלדת העברית";
+        row.addView(titles(Langs.name(this, id), summary), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        if (remove != null) {
+            Icon x = new Icon(this, Icon.REMOVE, cMuted);
+            x.setContentDescription("הסרה");
+            x.setBackground(ripple(true));
+            x.setOnClickListener(v -> remove.run());
+            row.addView(x, new LinearLayout.LayoutParams(px(40), px(40)));
+        }
+        return row;
+    }
+
+    private View switchRow(String title, String summary, String key, boolean def) {
+        Switch sw = new Switch(this);
+        LinearLayout row = rowBase(() -> sw.setChecked(!sw.isChecked()));
+        row.addView(titles(title, summary), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        sw.setChecked(sp.getBoolean(key, def));
+        sw.setOnCheckedChangeListener((b, checked) -> sp.edit().putBoolean(key, checked).apply());
+        row.addView(sw);
+        return row;
+    }
+
+    private View infoRow(String s) {
+        TextView t = text(s, 14, cMuted, false);
+        t.setPadding(px(16), px(12), px(16), px(12));
+        return t;
+    }
+
+    private LinearLayout rowBase(Runnable click) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setMinimumHeight(px(64));
+        row.setPadding(px(16), px(10), px(12), px(10));
+        if (click != null) {
+            row.setBackground(ripple(false));
+            row.setOnClickListener(v -> click.run());
+        }
+        return row;
+    }
+
+    private LinearLayout titles(String title, String summary) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(px(16), 0, px(8), 0);
+        box.addView(text(title, 17, cText, false));
+        if (summary != null && !summary.isEmpty()) box.addView(text(summary, 14, cMuted, false));
+        return box;
+    }
+
+    private android.graphics.drawable.Drawable ripple(boolean round) {
+        TypedValue tv = new TypedValue();
+        getTheme().resolveAttribute(round ? android.R.attr.selectableItemBackgroundBorderless
+                : android.R.attr.selectableItemBackground, tv, true);
+        return getDrawable(tv.resourceId);
+    }
+
+    private boolean isReady() {
+        return isEnabled() && isSelected();
+    }
+
+    private boolean isEnabled() {
+        InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+        if (imm == null) return false;
+        for (InputMethodInfo info : imm.getEnabledInputMethodList()) {
+            if (getPackageName().equals(info.getPackageName())) return true;
+        }
+        return false;
+    }
+
+    private boolean isSelected() {
+        String current = Settings.Secure.getString(getContentResolver(), Settings.Secure.DEFAULT_INPUT_METHOD);
+        return current != null && current.startsWith(getPackageName() + "/");
     }
 
     @Override public void onWindowFocusChanged(boolean hasFocus) {
@@ -100,30 +442,6 @@ public final class MainActivity extends Activity {
     }
 
     // ---------------------------------------------------------------- sections
-
-    private void buildHeader(LinearLayout root) {
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        TextView mark = new TextView(this);
-        mark.setText(Scripts.cp(0x10900));
-        mark.setTypeface(Fonts.get(this, Fonts.PALEO));
-        mark.setTextSize(TypedValue.COMPLEX_UNIT_SP, 30);
-        mark.setTextColor(0xFF1F5F82);
-        mark.setGravity(Gravity.CENTER);
-        mark.setBackground(rounded(0xFFFFFFFF, 12));
-        mark.setElevation(px(2));
-        row.addView(mark, new LinearLayout.LayoutParams(px(52), px(52)));
-
-        LinearLayout titles = new LinearLayout(this);
-        titles.setOrientation(LinearLayout.VERTICAL);
-        titles.setPadding(px(12), 0, px(12), 0);
-        TextView title = text("Qedem", 26, cText, true);
-        titles.addView(title);
-        titles.addView(text("מקלדת לכתבים עתיקים: " + P() + ", " + U(), 14, cMuted, false));
-        row.addView(titles);
-        root.addView(row, margins(0, 0, 0, 14));
-    }
 
     private void buildSetup(LinearLayout root) {
         LinearLayout card = card(root);
@@ -144,20 +462,7 @@ public final class MainActivity extends Activity {
             if (imm != null) imm.showInputMethodPicker();
         }), margins(0, 6, 0, 0));
         selectedStatus = text("", 14, cText, false);
-        card.addView(selectedStatus, margins(0, 6, 0, 14));
-
-        card.addView(text("3. לנסות כאן", 16, cText, true));
-        tryField = new EditText(this);
-        tryField.setHint("לוחצים כאן ומקלידים…");
-        tryField.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24);
-        tryField.setTextColor(cText);
-        tryField.setHintTextColor(cMuted);
-        tryField.setMinLines(2);
-        tryField.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
-        tryField.setBackground(rounded(cField, 10));
-        tryField.setPadding(px(12), px(10), px(12), px(10));
-        card.addView(tryField, margins(0, 8, 0, 0));
-        tryCard = card;
+        card.addView(selectedStatus, margins(0, 6, 0, 0));
     }
 
     private void buildHowTo(LinearLayout root) {
@@ -282,60 +587,9 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private void buildSettings(LinearLayout root) {
-        LinearLayout card = card(root);
-        card.addView(heading("הגדרות"));
-
-        card.addView(text("שפות", 15, cText, true), margins(0, 0, 0, 2));
-        card.addView(text("כל שפה מסומנת היא מקלדת נפרדת; הגלובוס עובר ביניהן.", 13, cMuted, false));
-        List<CheckBox> boxes = new ArrayList<>();
-        List<String> on = Langs.enabled(sp.getString(Prefs.LANGS, null));
-        for (String id : Langs.ALL) {
-            CheckBox b = new CheckBox(this);
-            b.setText(Langs.name(this, id));
-            b.setTextColor(cText);
-            b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
-            b.setChecked(on.contains(id));
-            b.setTag(id);
-            boxes.add(b);
-            card.addView(b);
-        }
-        for (CheckBox b : boxes) {
-            b.setOnCheckedChangeListener((btn, checked) -> {
-                List<String> ids = new ArrayList<>();
-                for (CheckBox x : boxes) if (x.isChecked()) ids.add((String) x.getTag());
-                if (ids.isEmpty()) {
-                    // At least one language has to stay on.
-                    btn.setChecked(true);
-                    return;
-                }
-                sp.edit().putString(Prefs.LANGS, Langs.join(ids)).apply();
-            });
-        }
-
-        card.addView(toggle("להציג את האות העברית על מקשי הפיניקית", Prefs.PALEO_HINTS, true), margins(0, 12, 0, 0));
-
-        card.addView(text("מה להציג בפינת מקשי האוגריתית", 15, cText, true), margins(0, 12, 0, 2));
-        card.addView(choice(Prefs.UGARITIC_HINTS, Prefs.HINTS_LATIN,
-                new String[]{"תעתיק לטיני (ʾa, b, g, ḫ…)", "הצליל באותיות עבריות (אַ, ב, ג, ח׳…)", "כלום"},
-                new String[]{Prefs.HINTS_LATIN, Prefs.HINTS_HEBREW, Prefs.HINTS_NONE}));
-
-        card.addView(text("גובה המקלדת", 15, cText, true), margins(0, 12, 0, 2));
-        card.addView(choice(Prefs.HEIGHT, "normal",
-                new String[]{"אוטומטי – באותן מידות כמו Gboard בטלפון הזה (מומלץ)", "נמוך יותר", "גבוה יותר"},
-                new String[]{"normal", "small", "large"}));
-
-        if (Build.VERSION.SDK_INT >= 31) {
-            card.addView(toggle("צבעים לפי הטפט (כמו Gboard)", Prefs.DYNAMIC, true), margins(0, 12, 0, 0));
-        }
-        card.addView(toggle("רטט בלחיצה", Prefs.VIBRATE, true), margins(0, 12, 0, 0));
-        card.addView(toggle("צליל בלחיצה", Prefs.SOUND, false));
-        card.addView(toggle("הגדלת האות בזמן הלחיצה", Prefs.PREVIEW, true));
-    }
-
     private void buildAbout(LinearLayout root) {
         LinearLayout card = card(root);
-        card.addView(heading("אודות"));
+        card.addView(text("Qedem – מקלדת לכתבים עתיקים: " + P() + ", " + U() + ".", 14, cText, false), margins(0, 0, 0, 6));
         card.addView(text("המקלדת לא שומרת את מה שמקלידים ואין לה הרשאת אינטרנט.", 13, cMuted, false));
         card.addView(text("גופנים: Noto Sans Phoenician, Noto Sans Ugaritic ו-Noto Sans Cuneiform, ברישיון SIL Open Font License 1.1.", 13, cMuted, false), margins(0, 4, 0, 0));
         card.addView(text("גרסה " + versionName(), 13, cMuted, false), margins(0, 4, 0, 0));
@@ -345,15 +599,8 @@ public final class MainActivity extends Activity {
 
     private void refreshStatus() {
         if (enabledStatus == null) return;
-        boolean enabled = false;
-        InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-        if (imm != null) {
-            for (InputMethodInfo info : imm.getEnabledInputMethodList()) {
-                if (getPackageName().equals(info.getPackageName())) enabled = true;
-            }
-        }
-        String current = Settings.Secure.getString(getContentResolver(), Settings.Secure.DEFAULT_INPUT_METHOD);
-        boolean selected = current != null && current.startsWith(getPackageName() + "/");
+        boolean enabled = isEnabled();
+        boolean selected = isSelected();
         enabledStatus.setText(enabled ? "✅ המקלדת מופעלת" : "⬜ עוד לא מופעלת");
         selectedStatus.setText(selected ? "✅ זו המקלדת שנבחרה" : "⬜ עוד לא נבחרה");
     }
@@ -391,7 +638,8 @@ public final class MainActivity extends Activity {
             android.util.Log.i("KedemNames", tag + ": " + Langs.base(l, Scripts.PALEO) + " | " + Langs.base(l, Scripts.UGARITIC));
         }
         android.util.Log.i("KedemNames", "phone: " + Langs.name(this, Scripts.PALEO) + " | " + Langs.name(this, Scripts.UGARITIC));
-        tryField.postDelayed(() -> {
+        scroll.postDelayed(() -> {
+            if (tryField == null) return;
             scroll.scrollTo(0, Math.max(0, tryCard.getTop() + tryField.getTop() - px(60)));
             tryField.requestFocus();
             InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);

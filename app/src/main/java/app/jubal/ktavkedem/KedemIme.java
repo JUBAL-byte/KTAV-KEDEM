@@ -163,8 +163,9 @@ public final class KedemIme extends InputMethodService
         requestHideSelf(0);
     }
 
-    @Override public void onSettings() {
+    @Override public void onSettings(String page) {
         Intent i = new Intent(this, MainActivity.class);
+        if (page != null) i.putExtra("page", page);
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(i);
         requestHideSelf(0);

@@ -31,7 +31,8 @@ final class KeyboardView extends View {
         void onPress(Key key);
         void onScript(String script);
         void onHide();
-        void onSettings();
+        /** Opens the settings; page "languages" for the language settings, null for the main page. */
+        void onSettings(String page);
         void onPicker();
     }
 
@@ -464,14 +465,27 @@ final class KeyboardView extends View {
         invalidate();
     }
 
+    /** Gboard-style popup: a card over the keys, by the globe key, one row per item. */
+    private final RectF menuCard = new RectF();
+
     private void layoutMenu(int w) {
         menuRects.clear();
-        float top = stripH + 6 * dp;
-        float bottom = stripH + rows.size() * rowH;
-        float itemH = Math.min(rowH * 0.92f, (bottom - top) / Math.max(1, menuIds.size()));
-        float side = Math.max(10 * dp, w * 0.06f);
-        for (int i = 0; i < menuIds.size(); i++) {
-            menuRects.add(new RectF(side, top + i * itemH, w - side, top + (i + 1) * itemH));
+        int n = menuIds.size();
+        float bottom = stripH + rows.size() * rowH - 6 * dp;
+        float topLimit = stripH + 6 * dp;
+        float pad = 8 * dp;
+        float gap = 9 * dp;  // space for the divider before "change keyboard"
+        float itemH = Math.min(46 * dp, (bottom - topLimit - 2 * pad - gap) / Math.max(1, n));
+        float cardW = Math.min(w * 0.8f, 300 * dp);
+        boolean rtl = Langs.isHebrew(getContext());
+        float left = rtl ? w - cardW - 8 * dp : 8 * dp;
+        float top = bottom - (n * itemH + 2 * pad + gap);
+        menuCard.set(left, top, left + cardW, bottom);
+        float y = top + pad;
+        for (int i = 0; i < n; i++) {
+            if (MENU_KEYBOARDS.equals(menuIds.get(i))) y += gap;
+            menuRects.add(new RectF(left, y, left + cardW, y + itemH));
+            y += itemH;
         }
     }
 
@@ -483,38 +497,60 @@ final class KeyboardView extends View {
     }
 
     private void drawMenu(Canvas canvas) {
-        fill.setColor(cBg);
-        canvas.drawRect(0, stripH, getWidth(), getHeight(), fill);
+        float rad = 16 * dp;
+        fill.setColor(cShadow);
+        r2.set(menuCard.left - 1 * dp, menuCard.top + 1 * dp, menuCard.right + 1 * dp, menuCard.bottom + 3 * dp);
+        canvas.drawRoundRect(r2, rad, rad, fill);
+        fill.setColor(night ? cKeyFn : cKey);
+        canvas.drawRoundRect(menuCard, rad, rad, fill);
         boolean rtl = Langs.isHebrew(getContext());
+        float pad = 18 * dp;
         for (int i = 0; i < menuIds.size(); i++) {
             String id = menuIds.get(i);
             RectF r = menuRects.get(i);
-            r1.set(r.left, r.top + 2 * dp, r.right, r.bottom - 2 * dp);
-            boolean current = id.equals(script);
-            boolean language = !id.startsWith("#");
-            if (current || i == menuPressed) {
-                fill.setColor(i == menuPressed ? cKeyFnPressed : cPill);
-                canvas.drawRoundRect(r1, r1.height() / 2f, r1.height() / 2f, fill);
+            if (MENU_KEYBOARDS.equals(id)) {
+                fill.setColor(blend(cText, night ? cKeyFn : cKey, 0.15f));
+                canvas.drawRect(r.left + pad, r.top - 5 * dp, r.right - pad, r.top - 5 * dp + Math.max(1f, dp), fill);
             }
-            float pad = 16 * dp;
-            float cy = r1.centerY();
-            labelPaint.setTypeface(current ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
-            labelPaint.setTextSize(Math.min(rowH * 0.34f, r1.height() * 0.42f));
-            labelPaint.setColor(language ? cText : blend(cText, cBg, 0.75f));
+            if (i == menuPressed) {
+                fill.setColor(night ? cKeyFnPressed : cKeyPressed);
+                r1.set(r.left + 6 * dp, r.top, r.right - 6 * dp, r.bottom);
+                canvas.drawRoundRect(r1, 10 * dp, 10 * dp, fill);
+            }
+            boolean language = !id.startsWith("#");
+            boolean current = id.equals(script);
+            float cy = r.centerY();
+            float size = Math.min(15.5f * dp * getResources().getConfiguration().fontScale, r.height() * 0.4f);
             float glyphSpace = 0;
             if (language) {
                 text.setTypeface(Fonts.get(getContext(), Langs.font(id)));
-                text.setTextSize(Math.min(rowH * 0.42f, r1.height() * 0.5f));
+                text.setTextSize(size * 1.3f);
                 text.setColor(cText);
                 text.setTextAlign(rtl ? Paint.Align.RIGHT : Paint.Align.LEFT);
                 String g = Langs.sample(id);
-                canvas.drawText(g, rtl ? r1.right - pad : r1.left + pad, baseline(text, cy), text);
-                glyphSpace = text.measureText(g) + 10 * dp;
+                canvas.drawText(g, rtl ? r.right - pad : r.left + pad, baseline(text, cy), text);
+                glyphSpace = Math.max(text.measureText(g), size * 1.2f) + 12 * dp;
             }
+            labelPaint.setTypeface(Typeface.DEFAULT);
+            labelPaint.setTextSize(size);
+            labelPaint.setColor(cText);
             labelPaint.setTextAlign(rtl ? Paint.Align.RIGHT : Paint.Align.LEFT);
-            canvas.drawText(menuLabel(id), rtl ? r1.right - pad - glyphSpace : r1.left + pad + glyphSpace,
+            canvas.drawText(menuLabel(id), rtl ? r.right - pad - glyphSpace : r.left + pad + glyphSpace,
                     baseline(labelPaint, cy), labelPaint);
             labelPaint.setTextAlign(Paint.Align.LEFT);
+            if (current) {
+                // A check mark on the far side, as in Gboard's list.
+                float cx = rtl ? r.left + pad + size * 0.5f : r.right - pad - size * 0.5f;
+                float k = size * 0.55f;
+                line.setColor(cText);
+                line.setStyle(Paint.Style.STROKE);
+                line.setStrokeWidth(Math.max(1.6f * dp, size * 0.12f));
+                path.reset();
+                path.moveTo(cx - k, cy);
+                path.lineTo(cx - k * 0.3f, cy + k * 0.7f);
+                path.lineTo(cx + k, cy - k * 0.7f);
+                canvas.drawPath(path, line);
+            }
         }
     }
 
@@ -529,7 +565,7 @@ final class KeyboardView extends View {
         String id = menuIds.get(i);
         closeMenu();
         if (MENU_KEYBOARDS.equals(id)) listener.onPicker();
-        else if (MENU_SETTINGS.equals(id)) listener.onSettings();
+        else if (MENU_SETTINGS.equals(id)) listener.onSettings("languages");
         else listener.onScript(id);
     }
 
@@ -826,7 +862,7 @@ final class KeyboardView extends View {
                 if (stripPointer >= 0) return false;
                 int item = menuItemAt(x, y);
                 if (item >= 0 && item == menuPressed) performMenu(item);
-                else if (item < 0) closeMenu();
+                else if (!menuCard.contains(x, y)) closeMenu();
                 menuPressed = -1;
                 invalidate();
                 return true;
@@ -876,7 +912,7 @@ final class KeyboardView extends View {
                 if (menuOpen) closeMenu();
                 else openMenu();
                 break;
-            case ZONE_SETTINGS: listener.onSettings(); break;
+            case ZONE_SETTINGS: listener.onSettings(null); break;
             default: break;
         }
     }
