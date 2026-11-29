@@ -20,6 +20,7 @@ import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
@@ -27,6 +28,9 @@ import android.widget.RadioGroup;
 import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /** Setup (turn the keyboard on and pick it), a place to try it, the letter tables and settings. */
 public final class MainActivity extends Activity {
@@ -105,17 +109,18 @@ public final class MainActivity extends Activity {
         mark.setText(Scripts.cp(0x10900));
         mark.setTypeface(Fonts.get(this, Fonts.PALEO));
         mark.setTextSize(TypedValue.COMPLEX_UNIT_SP, 30);
-        mark.setTextColor(0xFFFFF6E8);
+        mark.setTextColor(0xFF1F5F82);
         mark.setGravity(Gravity.CENTER);
-        mark.setBackground(rounded(0xFFB0652E, 14));
+        mark.setBackground(rounded(0xFFFFFFFF, 12));
+        mark.setElevation(px(2));
         row.addView(mark, new LinearLayout.LayoutParams(px(52), px(52)));
 
         LinearLayout titles = new LinearLayout(this);
         titles.setOrientation(LinearLayout.VERTICAL);
         titles.setPadding(px(12), 0, px(12), 0);
-        TextView title = text("כתב קדם", 26, cText, true);
+        TextView title = text("Qedem", 26, cText, true);
         titles.addView(title);
-        titles.addView(text("מקלדת לכתב דעץ ולכתב היתדות האוגריתי", 14, cMuted, false));
+        titles.addView(text("מקלדת לכתבים עתיקים: " + P() + ", " + U(), 14, cMuted, false));
         row.addView(titles);
         root.addView(row, margins(0, 0, 0, 14));
     }
@@ -125,15 +130,15 @@ public final class MainActivity extends Activity {
         card.addView(heading("הפעלה – פעם אחת"));
 
         card.addView(text("1. להפעיל את המקלדת", 16, cText, true));
-        card.addView(text("בחלון שייפתח, מפעילים את \"כתב קדם\".", 14, cMuted, false));
+        card.addView(text("בחלון שייפתח, מפעילים את \"Qedem\".", 14, cMuted, false));
         card.addView(text("אנדרואיד יציג אזהרה שמקלדת יכולה לאסוף את מה שמקלידים. זו אזהרה קבועה לכל מקלדת. "
-                + "ל\"כתב קדם\" אין בכלל הרשאת אינטרנט, כך שהיא לא יכולה לשלוח שום דבר החוצה.", 13, cMuted, false), margins(0, 4, 0, 6));
+                + "ל\"Qedem\" אין בכלל הרשאת אינטרנט, כך שהיא לא יכולה לשלוח שום דבר החוצה.", 13, cMuted, false), margins(0, 4, 0, 6));
         card.addView(button("פתיחת הגדרות המקלדות", v -> openSafely(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))));
         enabledStatus = text("", 14, cText, false);
         card.addView(enabledStatus, margins(0, 6, 0, 14));
 
         card.addView(text("2. לבחור בה", 16, cText, true));
-        card.addView(text("בחלון שייפתח, בוחרים \"כתב קדם\". חוזרים למקלדת הרגילה בכל רגע עם מקש הגלובוס שבמקלדת.", 14, cMuted, false));
+        card.addView(text("בחלון שייפתח, בוחרים \"Qedem\". חוזרים למקלדת הרגילה בכל רגע עם מקש הגלובוס שבמקלדת.", 14, cMuted, false));
         card.addView(button("בחירת מקלדת", v -> {
             InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
             if (imm != null) imm.showInputMethodPicker();
@@ -161,16 +166,17 @@ public final class MainActivity extends Activity {
         String sep1 = Scripts.cp(Scripts.PALEO_WORD_SEPARATOR);
         String sep2 = Scripts.cp(Scripts.UGARITIC_WORD_DIVIDER);
         String[] lines = {
-            "בפס העליון של המקלדת בוחרים כתב: כתב דעץ או אוגריתית. המראה, והמעבר בין בהיר לכהה, כמו ב-Gboard.",
-            "כתב דעץ מסודר בדיוק כמו המקלדת העברית. האותיות הסופיות (ך ם ן ף ץ) נותנות את אותה אות, כי בכתב דעץ אין סופיות.",
-            "אוגריתית מסודרת לפי סדר האלף-בית האוגריתי (ʾa b g ḫ d…): 11 אותיות בשורה הראשונה והשנייה ו-8 בשלישית.",
+            "כל שפה היא מקלדת נפרדת, כמו ב-Gboard: " + P() + " ו" + U() + ". המראה, והמעבר בין בהיר לכהה, כמו ב-Gboard.",
+            P() + " מסודרת כמו המקלדת העברית, בלי האותיות הסופיות (ך ם ן ף ץ), כי בכתב הפיניקי אין סופיות.",
+            U() + " מסודרת לפי סדר האלף-בית האוגריתי (ʾa b g ḫ d…): 11 אותיות בשורה הראשונה והשנייה ו-8 בשלישית.",
             "המקש " + sep1 + " / " + sep2 + " הוא מפריד מילים, כמו בכתובות העתיקות.",
-            LTR("?123") + " – מספרים כמו שכתבו אותם: בכתב דעץ הספרות הכנעניות (קווים ל-1 עד 9, וסימנים ל-10, 20, 100). "
+            LTR("?123") + " – מספרים כמו שכתבו אותם: בפיניקית הספרות הכנעניות (קווים ל-1 עד 9, וסימנים ל-10, 20, 100). "
                     + "באוגריתית מספרי היתדות שבתעודות המנהל, ובמקש " + Scripts.UGARITIC_NUMBER_WORDS[0]
                     + " מילות המספר, כי כך כתבו בדרך כלל מספרים (ʾaḥd = 1, ṯn = 2…).",
             LTR("=\\<") + " – הספרות הרגילות וסימנים נוספים.",
-            "הגלובוס – כמו ב-Gboard: מעבר לכתב הבא, ומשם למקלדת הבאה. לחיצה ארוכה על הגלובוס או על הרווח – בחירת מקלדת.",
-            "ארבעת הריבועים בפס העליון פותחים את המסך הזה, והחץ למטה מסתיר את המקלדת.",
+            "הגלובוס – כמו ב-Gboard: מעבר לשפה הבאה, ואחרי האחרונה למקלדת הבאה. לחיצה ארוכה על הגלובוס, או נגיעה בשם השפה בפס העליון, פותחת את רשימת השפות.",
+            "לחיצה ארוכה על הרווח – בחירת מקלדת אחרת. ארבעת הריבועים בפס העליון פותחים את המסך הזה, והחץ למטה מסתיר את המקלדת.",
+            "שמות השפות מוצגים בשפת הטלפון, בשמות התקניים: בטלפון באנגלית למשל " + LTR("Phoenician (Qedem)") + ".",
         };
         for (String l : lines) {
             TextView t = text("•  " + l, 14, cText, false);
@@ -196,7 +202,7 @@ public final class MainActivity extends Activity {
         p.setTypeface(Typeface.DEFAULT);
         boolean paleoOk = p.hasGlyph(Scripts.cp(0x10900));
         boolean ugariticOk = p.hasGlyph(Scripts.cp(0x10380));
-        card.addView(text(status(paleoOk, "כתב דעץ מוצג בטלפון הזה", "בטלפון הזה חסר גופן לכתב דעץ"), 14, cText, false));
+        card.addView(text(status(paleoOk, "פיניקית מוצגת בטלפון הזה", "בטלפון הזה חסר גופן לפיניקית"), 14, cText, false));
         card.addView(text(status(ugariticOk, "אוגריתית מוצגת בטלפון הזה", "בטלפון הזה חסר גופן לאוגריתית"), 14, cText, false));
         boolean wedgesOk = p.hasGlyph(Scripts.cp(Scripts.WEDGE_UNITS[0]));
         card.addView(text(status(wedgesOk, "מספרי היתדות מוצגים בטלפון הזה", "בטלפון הזה חסר גופן למספרי היתדות"), 14, cText, false));
@@ -206,7 +212,7 @@ public final class MainActivity extends Activity {
 
     private void buildTables(LinearLayout root) {
         LinearLayout card = card(root);
-        card.addView(heading("כתב דעץ – לוח האותיות"));
+        card.addView(heading(P() + " – לוח האותיות"));
         int cols = 6;
         LinearLayout row = null;
         for (int i = 0; i < Scripts.HEBREW_ALEFBET.length(); i++) {
@@ -220,7 +226,7 @@ public final class MainActivity extends Activity {
         padRow(row, Scripts.HEBREW_ALEFBET.length(), cols);
 
         LinearLayout card2 = card(root);
-        card2.addView(heading("אוגריתית – לוח האותיות"));
+        card2.addView(heading(U() + " – לוח האותיות"));
         card2.addView(text("בסדר האלף-בית האוגריתי, משמאל לימין. ליד כל אות: תעתיק לטיני והצליל באותיות עבריות "
                 + "(גרש = צליל שאבד בעברית, כמו בערבית). בשורה השלישית: האות שבאה במקומו בעברית.", 13, cMuted, false), margins(0, 0, 0, 6));
         cols = 5;
@@ -240,7 +246,7 @@ public final class MainActivity extends Activity {
     private void buildNumbers(LinearLayout root) {
         LinearLayout card = card(root);
         card.addView(heading("מספרים"));
-        card.addView(text("כתב דעץ – ספרות כנעניות (נכתבות מימין לשמאל, הגדול קודם: 35 = 20, 10, 5)", 14, cText, true), margins(0, 0, 0, 4));
+        card.addView(text(P() + " – ספרות כנעניות (נכתבות מימין לשמאל, הגדול קודם: 35 = 20, 10, 5)", 14, cText, true), margins(0, 0, 0, 4));
         String[] values = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "20", "100"};
         LinearLayout row = null;
         for (int i = 0; i < 12; i++) {
@@ -252,7 +258,7 @@ public final class MainActivity extends Activity {
             row.addView(cell(g, Fonts.PALEO, values[i], null));
         }
 
-        card.addView(text("אוגריתית – מילות המספר", 14, cText, true), margins(0, 12, 0, 4));
+        card.addView(text(U() + " – מילות המספר", 14, cText, true), margins(0, 12, 0, 4));
         row = null;
         for (int i = 0; i < Scripts.UGARITIC_NUMBER_WORDS.length; i++) {
             if (i % 4 == 0) {
@@ -263,7 +269,7 @@ public final class MainActivity extends Activity {
         }
         padRow(row, Scripts.UGARITIC_NUMBER_WORDS.length, 4);
 
-        card.addView(text("אוגריתית – מספרי היתדות (בתעודות מנהל)", 14, cText, true), margins(0, 12, 0, 4));
+        card.addView(text(U() + " – מספרי היתדות (בתעודות מנהל)", 14, cText, true), margins(0, 12, 0, 4));
         row = null;
         for (int i = 0; i < 14; i++) {
             if (i % 7 == 0) {
@@ -280,7 +286,34 @@ public final class MainActivity extends Activity {
         LinearLayout card = card(root);
         card.addView(heading("הגדרות"));
 
-        card.addView(toggle("להציג את האות העברית על מקשי כתב דעץ", Prefs.PALEO_HINTS, true));
+        card.addView(text("שפות", 15, cText, true), margins(0, 0, 0, 2));
+        card.addView(text("כל שפה מסומנת היא מקלדת נפרדת; הגלובוס עובר ביניהן.", 13, cMuted, false));
+        List<CheckBox> boxes = new ArrayList<>();
+        List<String> on = Langs.enabled(sp.getString(Prefs.LANGS, null));
+        for (String id : Langs.ALL) {
+            CheckBox b = new CheckBox(this);
+            b.setText(Langs.name(this, id));
+            b.setTextColor(cText);
+            b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+            b.setChecked(on.contains(id));
+            b.setTag(id);
+            boxes.add(b);
+            card.addView(b);
+        }
+        for (CheckBox b : boxes) {
+            b.setOnCheckedChangeListener((btn, checked) -> {
+                List<String> ids = new ArrayList<>();
+                for (CheckBox x : boxes) if (x.isChecked()) ids.add((String) x.getTag());
+                if (ids.isEmpty()) {
+                    // At least one language has to stay on.
+                    btn.setChecked(true);
+                    return;
+                }
+                sp.edit().putString(Prefs.LANGS, Langs.join(ids)).apply();
+            });
+        }
+
+        card.addView(toggle("להציג את האות העברית על מקשי הפיניקית", Prefs.PALEO_HINTS, true), margins(0, 12, 0, 0));
 
         card.addView(text("מה להציג בפינת מקשי האוגריתית", 15, cText, true), margins(0, 12, 0, 2));
         card.addView(choice(Prefs.UGARITIC_HINTS, Prefs.HINTS_LATIN,
@@ -325,6 +358,15 @@ public final class MainActivity extends Activity {
         selectedStatus.setText(selected ? "✅ זו המקלדת שנבחרה" : "⬜ עוד לא נבחרה");
     }
 
+    /** "פיניקית (קדם)" — the language names, standard and in the phone's language. */
+    private String P() {
+        return Langs.name(this, Scripts.PALEO);
+    }
+
+    private String U() {
+        return Langs.name(this, Scripts.UGARITIC);
+    }
+
     /** Keeps a left-to-right snippet such as "?123" in order inside Hebrew text. */
     private static String LTR(String s) {
         return "\u2066" + s + "\u2069";
@@ -340,8 +382,15 @@ public final class MainActivity extends Activity {
         SharedPreferences.Editor e = sp.edit().putBoolean(Prefs.DEMO, true);
         String script = intent.getStringExtra("script");
         if (script != null) e.putString(Prefs.SCRIPT, script);
+        String langs = intent.getStringExtra("langs");
+        if (langs != null) e.putString(Prefs.LANGS, langs);
         if (intent.hasExtra("dynamic")) e.putBoolean(Prefs.DYNAMIC, intent.getBooleanExtra("dynamic", true));
         e.apply();
+        for (String tag : new String[]{"en", "he", "ru", "ar", "de", "fr", "es"}) {
+            java.util.Locale l = java.util.Locale.forLanguageTag(tag);
+            android.util.Log.i("KedemNames", tag + ": " + Langs.base(l, Scripts.PALEO) + " | " + Langs.base(l, Scripts.UGARITIC));
+        }
+        android.util.Log.i("KedemNames", "phone: " + Langs.name(this, Scripts.PALEO) + " | " + Langs.name(this, Scripts.UGARITIC));
         tryField.postDelayed(() -> {
             scroll.scrollTo(0, Math.max(0, tryCard.getTop() + tryField.getTop() - px(60)));
             tryField.requestFocus();

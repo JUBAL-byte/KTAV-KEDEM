@@ -1,4 +1,4 @@
-name: Ktav Kedem APK
+name: Qedem APK
 
 # On every push to main: builds the keyboard APK and publishes it as a Release
 # (v<number>) that can be downloaded straight onto the phone. Then it installs the
@@ -85,12 +85,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          APK="KtavKedem-${{ github.run_number }}.apk"
+          APK="Qedem-${{ github.run_number }}.apk"
           cp app/build/outputs/apk/release/app-release.apk "$APK"
           gh release create "v${{ github.run_number }}" "$APK" \
             --target "${{ github.sha }}" \
-            --title "כתב קדם ${{ github.run_number }}" \
-            --notes "מקלדת לכתב דעץ ולכתב היתדות האוגריתי. מורידים את $APK לטלפון ומתקינים (גם מעל גרסה קודמת)." \
+            --title "Qedem ${{ github.run_number }}" \
+            --notes "Qedem – מקלדת לפיניקית (קדם) ולאוגריתית (קדם). מורידים את $APK לטלפון ומתקינים (גם מעל גרסה קודמת)." \
             --latest
 
       - name: Keep the build log

@@ -177,11 +177,13 @@ public final class KedemIme extends InputMethodService
 
     /** Like Gboard's language key: the next script, and after the last one the next keyboard. */
     private void globe() {
-        if (Scripts.PALEO.equals(values.script)) {
-            onScript(Scripts.UGARITIC);
+        java.util.List<String> langs = values.langs;
+        int i = langs.indexOf(values.script);
+        if (i >= 0 && i < langs.size() - 1) {
+            onScript(langs.get(i + 1));
         } else {
-            // Next time this keyboard opens, it starts again from the first script.
-            sp.edit().putString(Prefs.SCRIPT, Scripts.PALEO).apply();
+            // After the last language: the next keyboard. Next time, this one starts from its first language.
+            if (!langs.get(0).equals(values.script)) sp.edit().putString(Prefs.SCRIPT, langs.get(0)).apply();
             nextKeyboard();
         }
     }

@@ -13,8 +13,11 @@ final class Layouts {
     static final int MORE = 2;
     static final int WORDS = 3;
 
-    /** Same rows as the Hebrew keyboard, so Hebrew typing habits carry over. */
-    private static final String[] PALEO_ROWS = {"קראטוןםפ", "שדגכעיחלךף", "זסבהנמצתץ"};
+    /**
+     * The Hebrew keyboard's rows, so Hebrew typing habits carry over, without the final forms
+     * (ך ם ן ף ץ), which the Phoenician script does not have: 6 + 8 + 8 letters, eight columns.
+     */
+    private static final String[] PALEO_ROWS = {"קראטופ", "שדגכעיחל", "זסבהנמצת"};
 
     static List<List<Key>> build(String script, int page, Prefs.Values v) {
         boolean paleo = !Scripts.UGARITIC.equals(script);
@@ -40,12 +43,12 @@ final class Layouts {
             rows.add(row);
         }
         rows.add(Arrays.asList(
-                Key.special(Key.TO_SYMBOLS, "?123", Fonts.DEFAULT, 1.5f),
+                Key.special(Key.TO_SYMBOLS, "?123", Fonts.DEFAULT, 1.25f),
                 Key.letter(Scripts.cp(Scripts.PALEO_WORD_SEPARATOR), null, Fonts.PALEO).tone(Key.TONE_FUNCTION),
                 Key.special(Key.GLOBE, null, Fonts.DEFAULT, 1f),
-                Key.special(Key.SPACE, "כתב דעץ", Fonts.DEFAULT, 4f),
+                Key.special(Key.SPACE, null, Fonts.DEFAULT, 2.5f),
                 Key.letter(".", null, Fonts.DEFAULT).tone(Key.TONE_FUNCTION),
-                Key.special(Key.ENTER, null, Fonts.DEFAULT, 1.5f)));
+                Key.special(Key.ENTER, null, Fonts.DEFAULT, 1.25f)));
         return rows;
     }
 
@@ -64,7 +67,7 @@ final class Layouts {
                 Key.special(Key.TO_SYMBOLS, "?123", Fonts.DEFAULT, 1.5f),
                 Key.letter(",", null, Fonts.DEFAULT).tone(Key.TONE_FUNCTION),
                 Key.special(Key.GLOBE, null, Fonts.DEFAULT, 1f),
-                Key.special(Key.SPACE, "אוגריתית", Fonts.DEFAULT, 5f),
+                Key.special(Key.SPACE, null, Fonts.DEFAULT, 5f),
                 Key.letter(".", null, Fonts.DEFAULT).tone(Key.TONE_FUNCTION),
                 Key.special(Key.ENTER, null, Fonts.DEFAULT, 1.5f)));
         return rows;
@@ -177,7 +180,7 @@ final class Layouts {
                 Key.special(Key.TO_LETTERS, back, paleo ? Fonts.PALEO : Fonts.UGARITIC, 1.5f),
                 Key.letter(",", null, Fonts.DEFAULT).tone(Key.TONE_FUNCTION),
                 Key.special(Key.GLOBE, null, Fonts.DEFAULT, 1f),
-                Key.special(Key.SPACE, paleo ? "כתב דעץ" : "אוגריתית", Fonts.DEFAULT, 4f),
+                Key.special(Key.SPACE, null, Fonts.DEFAULT, 4f),
                 Key.letter(".", null, Fonts.DEFAULT).tone(Key.TONE_FUNCTION),
                 Key.special(Key.ENTER, null, Fonts.DEFAULT, 1.5f));
     }

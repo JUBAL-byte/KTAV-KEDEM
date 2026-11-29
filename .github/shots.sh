@@ -103,8 +103,8 @@ tap abc
 geom
 tap space
 
-# Ugaritic: type šlm
-tap tab-ugaritic
+# Ugaritic: the globe goes to the next language
+tap globe
 geom
 shot 20-ugaritic
 for k in cp1038C cp1038D cp1038E; do tap $k; done
@@ -127,6 +127,20 @@ geom
 shot 26-ugaritic-more
 tap abc
 geom
+
+# The language list: long-press on the globe, then pick Phoenician from it
+hold globe 27-language-menu
+geom
+shot 28-language-menu-open 0.5
+tap menu-paleo
+geom
+shot 29-after-menu
+tap lang
+geom
+shot 29b-menu-from-toolbar 0.5
+tap menu-ugaritic
+geom
+geom
 dump ui-4-numbers
 
 # Gboard's classic colours (phones before Android 12), light
@@ -140,7 +154,9 @@ sleep 2
 demo ugaritic
 geom
 shot 30-dark-ugaritic
-tap tab-paleo
+tap lang
+geom
+tap menu-paleo
 shot 31-dark-paleo
 demo paleo --ez dynamic false
 shot 33-classic-dark-paleo
@@ -161,13 +177,22 @@ adb shell ime set $IME
 demo paleo --ez dynamic false
 geom
 shot 40-small-paleo
-tap tab-ugaritic
+tap globe
 shot 41-small-ugaritic
 adb shell input keyevent KEYCODE_BACK
 adb shell am start -n $PKG/.MainActivity
 shot 42-small-app 3
 adb shell wm size reset
 adb shell wm density reset
+
+# After the last language, the globe goes on to the next keyboard (as in Gboard)
+demo ugaritic
+geom
+tap globe
+sleep 2
+adb shell settings get secure default_input_method > shots/globe-next-keyboard.txt
+shot 35-globe-to-next-keyboard
+adb shell ime set $IME
 
 # Size check: Gboard and this keyboard on several screen sizes, to compare key heights.
 GBOARD=$(adb shell ime list -s | tr -d '\r' | grep -m1 "inputmethod.latin")
@@ -207,5 +232,6 @@ fi
 adb shell ime set $IME; demo paleo; geom; cp shots/geom.txt shots/size-landscape-geom.txt; shot size-landscape-ours 1
 adb shell settings put system user_rotation 0
 
+adb logcat -d -s KedemNames:I > shots/names.txt
 adb logcat -d -s AndroidRuntime:E > shots/crashes.txt
 exit 0

@@ -9,7 +9,8 @@ final class Prefs {
 
     static final String FILE = "kedem";
 
-    static final String SCRIPT = "script";            // Scripts.PALEO / Scripts.UGARITIC
+    static final String SCRIPT = "script";            // the current language: Scripts.PALEO / Scripts.UGARITIC
+    static final String LANGS = "langs";              // the languages turned on, comma separated
     static final String PALEO_HINTS = "paleo_hints";  // show the Hebrew letter on Paleo-Hebrew keys
     static final String UGARITIC_HINTS = "uga_hints"; // "latin" / "hebrew" / "none"
     static final String VIBRATE = "vibrate";
@@ -31,6 +32,7 @@ final class Prefs {
 
     static final class Values {
         String script;
+        java.util.List<String> langs;
         boolean paleoHints;
         String ugariticHints;
         boolean vibrate;
@@ -43,7 +45,9 @@ final class Prefs {
 
     static Values load(SharedPreferences p) {
         Values v = new Values();
-        v.script = Scripts.UGARITIC.equals(p.getString(SCRIPT, Scripts.PALEO)) ? Scripts.UGARITIC : Scripts.PALEO;
+        v.langs = Langs.enabled(p.getString(LANGS, null));
+        String script = p.getString(SCRIPT, v.langs.get(0));
+        v.script = v.langs.contains(script) ? script : v.langs.get(0);
         v.paleoHints = p.getBoolean(PALEO_HINTS, true);
         v.ugariticHints = p.getString(UGARITIC_HINTS, HINTS_LATIN);
         v.vibrate = p.getBoolean(VIBRATE, true);

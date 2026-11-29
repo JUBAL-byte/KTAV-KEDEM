@@ -20,7 +20,8 @@ import java.util.List;
 
 /**
  * Draws the keyboard and turns touches into key presses.
- * Top: a strip with the two scripts, a "hide" arrow and a settings gear. Below: four rows of keys.
+ * Top: a toolbar (settings on the left, the current language in the middle, "hide" on the right).
+ * Below: four rows of keys. Long-press on the globe, or a tap on the language, opens the language list.
  */
 final class KeyboardView extends View {
 
@@ -43,10 +44,13 @@ final class KeyboardView extends View {
     private static final String TAG = "KedemGeom";
 
     private static final int ZONE_NONE = -1;
-    private static final int ZONE_HIDE = 0;
-    private static final int ZONE_UGARITIC = 1;
-    private static final int ZONE_PALEO = 2;
-    private static final int ZONE_SETTINGS = 3;
+    private static final int ZONE_SETTINGS = 0;
+    private static final int ZONE_LANG = 1;
+    private static final int ZONE_HIDE = 2;
+    private static final String[] ZONE_IDS = {"settings", "lang", "hide"};
+
+    private static final String MENU_KEYBOARDS = "#keyboards";
+    private static final String MENU_SETTINGS = "#settings";
 
     private static final int REPEAT_START_MS = 400;
     private static final int REPEAT_MS = 55;
@@ -73,7 +77,15 @@ final class KeyboardView extends View {
     private float rowH;
     private float stripH;
     private float bottomPad;
-    private final RectF[] zones = {new RectF(), new RectF(), new RectF(), new RectF()};
+    private final RectF[] zones = {new RectF(), new RectF(), new RectF()};
+
+    /** The language list (long-press on the globe): languages, then "change keyboard" and settings. */
+    private boolean menuOpen;
+    private final List<String> menuIds = new ArrayList<>();
+    private final List<RectF> menuRects = new ArrayList<>();
+    private int menuPressed = -1;
+    /** The menu was opened by a long-press that is still going: its lift must not close the menu. */
+    private boolean menuHeldOpen;
 
     private int cBg, cKey, cKeyFn, cKeyStrong, cKeyStrongText, cKeyPressed, cKeyFnPressed, cKeyStrongPressed,
             cText, cHint, cIcon, cAccent, cAccentPressed, cAccentText, cPreview, cShadow, cPill, cPillText;
@@ -96,10 +108,15 @@ final class KeyboardView extends View {
 
     private final Runnable longPress = new Runnable() {
         @Override public void run() {
-            if (activeKey != null && (activeKey.type == Key.SPACE || activeKey.type == Key.GLOBE)) {
+            if (activeKey == null) return;
+            if (activeKey.type == Key.SPACE) {
                 longFired = true;
                 listener.onPicker();
                 invalidate();
+            } else if (activeKey.type == Key.GLOBE) {
+                longFired = true;
+                openMenu();
+                menuHeldOpen = true;
             }
         }
     };
@@ -117,6 +134,7 @@ final class KeyboardView extends View {
 
     void configure(Prefs.Values v, String script, int page) {
         cancelTouch();
+        menuOpen = false;
         this.values = v;
         loadColors();
         this.script = script;
@@ -281,8 +299,9 @@ final class KeyboardView extends View {
     }
 
     private void layoutKeys(int w) {
-        float maxUnits = 10f;
+        float maxUnits = 0f;
         for (List<Key> row : rows) maxUnits = Math.max(maxUnits, units(row));
+        if (maxUnits <= 0) maxUnits = 10f;
         float unitW = w / maxUnits;
         for (int r = 0; r < rows.size(); r++) {
             List<Key> row = rows.get(r);
@@ -294,9 +313,9 @@ final class KeyboardView extends View {
             }
         }
         zones[ZONE_SETTINGS].set(0, 0, w * 0.13f, stripH);
-        zones[ZONE_UGARITIC].set(w * 0.13f, 0, w * 0.5f, stripH);
-        zones[ZONE_PALEO].set(w * 0.5f, 0, w * 0.87f, stripH);
+        zones[ZONE_LANG].set(w * 0.13f, 0, w * 0.87f, stripH);
         zones[ZONE_HIDE].set(w * 0.87f, 0, w, stripH);
+        if (menuOpen) layoutMenu(w);
     }
 
     private static float units(List<Key> row) {
@@ -316,10 +335,15 @@ final class KeyboardView extends View {
                         + " y=" + (int) (loc[1] + k.rect.centerY()) + " ");
             }
         }
-        String[] names = {"hide", "tab-ugaritic", "tab-paleo", "settings"};
         for (int i = 0; i < zones.length; i++) {
-            Log.i(TAG, "key id=" + names[i] + " x=" + (int) (loc[0] + zones[i].centerX())
+            Log.i(TAG, "key id=" + ZONE_IDS[i] + " x=" + (int) (loc[0] + zones[i].centerX())
                     + " y=" + (int) (loc[1] + zones[i].centerY()) + " ");
+        }
+        if (menuOpen) {
+            for (int i = 0; i < menuIds.size(); i++) {
+                Log.i(TAG, "key id=menu-" + menuIds.get(i).replace("#", "") + " x=" + (int) (loc[0] + menuRects.get(i).centerX())
+                        + " y=" + (int) (loc[1] + menuRects.get(i).centerY()) + " ");
+            }
         }
     }
 
@@ -334,12 +358,11 @@ final class KeyboardView extends View {
         if (activeKey != null && activeKey.type == Key.CHAR && !longFired && values != null && values.preview) {
             drawPreview(canvas, activeKey);
         }
+        if (menuOpen) drawMenu(canvas);
     }
 
     private void drawStrip(Canvas canvas) {
-        boolean paleo = !Scripts.UGARITIC.equals(script);
-        drawTab(canvas, zones[ZONE_PALEO], paleo, Scripts.cp(0x10900), Fonts.PALEO, "כתב דעץ");
-        drawTab(canvas, zones[ZONE_UGARITIC], !paleo, Scripts.cp(0x10380), Fonts.UGARITIC, "אוגריתית");
+        drawLanguageChip(canvas, zones[ZONE_LANG]);
 
         float s = stripH * 0.62f;
         // Left: four rounded squares (like Gboard's menu button) — opens the settings.
@@ -367,45 +390,147 @@ final class KeyboardView extends View {
         canvas.drawPath(path, line);
     }
 
-    private void drawTab(Canvas canvas, RectF zone, boolean selected, String glyph, int font, String label) {
-        float padX = 4 * dp;
-        float padY = stripH * 0.14f;
-        r1.set(zone.left + padX, zone.top + padY, zone.right - padX, zone.bottom - padY);
-        if (selected) {
-            fill.setColor(cPill);
-            float rad = r1.height() / 2f;
-            canvas.drawRoundRect(r1, rad, rad, fill);
-        }
-        int color = selected ? cPillText : cIcon;
-
-        text.setTypeface(Fonts.get(getContext(), font));
-        text.setTextSize(stripH * 0.46f);
+    /** The current language, with its first letter and a small arrow: tap to choose another. */
+    private void drawLanguageChip(Canvas canvas, RectF zone) {
+        String label = Langs.name(getContext(), script);
+        String glyph = Langs.sample(script);
+        text.setTypeface(Fonts.get(getContext(), Langs.font(script)));
+        text.setTextSize(stripH * 0.42f);
         text.setTextAlign(Paint.Align.LEFT);
-        float glyphW = text.measureText(glyph);
-
-        labelPaint.setTypeface(selected ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+        labelPaint.setTypeface(Typeface.DEFAULT_BOLD);
         labelPaint.setTextAlign(Paint.Align.LEFT);
-        labelPaint.setTextSize(stripH * 0.34f);
+        labelPaint.setTextSize(stripH * 0.31f);
+        float glyphW = text.measureText(glyph);
         float labelW = labelPaint.measureText(label);
-        float gap = 5 * dp;
-
-        float total = glyphW + gap + labelW;
-        float maxW = r1.width() - 8 * dp;
+        float arrow = stripH * 0.22f;
+        float gap = 6 * dp;
+        float total = glyphW + gap + labelW + gap + arrow;
+        float maxW = zone.width() - 16 * dp;
         if (total > maxW) {
             float k = maxW / total;
             text.setTextSize(text.getTextSize() * k);
             labelPaint.setTextSize(labelPaint.getTextSize() * k);
             glyphW = text.measureText(glyph);
             labelW = labelPaint.measureText(label);
-            gap *= k;
-            total = glyphW + gap + labelW;
+            total = glyphW + gap + labelW + gap + arrow;
         }
+        float padY = stripH * 0.16f;
+        r1.set(zone.centerX() - total / 2f - 12 * dp, zone.top + padY, zone.centerX() + total / 2f + 12 * dp, zone.bottom - padY);
+        fill.setColor(menuOpen || stripZone == ZONE_LANG ? cKeyFnPressed : cPill);
+        canvas.drawRoundRect(r1, r1.height() / 2f, r1.height() / 2f, fill);
+
         float x = r1.centerX() - total / 2f;
-        // Hebrew reads right to left: the label on the left, the sample letter on its right.
-        labelPaint.setColor(color);
-        canvas.drawText(label, x, baseline(labelPaint, r1.centerY()), labelPaint);
-        text.setColor(color);
-        canvas.drawText(glyph, x + labelW + gap, baseline(text, r1.centerY()), text);
+        float cy = r1.centerY();
+        // Reading order follows the name's language: the letter first, on the reading side.
+        boolean rtl = Langs.isHebrew(getContext());
+        float glyphX = rtl ? x + arrow + gap + labelW + gap : x;
+        float labelX = rtl ? x + arrow + gap : x + glyphW + gap;
+        float arrowX = rtl ? x : x + glyphW + gap + labelW + gap;
+        text.setColor(cPillText);
+        canvas.drawText(glyph, glyphX, baseline(text, cy), text);
+        labelPaint.setColor(cPillText);
+        canvas.drawText(label, labelX, baseline(labelPaint, cy), labelPaint);
+        line.setColor(cPillText);
+        line.setStyle(Paint.Style.STROKE);
+        line.setStrokeWidth(Math.max(1.3f * dp, stripH * 0.045f));
+        path.reset();
+        path.moveTo(arrowX, cy - arrow * 0.25f);
+        path.lineTo(arrowX + arrow / 2f, cy + arrow * 0.25f);
+        path.lineTo(arrowX + arrow, cy - arrow * 0.25f);
+        canvas.drawPath(path, line);
+    }
+
+    // ---------------------------------------------------------------- language list
+
+    private void openMenu() {
+        handler.removeCallbacks(repeat);
+        handler.removeCallbacks(longPress);
+        activeKey = null;
+        activePointer = -1;
+        menuOpen = true;
+        menuPressed = -1;
+        menuIds.clear();
+        menuIds.addAll(values != null ? values.langs : java.util.Arrays.asList(Langs.ALL));
+        menuIds.add(MENU_KEYBOARDS);
+        menuIds.add(MENU_SETTINGS);
+        if (getWidth() > 0) layoutMenu(getWidth());
+        if (values != null && values.demo) post(this::logGeometry);
+        invalidate();
+    }
+
+    private void closeMenu() {
+        menuOpen = false;
+        menuPressed = -1;
+        invalidate();
+    }
+
+    private void layoutMenu(int w) {
+        menuRects.clear();
+        float top = stripH + 6 * dp;
+        float bottom = stripH + rows.size() * rowH;
+        float itemH = Math.min(rowH * 0.92f, (bottom - top) / Math.max(1, menuIds.size()));
+        float side = Math.max(10 * dp, w * 0.06f);
+        for (int i = 0; i < menuIds.size(); i++) {
+            menuRects.add(new RectF(side, top + i * itemH, w - side, top + (i + 1) * itemH));
+        }
+    }
+
+    private String menuLabel(String id) {
+        boolean he = Langs.isHebrew(getContext());
+        if (MENU_KEYBOARDS.equals(id)) return he ? "החלפת מקלדת" : "Change keyboard";
+        if (MENU_SETTINGS.equals(id)) return he ? "הגדרות שפות" : "Language settings";
+        return Langs.name(getContext(), id);
+    }
+
+    private void drawMenu(Canvas canvas) {
+        fill.setColor(cBg);
+        canvas.drawRect(0, stripH, getWidth(), getHeight(), fill);
+        boolean rtl = Langs.isHebrew(getContext());
+        for (int i = 0; i < menuIds.size(); i++) {
+            String id = menuIds.get(i);
+            RectF r = menuRects.get(i);
+            r1.set(r.left, r.top + 2 * dp, r.right, r.bottom - 2 * dp);
+            boolean current = id.equals(script);
+            boolean language = !id.startsWith("#");
+            if (current || i == menuPressed) {
+                fill.setColor(i == menuPressed ? cKeyFnPressed : cPill);
+                canvas.drawRoundRect(r1, r1.height() / 2f, r1.height() / 2f, fill);
+            }
+            float pad = 16 * dp;
+            float cy = r1.centerY();
+            labelPaint.setTypeface(current ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+            labelPaint.setTextSize(Math.min(rowH * 0.34f, r1.height() * 0.42f));
+            labelPaint.setColor(language ? cText : blend(cText, cBg, 0.75f));
+            float glyphSpace = 0;
+            if (language) {
+                text.setTypeface(Fonts.get(getContext(), Langs.font(id)));
+                text.setTextSize(Math.min(rowH * 0.42f, r1.height() * 0.5f));
+                text.setColor(cText);
+                text.setTextAlign(rtl ? Paint.Align.RIGHT : Paint.Align.LEFT);
+                String g = Langs.sample(id);
+                canvas.drawText(g, rtl ? r1.right - pad : r1.left + pad, baseline(text, cy), text);
+                glyphSpace = text.measureText(g) + 10 * dp;
+            }
+            labelPaint.setTextAlign(rtl ? Paint.Align.RIGHT : Paint.Align.LEFT);
+            canvas.drawText(menuLabel(id), rtl ? r1.right - pad - glyphSpace : r1.left + pad + glyphSpace,
+                    baseline(labelPaint, cy), labelPaint);
+            labelPaint.setTextAlign(Paint.Align.LEFT);
+        }
+    }
+
+    private int menuItemAt(float x, float y) {
+        for (int i = 0; i < menuRects.size(); i++) {
+            if (menuRects.get(i).contains(x, y)) return i;
+        }
+        return -1;
+    }
+
+    private void performMenu(int i) {
+        String id = menuIds.get(i);
+        closeMenu();
+        if (MENU_KEYBOARDS.equals(id)) listener.onPicker();
+        else if (MENU_SETTINGS.equals(id)) listener.onSettings();
+        else listener.onScript(id);
     }
 
     private void drawKey(Canvas canvas, Key k, boolean pressed) {
@@ -448,7 +573,7 @@ final class KeyboardView extends View {
                 break;
             }
             case Key.SPACE:
-                drawLabel(canvas, k.label, Fonts.DEFAULT, rowH * 0.25f, r1.width() * 0.9f, cx, cy, blend(cText, cKey, 0.55f));
+                drawLabel(canvas, Langs.name(getContext(), script), Fonts.DEFAULT, rowH * 0.25f, r1.width() * 0.9f, cx, cy, blend(cText, cKey, 0.55f));
                 break;
             case Key.TO_SYMBOLS:
             case Key.TO_MORE:
@@ -604,6 +729,7 @@ final class KeyboardView extends View {
     @Override public boolean onTouchEvent(MotionEvent e) {
         int action = e.getActionMasked();
         int index = e.getActionIndex();
+        if (menuOpen && handleMenuTouch(e, action, index)) return true;
         switch (action) {
             case MotionEvent.ACTION_DOWN:
             case MotionEvent.ACTION_POINTER_DOWN: {
@@ -613,6 +739,7 @@ final class KeyboardView extends View {
                     stripPointer = id;
                     stripZone = zoneAt(x);
                     if (stripZone != ZONE_NONE) listener.onPress(null);
+                    invalidate();
                     return true;
                 }
                 // A second finger came down: the first key is done (fast two-thumb typing).
@@ -654,11 +781,60 @@ final class KeyboardView extends View {
                     if (e.getY(index) <= stripH * 1.5f && zone == stripZone) performZone(zone);
                     stripPointer = -1;
                     stripZone = ZONE_NONE;
+                    invalidate();
                 }
                 return true;
             }
             case MotionEvent.ACTION_CANCEL:
                 cancelTouch();
+                return true;
+            default:
+                return true;
+        }
+    }
+
+    /** Touches while the language list is open. Returns false to let the toolbar handle the touch. */
+    private boolean handleMenuTouch(MotionEvent e, int action, int index) {
+        float x = e.getX(index), y = e.getY(index);
+        switch (action) {
+            case MotionEvent.ACTION_DOWN:
+            case MotionEvent.ACTION_POINTER_DOWN:
+                menuHeldOpen = false;
+                if (y < stripH) return false;
+                menuPressed = menuItemAt(x, y);
+                if (menuPressed >= 0) listener.onPress(null);
+                invalidate();
+                return true;
+            case MotionEvent.ACTION_MOVE:
+                if (menuHeldOpen) return true;
+                int i = menuItemAt(e.getX(0), e.getY(0));
+                if (i != menuPressed) {
+                    menuPressed = i;
+                    invalidate();
+                }
+                return true;
+            case MotionEvent.ACTION_UP:
+            case MotionEvent.ACTION_POINTER_UP: {
+                if (menuHeldOpen) {
+                    menuHeldOpen = false;
+                    handler.removeCallbacks(longPress);
+                    activeKey = null;
+                    activePointer = -1;
+                    longFired = false;
+                    return true;
+                }
+                if (stripPointer >= 0) return false;
+                int item = menuItemAt(x, y);
+                if (item >= 0 && item == menuPressed) performMenu(item);
+                else if (item < 0) closeMenu();
+                menuPressed = -1;
+                invalidate();
+                return true;
+            }
+            case MotionEvent.ACTION_CANCEL:
+                menuPressed = -1;
+                menuHeldOpen = false;
+                invalidate();
                 return true;
             default:
                 return true;
@@ -696,8 +872,10 @@ final class KeyboardView extends View {
     private void performZone(int zone) {
         switch (zone) {
             case ZONE_HIDE: listener.onHide(); break;
-            case ZONE_PALEO: listener.onScript(Scripts.PALEO); break;
-            case ZONE_UGARITIC: listener.onScript(Scripts.UGARITIC); break;
+            case ZONE_LANG:
+                if (menuOpen) closeMenu();
+                else openMenu();
+                break;
             case ZONE_SETTINGS: listener.onSettings(); break;
             default: break;
         }
