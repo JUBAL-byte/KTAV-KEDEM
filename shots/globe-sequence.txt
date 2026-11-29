@@ -1,0 +1,2 @@
+press 1: app.jubal.ktavkedem/.KedemIme subtype=1363148802
+press 2: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME subtype=1891618174

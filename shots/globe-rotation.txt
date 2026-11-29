@@ -1,0 +1,13 @@
+  mSwitchingController:
+    mSwitchingAwareRotationList:
+      rank=1 item=ImeSubtypeListItem{mImeName=Gboard mSubtypeName=null mSubtypeId=0 mIsSystemLocale=false mIsSystemLanguage=false}
+      rank=2 item=ImeSubtypeListItem{mImeName=Qedem - ancient keyboard mSubtypeName=Phoenician (Qedem) mSubtypeId=0 mIsSystemLocale=false mIsSystemLanguage=false}
+      rank=0 item=ImeSubtypeListItem{mImeName=Qedem - ancient keyboard mSubtypeName=Ugaritic (Qedem) mSubtypeId=1 mIsSystemLocale=false mIsSystemLanguage=false}
+    mSwitchingUnawareRotationList:
+  mSettings:
+    mCurrentUserId=0
+    mCurrentProfileIds=[0]
+    mCopyOnWrite=false
+    mEnabledInputMethodsStrCache=app.jubal.ktavkedem/.KedemIme;1363148801;1363148802:com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME:com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService
+  mStartInputHistory:
+   StartInput #0:

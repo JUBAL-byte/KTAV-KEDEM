@@ -1,0 +1,281 @@
+--------- beginning of main
+11-29 11:27:33.754  3959  3959 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:27:33.771  3959  3959 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:27:33.775  3959  3959 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:27:33.779  3959  3959 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:27:33.783  3959  3959 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:27:33.788  3959  3959 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:27:33.791  3959  3959 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:27:33.791  3959  3959 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:28:49.106  3959  3959 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:28:49.106  3959  3959 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:28:49.106  3959  3959 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:28:49.106  3959  3959 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:28:49.106  3959  3959 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:28:49.106  3959  3959 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:28:49.107  3959  3959 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:28:49.107  3959  3959 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:29:00.328  3959  3959 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:29:00.328  3959  3959 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:29:00.328  3959  3959 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:29:00.328  3959  3959 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:29:00.328  3959  3959 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:29:00.328  3959  3959 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:29:00.328  3959  3959 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:29:00.328  3959  3959 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:29:07.496  3959  3959 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:29:07.496  3959  3959 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:29:07.496  3959  3959 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:29:07.496  3959  3959 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:29:07.496  3959  3959 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:29:07.497  3959  3959 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:29:07.497  3959  3959 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:29:07.497  3959  3959 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:29:11.510  3959  3959 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:29:11.511  3959  3959 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:29:11.511  3959  3959 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:29:11.511  3959  3959 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:29:11.511  3959  3959 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:29:11.511  3959  3959 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:29:11.511  3959  3959 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:29:11.511  3959  3959 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:29:25.577  3959  3959 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:29:25.577  3959  3959 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:29:25.577  3959  3959 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:29:25.577  3959  3959 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:29:25.577  3959  3959 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:29:25.577  3959  3959 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:29:25.577  3959  3959 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:29:25.577  3959  3959 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:29:36.413  3959  3959 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:29:36.413  3959  3959 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:29:36.413  3959  3959 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:29:36.413  3959  3959 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:29:36.413  3959  3959 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:29:36.413  3959  3959 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:29:36.414  3959  3959 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:29:36.414  3959  3959 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:29:59.146  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:29:59.146  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:29:59.147  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:29:59.147  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:29:59.147  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:29:59.147  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:29:59.147  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:29:59.147  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:30:17.356  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:30:17.356  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:30:17.356  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:30:17.356  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:30:17.356  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:30:17.356  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:30:17.357  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:30:17.357  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:30:29.303  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:30:29.303  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:30:29.303  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:30:29.303  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:30:29.303  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:30:29.303  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:30:29.304  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:30:29.304  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:30:55.878  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:30:55.878  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:30:55.879  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:30:55.879  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:30:55.879  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:30:55.879  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:30:55.879  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:30:55.879  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:31:06.504  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:31:06.504  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:31:06.504  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:31:06.504  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:31:06.504  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:31:06.504  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:31:06.504  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:31:06.504  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:31:16.075  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:31:16.075  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:31:16.076  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:31:16.076  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:31:16.076  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:31:16.076  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:31:16.080  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:31:16.080  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:31:16.202  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:31:16.202  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:31:16.202  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:31:16.202  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:31:16.202  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:31:16.202  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:31:16.202  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:31:16.202  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:31:22.151  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:31:22.151  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:31:22.152  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:31:22.152  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:31:22.152  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:31:22.152  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:31:22.152  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:31:22.152  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:31:32.635  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:31:32.635  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:31:32.635  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:31:32.635  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:31:32.635  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:31:32.635  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:31:32.636  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:31:32.636  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:31:42.232  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:31:42.232  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:31:42.232  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:31:42.232  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:31:42.232  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:31:42.232  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:31:42.233  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:31:42.233  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:31:48.350  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:31:48.350  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:31:48.351  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:31:48.351  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:31:48.351  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:31:48.351  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:31:48.351  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:31:48.351  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:31:58.834  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:31:58.834  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:31:58.834  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:31:58.834  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:31:58.834  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:31:58.834  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:31:58.835  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:31:58.835  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:32:08.219  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:32:08.219  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:32:08.220  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:32:08.220  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:32:08.220  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:32:08.220  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:32:08.220  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:32:08.220  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:32:08.363  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:32:08.363  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:32:08.363  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:32:08.363  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:32:08.363  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:32:08.363  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:32:08.363  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:32:08.363  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:32:14.373  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:32:14.374  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:32:14.374  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:32:14.374  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:32:14.374  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:32:14.374  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:32:14.375  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:32:14.375  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:32:25.038  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:32:25.038  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:32:25.038  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:32:25.039  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:32:25.039  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:32:25.039  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:32:25.039  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:32:25.039  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:32:34.519  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:32:34.522  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:32:34.522  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:32:34.522  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:32:34.522  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:32:34.522  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:32:34.522  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:32:34.522  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:32:40.482  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:32:40.482  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:32:40.482  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:32:40.482  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:32:40.482  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:32:40.482  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:32:40.482  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:32:40.482  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:32:51.341  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:32:51.341  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:32:51.341  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:32:51.341  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:32:51.341  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:32:51.341  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:32:51.341  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:32:51.341  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:33:01.040  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:33:01.041  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:33:01.043  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:33:01.046  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:33:01.047  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:33:01.047  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:33:01.048  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:33:01.054  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:33:06.995  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:33:06.995  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:33:06.996  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:33:06.996  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:33:06.996  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:33:06.996  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:33:06.996  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:33:06.996  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:33:17.832  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:33:17.832  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:33:17.832  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:33:17.832  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:33:17.832  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:33:17.833  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:33:17.833  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:33:17.833  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:33:27.604  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:33:27.604  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:33:27.605  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:33:27.605  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:33:27.605  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:33:27.605  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:33:27.607  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:33:27.607  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:33:28.095  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:33:28.095  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:33:28.095  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:33:28.095  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:33:28.095  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:33:28.095  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:33:28.095  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:33:28.095  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:33:33.414  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:33:33.414  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:33:33.415  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:33:33.418  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:33:33.418  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:33:33.418  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:33:33.418  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:33:33.419  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:33:44.397  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:33:44.397  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:33:44.398  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:33:44.398  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:33:44.398  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:33:44.399  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:33:44.399  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:33:44.399  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:33:54.058  7219  7219 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:33:54.058  7219  7219 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:33:54.058  7219  7219 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:33:54.058  7219  7219 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:33:54.058  7219  7219 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:33:54.058  7219  7219 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:33:54.059  7219  7219 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:33:54.059  7219  7219 I KedemNames: phone: Phoenician (Qedem) | Ugaritic (Qedem)
+11-29 11:34:21.269 11281 11281 I KedemNames: en: Phoenician | Ugaritic
+11-29 11:34:21.270 11281 11281 I KedemNames: he: פיניקית | אוגריתית
+11-29 11:34:21.273 11281 11281 I KedemNames: ru: Финикийский | Угаритский
+11-29 11:34:21.277 11281 11281 I KedemNames: ar: الفينيقية | اليجاريتيك
+11-29 11:34:21.284 11281 11281 I KedemNames: de: Phönizisch | Ugaritisch
+11-29 11:34:21.318 11281 11281 I KedemNames: fr: Phénicien | Ougaritique
+11-29 11:34:21.356 11281 11281 I KedemNames: es: Fenicio | Ugarítico
+11-29 11:34:21.359 11281 11281 I KedemNames: phone: פיניקית (קדם) | אוגריתית (קדם)

@@ -1,0 +1,2 @@
+package: app.jubal.ktavkedem
+uses-permission: name='android.permission.VIBRATE'

@@ -1,0 +1,1918 @@
++ adb shell settings put global hide_error_dialogs 1
++ adb install -r app.apk
+Performing Streamed Install
+Success
+++ seq 1 10
++ for i in $(seq 1 10)
++ adb shell ime enable app.jubal.ktavkedem/.KedemIme
+Unknown input method app.jubal.ktavkedem/.KedemIme cannot be enabled for user #0
++ adb shell ime set app.jubal.ktavkedem/.KedemIme
+Unknown input method app.jubal.ktavkedem/.KedemIme cannot be selected for user #0
+++ adb shell settings get secure default_input_method
+++ tr -d '\r'
++ cur=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
++ echo 'current keyboard: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME'
+current keyboard: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
++ '[' com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME = app.jubal.ktavkedem/.KedemIme ']'
++ sleep 3
++ for i in $(seq 1 10)
++ adb shell ime enable app.jubal.ktavkedem/.KedemIme
+Unknown input method app.jubal.ktavkedem/.KedemIme cannot be enabled for user #0
++ adb shell ime set app.jubal.ktavkedem/.KedemIme
+Unknown input method app.jubal.ktavkedem/.KedemIme cannot be selected for user #0
+++ adb shell settings get secure default_input_method
+++ tr -d '\r'
++ cur=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
++ echo 'current keyboard: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME'
+current keyboard: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
++ '[' com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME = app.jubal.ktavkedem/.KedemIme ']'
++ sleep 3
++ for i in $(seq 1 10)
++ adb shell ime enable app.jubal.ktavkedem/.KedemIme
+Input method app.jubal.ktavkedem/.KedemIme: now enabled for user #0
++ adb shell ime set app.jubal.ktavkedem/.KedemIme
+Input method app.jubal.ktavkedem/.KedemIme selected for user #0
+++ adb shell settings get secure default_input_method
+++ tr -d '\r'
++ cur=app.jubal.ktavkedem/.KedemIme
++ echo 'current keyboard: app.jubal.ktavkedem/.KedemIme'
+current keyboard: app.jubal.ktavkedem/.KedemIme
++ '[' app.jubal.ktavkedem/.KedemIme = app.jubal.ktavkedem/.KedemIme ']'
++ break
++ enable_langs
++ local cur
+++ adb shell settings get secure enabled_input_methods
+++ tr -d '\r'
++ cur=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME:com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService:app.jubal.ktavkedem/.KedemIme
+++ echo com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME:com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService:app.jubal.ktavkedem/.KedemIme
+++ tr : '\n'
+++ grep -v '^app.jubal.ktavkedem/'
+++ paste -sd: -
++ cur=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME:com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService
++ adb shell 'settings put secure enabled_input_methods '\''app.jubal.ktavkedem/.KedemIme;1363148801;1363148802:com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME:com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService'\'''
++ sleep 1
++ adb shell ime list -s
++ adb shell settings get secure enabled_input_methods
++ adb shell settings get secure default_input_method
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity }
++ sleep 3
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
++ b=
++ '[' -n '' ']'
++ shot 01-app 1
++ sleep 1
++ adb exec-out screencap -p
++ for pg in languages prefs theme lang:paleo lang:ugaritic letters numbers help about
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --es page languages
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ shot 02-page-languages 1.5
++ sleep 1.5
++ adb exec-out screencap -p
++ for pg in languages prefs theme lang:paleo lang:ugaritic letters numbers help about
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --es page prefs
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ shot 02-page-prefs 1.5
++ sleep 1.5
++ adb exec-out screencap -p
++ for pg in languages prefs theme lang:paleo lang:ugaritic letters numbers help about
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --es page theme
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ shot 02-page-theme 1.5
++ sleep 1.5
++ adb exec-out screencap -p
++ for pg in languages prefs theme lang:paleo lang:ugaritic letters numbers help about
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --es page lang:paleo
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ shot 02-page-lang-paleo 1.5
++ sleep 1.5
++ adb exec-out screencap -p
++ for pg in languages prefs theme lang:paleo lang:ugaritic letters numbers help about
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --es page lang:ugaritic
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ shot 02-page-lang-ugaritic 1.5
++ sleep 1.5
++ adb exec-out screencap -p
++ for pg in languages prefs theme lang:paleo lang:ugaritic letters numbers help about
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --es page letters
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ shot 02-page-letters 1.5
++ sleep 1.5
++ adb exec-out screencap -p
++ for pg in languages prefs theme lang:paleo lang:ugaritic letters numbers help about
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --es page numbers
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ shot 02-page-numbers 1.5
++ sleep 1.5
++ adb exec-out screencap -p
++ for pg in languages prefs theme lang:paleo lang:ugaritic letters numbers help about
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --es page help
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ shot 02-page-help 1.5
++ sleep 1.5
++ adb exec-out screencap -p
++ for pg in languages prefs theme lang:paleo lang:ugaritic letters numbers help about
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --es page about
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ shot 02-page-about 1.5
++ sleep 1.5
++ adb exec-out screencap -p
++ adb shell input keyevent KEYCODE_BACK
++ shot 02-page-back-to-home 1
++ sleep 1
++ adb exec-out screencap -p
++ adb logcat -c
++ demo paleo
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --ez demo true --es script paleo
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ sleep 4
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ adb shell cat /sdcard/d.xml
+++ head -1
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
++ b=
++ '[' -n '' ']'
++ sleep 1
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ shot 10-paleo 0.5
++ sleep 0.5
++ adb exec-out screencap -p
++ for k in cp10914 cp1090B cp10905 cp1090C cp1091F cp1090F cp1090B cp10909 cp1090A cp1090C
++ tap cp10914
++ local line x y
+++ grep ' id=cp10914 ' shots/geom.txt
+++ tail -1
++ line='11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp10914 x=67 y=1847 '
+++ echo '11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp10914 x=67 y=1847 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=67
+++ echo '11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp10914 x=67 y=1847 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1847
++ '[' -z 67 ']'
++ '[' -z 1847 ']'
++ adb shell input tap 67 1847
++ sleep 0.35
++ for k in cp10914 cp1090B cp10905 cp1090C cp1091F cp1090F cp1090B cp10909 cp1090A cp1090C
++ tap cp1090B
++ local line x y
+++ grep ' id=cp1090B ' shots/geom.txt
+++ tail -1
++ line='11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp1090B x=1012 y=1847 '
+++ echo '11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp1090B x=1012 y=1847 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=1012
+++ echo '11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp1090B x=1012 y=1847 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1847
++ '[' -z 1012 ']'
++ '[' -z 1847 ']'
++ adb shell input tap 1012 1847
++ sleep 0.35
++ for k in cp10914 cp1090B cp10905 cp1090C cp1091F cp1090F cp1090B cp10909 cp1090A cp1090C
++ tap cp10905
++ local line x y
+++ grep ' id=cp10905 ' shots/geom.txt
+++ tail -1
++ line='11-29 11:27:34.454  3959  3959 I KedemGeom: key id=cp10905 x=607 y=1709 '
+++ echo '11-29 11:27:34.454  3959  3959 I KedemGeom: key id=cp10905 x=607 y=1709 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=607
+++ echo '11-29 11:27:34.454  3959  3959 I KedemGeom: key id=cp10905 x=607 y=1709 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1709
++ '[' -z 607 ']'
++ '[' -z 1709 ']'
++ adb shell input tap 607 1709
++ sleep 0.35
++ for k in cp10914 cp1090B cp10905 cp1090C cp1091F cp1090F cp1090B cp10909 cp1090A cp1090C
++ tap cp1090C
++ local line x y
+++ grep ' id=cp1090C ' shots/geom.txt
+++ tail -1
++ line='11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp1090C x=742 y=1985 '
+++ echo '11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp1090C x=742 y=1985 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=742
+++ echo '11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp1090C x=742 y=1985 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1985
++ '[' -z 742 ']'
++ '[' -z 1985 ']'
++ adb shell input tap 742 1985
++ sleep 0.35
++ for k in cp10914 cp1090B cp10905 cp1090C cp1091F cp1090F cp1090B cp10909 cp1090A cp1090C
++ tap cp1091F
++ local line x y
+++ grep ' id=cp1091F ' shots/geom.txt
+++ tail -1
++ line='11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp1091F x=236 y=2124 '
+++ echo '11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp1091F x=236 y=2124 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=236
+++ echo '11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp1091F x=236 y=2124 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=2124
++ '[' -z 236 ']'
++ '[' -z 2124 ']'
++ adb shell input tap 236 2124
++ sleep 0.35
++ for k in cp10914 cp1090B cp10905 cp1090C cp1091F cp1090F cp1090B cp10909 cp1090A cp1090C
++ tap cp1090F
++ local line x y
+++ grep ' id=cp1090F ' shots/geom.txt
+++ tail -1
++ line='11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp1090F x=607 y=1847 '
+++ echo '11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp1090F x=607 y=1847 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=607
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
+++ echo '11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp1090F x=607 y=1847 '
++ y=1847
++ '[' -z 607 ']'
++ '[' -z 1847 ']'
++ adb shell input tap 607 1847
++ sleep 0.35
++ for k in cp10914 cp1090B cp10905 cp1090C cp1091F cp1090F cp1090B cp10909 cp1090A cp1090C
++ tap cp1090B
++ local line x y
+++ grep ' id=cp1090B ' shots/geom.txt
+++ tail -1
++ line='11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp1090B x=1012 y=1847 '
+++ echo '11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp1090B x=1012 y=1847 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=1012
+++ echo '11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp1090B x=1012 y=1847 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1847
++ '[' -z 1012 ']'
++ '[' -z 1847 ']'
++ adb shell input tap 1012 1847
++ sleep 0.35
++ for k in cp10914 cp1090B cp10905 cp1090C cp1091F cp1090F cp1090B cp10909 cp1090A cp1090C
++ tap cp10909
++ local line x y
+++ grep ' id=cp10909 ' shots/geom.txt
+++ tail -1
++ line='11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp10909 x=742 y=1847 '
+++ echo '11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp10909 x=742 y=1847 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=742
+++ echo '11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp10909 x=742 y=1847 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1847
++ '[' -z 742 ']'
++ '[' -z 1847 ']'
++ adb shell input tap 742 1847
++ sleep 0.35
++ for k in cp10914 cp1090B cp10905 cp1090C cp1091F cp1090F cp1090B cp10909 cp1090A cp1090C
++ tap cp1090A
++ local line x y
+++ grep ' id=cp1090A ' shots/geom.txt
+++ tail -1
++ line='11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp1090A x=472 y=1847 '
+++ echo '11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp1090A x=472 y=1847 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=472
+++ echo '11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp1090A x=472 y=1847 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1847
++ '[' -z 472 ']'
++ '[' -z 1847 ']'
++ adb shell input tap 472 1847
++ sleep 0.35
++ for k in cp10914 cp1090B cp10905 cp1090C cp1091F cp1090F cp1090B cp10909 cp1090A cp1090C
++ tap cp1090C
++ local line x y
+++ grep ' id=cp1090C ' shots/geom.txt
+++ tail -1
++ line='11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp1090C x=742 y=1985 '
+++ echo '11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp1090C x=742 y=1985 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=742
+++ echo '11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp1090C x=742 y=1985 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1985
++ '[' -z 742 ']'
++ '[' -z 1985 ']'
++ adb shell input tap 742 1985
++ sleep 0.35
++ shot 11-paleo-typed
++ sleep 1.5
++ adb exec-out screencap -p
++ dump ui-1-paleo
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml shots/ui-1-paleo.xml
+/sdcard/ui.xml: 1 file pulled, 0 skipped. 17.7 MB/s (12059 bytes in 0.001s)
++ tap del
++ local line x y
+++ grep ' id=del ' shots/geom.txt
+++ tail -1
++ line='11-29 11:27:34.454  3959  3959 I KedemGeom: key id=del x=945 y=1709 '
+++ echo '11-29 11:27:34.454  3959  3959 I KedemGeom: key id=del x=945 y=1709 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=945
+++ echo '11-29 11:27:34.454  3959  3959 I KedemGeom: key id=del x=945 y=1709 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1709
++ '[' -z 945 ']'
++ '[' -z 1709 ']'
++ adb shell input tap 945 1709
++ sleep 0.35
++ dump ui-2-after-backspace
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml shots/ui-2-after-backspace.xml
+/sdcard/ui.xml: 1 file pulled, 0 skipped. 6.2 MB/s (12051 bytes in 0.002s)
++ tap cp1090C
++ local line x y
+++ grep ' id=cp1090C ' shots/geom.txt
+++ tail -1
++ line='11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp1090C x=742 y=1985 '
+++ echo '11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp1090C x=742 y=1985 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=742
+++ echo '11-29 11:27:34.458  3959  3959 I KedemGeom: key id=cp1090C x=742 y=1985 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1985
++ '[' -z 742 ']'
++ '[' -z 1985 ']'
++ adb shell input tap 742 1985
++ sleep 0.35
++ hold cp10900 12-paleo-preview
++ local line x y
+++ grep ' id=cp10900 ' shots/geom.txt
+++ tail -1
++ line='11-29 11:27:34.454  3959  3959 I KedemGeom: key id=cp10900 x=337 y=1709 '
+++ echo '11-29 11:27:34.454  3959  3959 I KedemGeom: key id=cp10900 x=337 y=1709 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=337
+++ echo '11-29 11:27:34.454  3959  3959 I KedemGeom: key id=cp10900 x=337 y=1709 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1709
++ '[' -n 337 ']'
++ adb shell input swipe 337 1709 337 1709 3000
++ sleep 1.6
++ adb exec-out screencap -p
++ wait
++ sleep 0.3
++ tap del
++ local line x y
+++ grep ' id=del ' shots/geom.txt
+++ tail -1
++ line='11-29 11:27:34.454  3959  3959 I KedemGeom: key id=del x=945 y=1709 '
+++ echo '11-29 11:27:34.454  3959  3959 I KedemGeom: key id=del x=945 y=1709 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=945
+++ echo '11-29 11:27:34.454  3959  3959 I KedemGeom: key id=del x=945 y=1709 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1709
++ '[' -z 945 ']'
++ '[' -z 1709 ']'
++ adb shell input tap 945 1709
++ sleep 0.35
++ tap sym
++ local line x y
+++ grep ' id=sym ' shots/geom.txt
+++ tail -1
++ line='11-29 11:27:34.458  3959  3959 I KedemGeom: key id=sym x=84 y=2124 '
+++ echo '11-29 11:27:34.458  3959  3959 I KedemGeom: key id=sym x=84 y=2124 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=84
+++ echo '11-29 11:27:34.458  3959  3959 I KedemGeom: key id=sym x=84 y=2124 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=2124
++ '[' -z 84 ']'
++ '[' -z 2124 ']'
++ adb shell input tap 84 2124
++ sleep 0.35
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ shot 13-paleo-symbols
++ sleep 1.5
++ adb exec-out screencap -p
++ tap cp1091B
++ local line x y
+++ grep ' id=cp1091B ' shots/geom.txt
+++ tail -1
++ line='11-29 11:27:57.132  3959  3959 I KedemGeom: key id=cp1091B x=918 y=1709 '
+++ echo '11-29 11:27:57.132  3959  3959 I KedemGeom: key id=cp1091B x=918 y=1709 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=918
+++ echo '11-29 11:27:57.132  3959  3959 I KedemGeom: key id=cp1091B x=918 y=1709 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1709
++ '[' -z 918 ']'
++ '[' -z 1709 ']'
++ adb shell input tap 918 1709
++ sleep 0.35
++ tap cp1091A
++ local line x y
+++ grep ' id=cp1091A ' shots/geom.txt
+++ tail -1
++ line='11-29 11:27:57.132  3959  3959 I KedemGeom: key id=cp1091A x=162 y=1709 '
+++ echo '11-29 11:27:57.132  3959  3959 I KedemGeom: key id=cp1091A x=162 y=1709 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=162
+++ echo '11-29 11:27:57.132  3959  3959 I KedemGeom: key id=cp1091A x=162 y=1709 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1709
++ '[' -z 162 ']'
++ '[' -z 1709 ']'
++ adb shell input tap 162 1709
++ sleep 0.35
++ tap more
++ local line x y
+++ grep ' id=more ' shots/geom.txt
+++ tail -1
++ line='11-29 11:27:57.132  3959  3959 I KedemGeom: key id=more x=81 y=1985 '
+++ echo '11-29 11:27:57.132  3959  3959 I KedemGeom: key id=more x=81 y=1985 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=81
+++ echo '11-29 11:27:57.132  3959  3959 I KedemGeom: key id=more x=81 y=1985 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1985
++ '[' -z 81 ']'
++ '[' -z 1985 ']'
++ adb shell input tap 81 1985
++ sleep 0.35
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ shot 14-paleo-more
++ sleep 1.5
++ adb exec-out screencap -p
++ tap abc
++ local line x y
+++ grep ' id=abc ' shots/geom.txt
+++ tail -1
++ line='11-29 11:28:01.115  3959  3959 I KedemGeom: key id=abc x=81 y=2124 '
+++ echo '11-29 11:28:01.115  3959  3959 I KedemGeom: key id=abc x=81 y=2124 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=81
+++ echo '11-29 11:28:01.115  3959  3959 I KedemGeom: key id=abc x=81 y=2124 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=2124
++ '[' -z 81 ']'
++ '[' -z 2124 ']'
++ adb shell input tap 81 2124
++ sleep 0.35
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ tap space
++ local line x y
+++ grep ' id=space ' shots/geom.txt
+++ tail -1
++ line='11-29 11:28:04.263  3959  3959 I KedemGeom: key id=space x=607 y=2124 '
+++ echo '11-29 11:28:04.263  3959  3959 I KedemGeom: key id=space x=607 y=2124 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=607
+++ echo '11-29 11:28:04.263  3959  3959 I KedemGeom: key id=space x=607 y=2124 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=2124
++ '[' -z 607 ']'
++ '[' -z 2124 ']'
++ adb shell input tap 607 2124
++ sleep 0.35
++ tap tab-ugaritic
++ local line x y
+++ grep ' id=tab-ugaritic ' shots/geom.txt
+++ tail -1
++ line='11-29 11:28:04.263  3959  3959 I KedemGeom: key id=tab-ugaritic x=340 y=1576 '
+++ echo '11-29 11:28:04.263  3959  3959 I KedemGeom: key id=tab-ugaritic x=340 y=1576 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=340
+++ echo '11-29 11:28:04.263  3959  3959 I KedemGeom: key id=tab-ugaritic x=340 y=1576 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1576
++ '[' -z 340 ']'
++ '[' -z 1576 ']'
++ adb shell input tap 340 1576
++ sleep 0.35
++ sleep 1
++ adb shell dumpsys input_method
++ grep -i -E 'mCurrentSubtype|mCurMethodId'
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ shot 20-ugaritic
++ sleep 1.5
++ adb exec-out screencap -p
++ for k in cp1038C cp1038D cp1038E
++ tap cp1038C
++ local line x y
+++ grep ' id=cp1038C ' shots/geom.txt
+++ tail -1
++ line='11-29 11:28:06.056  3959  3959 I KedemGeom: key id=cp1038C x=147 y=1847 '
+++ echo '11-29 11:28:06.056  3959  3959 I KedemGeom: key id=cp1038C x=147 y=1847 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=147
+++ echo '11-29 11:28:06.056  3959  3959 I KedemGeom: key id=cp1038C x=147 y=1847 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1847
++ '[' -z 147 ']'
++ '[' -z 1847 ']'
++ adb shell input tap 147 1847
++ sleep 0.35
++ for k in cp1038C cp1038D cp1038E
++ tap cp1038D
++ local line x y
+++ grep ' id=cp1038D ' shots/geom.txt
+++ tail -1
++ line='11-29 11:28:06.057  3959  3959 I KedemGeom: key id=cp1038D x=245 y=1847 '
+++ echo '11-29 11:28:06.057  3959  3959 I KedemGeom: key id=cp1038D x=245 y=1847 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=245
+++ echo '11-29 11:28:06.057  3959  3959 I KedemGeom: key id=cp1038D x=245 y=1847 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1847
++ '[' -z 245 ']'
++ '[' -z 1847 ']'
++ adb shell input tap 245 1847
++ sleep 0.35
++ for k in cp1038C cp1038D cp1038E
++ tap cp1038E
++ local line x y
+++ grep ' id=cp1038E ' shots/geom.txt
+++ tail -1
++ line='11-29 11:28:06.057  3959  3959 I KedemGeom: key id=cp1038E x=343 y=1847 '
+++ echo '11-29 11:28:06.057  3959  3959 I KedemGeom: key id=cp1038E x=343 y=1847 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=343
+++ echo '11-29 11:28:06.057  3959  3959 I KedemGeom: key id=cp1038E x=343 y=1847 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1847
++ '[' -z 343 ']'
++ '[' -z 1847 ']'
++ adb shell input tap 343 1847
++ sleep 0.35
++ shot 21-ugaritic-typed
++ sleep 1.5
++ adb exec-out screencap -p
++ dump ui-3-ugaritic
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml shots/ui-3-ugaritic.xml
+/sdcard/ui.xml: 1 file pulled, 0 skipped. 14.7 MB/s (12116 bytes in 0.001s)
++ hold cp10383 22-ugaritic-preview
++ local line x y
+++ grep ' id=cp10383 ' shots/geom.txt
+++ tail -1
++ line='11-29 11:28:06.056  3959  3959 I KedemGeom: key id=cp10383 x=343 y=1709 '
+++ echo '11-29 11:28:06.056  3959  3959 I KedemGeom: key id=cp10383 x=343 y=1709 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=343
+++ echo '11-29 11:28:06.056  3959  3959 I KedemGeom: key id=cp10383 x=343 y=1709 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1709
++ '[' -n 343 ']'
++ sleep 1.6
++ adb shell input swipe 343 1709 343 1709 3000
++ adb exec-out screencap -p
++ wait
++ sleep 0.3
++ tap del
++ local line x y
+++ grep ' id=del ' shots/geom.txt
+++ tail -1
++ line='11-29 11:28:06.062  3959  3959 I KedemGeom: key id=del x=1006 y=1985 '
+++ echo '11-29 11:28:06.062  3959  3959 I KedemGeom: key id=del x=1006 y=1985 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=1006
+++ echo '11-29 11:28:06.062  3959  3959 I KedemGeom: key id=del x=1006 y=1985 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1985
++ '[' -z 1006 ']'
++ '[' -z 1985 ']'
++ adb shell input tap 1006 1985
++ sleep 0.35
++ tap sym
++ local line x y
+++ grep ' id=sym ' shots/geom.txt
+++ tail -1
++ line='11-29 11:28:06.062  3959  3959 I KedemGeom: key id=sym x=73 y=2124 '
+++ echo '11-29 11:28:06.062  3959  3959 I KedemGeom: key id=sym x=73 y=2124 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=73
+++ echo '11-29 11:28:06.062  3959  3959 I KedemGeom: key id=sym x=73 y=2124 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=2124
++ '[' -z 73 ']'
++ '[' -z 2124 ']'
++ adb shell input tap 73 2124
++ sleep 0.35
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ shot 23-ugaritic-symbols
++ sleep 1.5
++ adb exec-out screencap -p
++ tap cp12419
++ local line x y
+++ grep ' id=cp12419 ' shots/geom.txt
+++ tail -1
++ line='11-29 11:28:18.932  3959  3959 I KedemGeom: key id=cp12419 x=486 y=1709 '
+++ echo '11-29 11:28:18.932  3959  3959 I KedemGeom: key id=cp12419 x=486 y=1709 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=486
+++ echo '11-29 11:28:18.932  3959  3959 I KedemGeom: key id=cp12419 x=486 y=1709 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1709
++ '[' -z 486 ']'
++ '[' -z 1709 ']'
++ adb shell input tap 486 1709
++ sleep 0.35
++ tap words
++ local line x y
+++ grep ' id=words ' shots/geom.txt
+++ tail -1
++ line='11-29 11:28:18.932  3959  3959 I KedemGeom: key id=words x=540 y=1847 '
+++ echo '11-29 11:28:18.932  3959  3959 I KedemGeom: key id=words x=540 y=1847 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=540
+++ echo '11-29 11:28:18.932  3959  3959 I KedemGeom: key id=words x=540 y=1847 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1847
++ '[' -z 540 ']'
++ '[' -z 1847 ']'
++ adb shell input tap 540 1847
++ sleep 0.35
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ shot 24-ugaritic-words
++ sleep 1.5
++ adb exec-out screencap -p
++ tap cp10398
++ local line x y
+++ grep ' id=cp10398 ' shots/geom.txt
+++ tail -1
++ line='11-29 11:28:22.465  3959  3959 I KedemGeom: key id=cp10398 x=540 y=1847 '
+++ echo '11-29 11:28:22.465  3959  3959 I KedemGeom: key id=cp10398 x=540 y=1847 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=540
+++ echo '11-29 11:28:22.465  3959  3959 I KedemGeom: key id=cp10398 x=540 y=1847 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1847
++ '[' -z 540 ']'
++ '[' -z 1847 ']'
++ adb shell input tap 540 1847
++ sleep 0.35
++ tap sym
++ local line x y
+++ grep ' id=sym ' shots/geom.txt
+++ tail -1
++ line='11-29 11:28:22.465  3959  3959 I KedemGeom: key id=sym x=81 y=1985 '
+++ echo '11-29 11:28:22.465  3959  3959 I KedemGeom: key id=sym x=81 y=1985 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=81
+++ echo '11-29 11:28:22.465  3959  3959 I KedemGeom: key id=sym x=81 y=1985 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1985
++ '[' -z 81 ']'
++ '[' -z 1985 ']'
++ adb shell input tap 81 1985
++ sleep 0.35
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ tap more
++ local line x y
+++ grep ' id=more ' shots/geom.txt
+++ tail -1
++ line='11-29 11:28:26.015  3959  3959 I KedemGeom: key id=more x=81 y=1985 '
+++ echo '11-29 11:28:26.015  3959  3959 I KedemGeom: key id=more x=81 y=1985 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=81
+++ echo '11-29 11:28:26.015  3959  3959 I KedemGeom: key id=more x=81 y=1985 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1985
++ '[' -z 81 ']'
++ '[' -z 1985 ']'
++ adb shell input tap 81 1985
++ sleep 0.35
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ shot 26-ugaritic-more
++ sleep 1.5
++ adb exec-out screencap -p
++ tap abc
++ local line x y
+++ grep ' id=abc ' shots/geom.txt
+++ tail -1
++ line='11-29 11:28:27.448  3959  3959 I KedemGeom: key id=abc x=81 y=2124 '
+++ echo '11-29 11:28:27.448  3959  3959 I KedemGeom: key id=abc x=81 y=2124 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=81
+++ echo '11-29 11:28:27.448  3959  3959 I KedemGeom: key id=abc x=81 y=2124 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=2124
++ '[' -z 81 ']'
++ '[' -z 2124 ']'
++ adb shell input tap 81 2124
++ sleep 0.35
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ dump ui-4-numbers
++ adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml shots/ui-4-numbers.xml
+/sdcard/ui.xml: 1 file pulled, 0 skipped. 15.0 MB/s (11764 bytes in 0.001s)
++ tap tab-paleo
++ local line x y
+++ grep ' id=tab-paleo ' shots/geom.txt
+++ tail -1
++ line='11-29 11:28:30.582  3959  3959 I KedemGeom: key id=tab-paleo x=739 y=1576 '
+++ echo '11-29 11:28:30.582  3959  3959 I KedemGeom: key id=tab-paleo x=739 y=1576 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=739
+++ echo '11-29 11:28:30.582  3959  3959 I KedemGeom: key id=tab-paleo x=739 y=1576 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1576
++ '[' -z 739 ']'
++ '[' -z 1576 ']'
++ adb shell input tap 739 1576
++ sleep 0.35
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ shot 27-tab-paleo
++ sleep 1.5
++ adb exec-out screencap -p
++ tap tab-ugaritic
++ local line x y
+++ grep ' id=tab-ugaritic ' shots/geom.txt
+++ tail -1
++ line='11-29 11:28:35.078  3959  3959 I KedemGeom: key id=tab-ugaritic x=340 y=1576 '
+++ echo '11-29 11:28:35.078  3959  3959 I KedemGeom: key id=tab-ugaritic x=340 y=1576 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=340
+++ echo '11-29 11:28:35.078  3959  3959 I KedemGeom: key id=tab-ugaritic x=340 y=1576 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1576
++ '[' -z 340 ']'
++ '[' -z 1576 ']'
++ adb shell input tap 340 1576
++ sleep 0.35
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ shot 28-tab-ugaritic
++ sleep 1.5
++ adb exec-out screencap -p
++ adb shell dumpsys input_method
++ grep -i -E mCurrentSubtype
++ hold space 29-system-picker
++ local line x y
+++ grep ' id=space ' shots/geom.txt
+++ tail -1
++ line='11-29 11:28:38.242  3959  3959 I KedemGeom: key id=space x=589 y=2124 '
+++ echo '11-29 11:28:38.242  3959  3959 I KedemGeom: key id=space x=589 y=2124 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=589
+++ echo '11-29 11:28:38.242  3959  3959 I KedemGeom: key id=space x=589 y=2124 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=2124
++ '[' -n 589 ']'
++ sleep 1.6
++ adb shell input swipe 589 2124 589 2124 3000
++ adb exec-out screencap -p
++ wait
++ sleep 0.3
++ shot 29b-system-picker-open 1
++ sleep 1
++ adb exec-out screencap -p
++ adb shell input keyevent KEYCODE_BACK
++ sleep 1
++ demo paleo --ez dynamic false
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --ez demo true --es script paleo --ez dynamic false
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ sleep 4
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ sleep 1
++ shot 25-classic-light-paleo
++ sleep 1.5
++ adb exec-out screencap -p
++ demo paleo --ez dynamic true
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --ez demo true --es script paleo --ez dynamic true
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ sleep 4
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ sleep 1
++ adb shell cmd uimode night yes
+Night mode: yes
++ sleep 2
++ demo ugaritic
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ head -1
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
++ b=
++ '[' -n '' ']'
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --ez demo true --es script ugaritic
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ sleep 4
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ head -1
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
++ b=
++ '[' -n '' ']'
++ sleep 1
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ shot 30-dark-ugaritic
++ sleep 1.5
++ adb exec-out screencap -p
++ tap tab-paleo
++ local line x y
+++ grep ' id=tab-paleo ' shots/geom.txt
+++ tail -1
++ line='11-29 11:29:12.029  3959  3959 I KedemGeom: key id=tab-paleo x=739 y=1576 '
+++ echo '11-29 11:29:12.029  3959  3959 I KedemGeom: key id=tab-paleo x=739 y=1576 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=739
+++ echo '11-29 11:29:12.029  3959  3959 I KedemGeom: key id=tab-paleo x=739 y=1576 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1576
++ '[' -z 739 ']'
++ '[' -z 1576 ']'
++ adb shell input tap 739 1576
++ sleep 0.35
++ shot 31-dark-paleo
++ sleep 1.5
++ adb exec-out screencap -p
++ demo paleo --ez dynamic false
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ head -1
++ b=
++ '[' -n '' ']'
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --ez demo true --es script paleo --ez dynamic false
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ sleep 4
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ adb shell cat /sdcard/d.xml
+++ head -1
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
++ b=
++ '[' -n '' ']'
++ sleep 1
++ shot 33-classic-dark-paleo
++ sleep 1.5
++ adb exec-out screencap -p
++ demo paleo --ez dynamic true
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --ez demo true --es script paleo --ez dynamic true
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ sleep 4
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ sleep 1
++ adb shell input keyevent KEYCODE_BACK
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ shot 32-dark-app 3
++ sleep 3
++ adb exec-out screencap -p
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --es page languages
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ shot 32b-dark-languages 1.5
++ sleep 1.5
++ adb exec-out screencap -p
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --es page prefs
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ shot 32c-dark-prefs 1.5
++ sleep 1.5
++ adb exec-out screencap -p
++ adb shell cmd uimode night no
+Night mode: no
++ sleep 2
++ adb shell wm size 640x960
++ adb shell wm density 320
++ sleep 3
++ adb shell am force-stop app.jubal.ktavkedem
++ adb shell ime enable app.jubal.ktavkedem/.KedemIme
+Input method app.jubal.ktavkedem/.KedemIme: already enabled for user #0
++ enable_langs
++ local cur
+++ tr -d '\r'
+++ adb shell settings get secure enabled_input_methods
++ cur='app.jubal.ktavkedem/.KedemIme;1363148801;1363148802:com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME:com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService'
+++ paste -sd: -
+++ echo 'app.jubal.ktavkedem/.KedemIme;1363148801;1363148802:com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME:com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService'
+++ tr : '\n'
+++ grep -v '^app.jubal.ktavkedem/'
++ cur=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME:com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService
++ adb shell 'settings put secure enabled_input_methods '\''app.jubal.ktavkedem/.KedemIme;1363148801;1363148802:com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME:com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService'\'''
++ sleep 1
++ adb shell ime set app.jubal.ktavkedem/.KedemIme
+Input method app.jubal.ktavkedem/.KedemIme selected for user #0
++ demo paleo --ez dynamic false
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --ez demo true --es script paleo --ez dynamic false
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
++ sleep 4
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ sleep 1
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ shot 40-small-paleo
++ sleep 1.5
++ adb exec-out screencap -p
++ tap tab-ugaritic
++ local line x y
+++ grep ' id=tab-ugaritic ' shots/geom.txt
+++ tail -1
++ line='11-29 11:30:01.030  7219  7219 I KedemGeom: key id=tab-ugaritic x=201 y=435 '
+++ echo '11-29 11:30:01.030  7219  7219 I KedemGeom: key id=tab-ugaritic x=201 y=435 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=201
+++ echo '11-29 11:30:01.030  7219  7219 I KedemGeom: key id=tab-ugaritic x=201 y=435 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=435
++ '[' -z 201 ']'
++ '[' -z 435 ']'
++ adb shell input tap 201 435
++ sleep 0.35
++ shot 41-small-ugaritic
++ sleep 1.5
++ adb exec-out screencap -p
++ adb shell input keyevent KEYCODE_BACK
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ shot 42-small-app 3
++ sleep 3
++ adb exec-out screencap -p
++ adb shell wm size reset
++ adb shell wm density reset
+++ adb shell settings get secure enabled_input_methods
+++ tr -d '\r'
+++ grep -v '^app.jubal.ktavkedem/'
+++ paste -sd: -
+++ tr : '\n'
++ adb shell 'settings put secure enabled_input_methods '\''app.jubal.ktavkedem/.KedemIme;1363148801:com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME:com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService'\'''
++ sleep 1
++ demo paleo
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --ez demo true --es script paleo
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ sleep 4
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ sleep 1
++ shot 37-only-phoenician
++ sleep 1.5
++ adb exec-out screencap -p
++ enable_langs
++ local cur
+++ adb shell settings get secure enabled_input_methods
+++ tr -d '\r'
++ cur='app.jubal.ktavkedem/.KedemIme;1363148801:com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME:com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService'
+++ echo 'app.jubal.ktavkedem/.KedemIme;1363148801:com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME:com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService'
+++ paste -sd: -
+++ tr : '\n'
+++ grep -v '^app.jubal.ktavkedem/'
++ cur=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME:com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService
++ adb shell 'settings put secure enabled_input_methods '\''app.jubal.ktavkedem/.KedemIme;1363148801;1363148802:com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME:com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService'\'''
++ sleep 1
++ adb shell ime set app.jubal.ktavkedem/.KedemIme
+Input method app.jubal.ktavkedem/.KedemIme selected for user #0
++ demo ugaritic
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ head -1
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
++ b=
++ '[' -n '' ']'
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --ez demo true --es script ugaritic
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ sleep 4
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ sleep 1
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ tap cp1038C
++ local line x y
+++ grep ' id=cp1038C ' shots/geom.txt
+++ tail -1
++ line='11-29 11:30:29.828  7219  7219 I KedemGeom: key id=cp1038C x=147 y=1847 '
+++ echo '11-29 11:30:29.828  7219  7219 I KedemGeom: key id=cp1038C x=147 y=1847 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=147
+++ echo '11-29 11:30:29.828  7219  7219 I KedemGeom: key id=cp1038C x=147 y=1847 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1847
++ '[' -z 147 ']'
++ '[' -z 1847 ']'
++ adb shell input tap 147 1847
++ sleep 0.35
++ tap tab-paleo
++ local line x y
+++ grep ' id=tab-paleo ' shots/geom.txt
+++ tail -1
++ line='11-29 11:30:29.828  7219  7219 I KedemGeom: key id=tab-paleo x=739 y=1576 '
+++ echo '11-29 11:30:29.828  7219  7219 I KedemGeom: key id=tab-paleo x=739 y=1576 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=739
+++ echo '11-29 11:30:29.828  7219  7219 I KedemGeom: key id=tab-paleo x=739 y=1576 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1576
++ '[' -z 739 ']'
++ '[' -z 1576 ']'
++ adb shell input tap 739 1576
++ sleep 0.35
++ sleep 1
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ tap cp10900
++ local line x y
+++ grep ' id=cp10900 ' shots/geom.txt
+++ tail -1
++ line='11-29 11:30:37.816  7219  7219 I KedemGeom: key id=cp10900 x=337 y=1709 '
+++ echo '11-29 11:30:37.816  7219  7219 I KedemGeom: key id=cp10900 x=337 y=1709 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=337
+++ echo '11-29 11:30:37.816  7219  7219 I KedemGeom: key id=cp10900 x=337 y=1709 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=1709
++ '[' -z 337 ']'
++ '[' -z 1709 ']'
++ adb shell input tap 337 1709
++ sleep 0.35
++ :
++ for n in 1 2 3
++ tap globe
++ local line x y
+++ grep ' id=globe ' shots/geom.txt
+++ tail -1
++ line='11-29 11:30:37.817  7219  7219 I KedemGeom: key id=globe x=371 y=2124 '
+++ echo '11-29 11:30:37.817  7219  7219 I KedemGeom: key id=globe x=371 y=2124 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=371
+++ echo '11-29 11:30:37.817  7219  7219 I KedemGeom: key id=globe x=371 y=2124 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=2124
++ '[' -z 371 ']'
++ '[' -z 2124 ']'
++ adb shell input tap 371 2124
++ sleep 0.35
++ sleep 2
+++ adb shell settings get secure default_input_method
+++ tr -d '\r'
+++ adb shell settings get secure selected_input_method_subtype
+++ tr -d '\r'
++ echo 'press 1: app.jubal.ktavkedem/.KedemIme subtype=1363148802'
++ shot 35-globe-1
++ sleep 1.5
++ adb exec-out screencap -p
+++ adb shell settings get secure default_input_method
+++ tr -d '\r'
++ cur=app.jubal.ktavkedem/.KedemIme
++ '[' app.jubal.ktavkedem/.KedemIme = app.jubal.ktavkedem/.KedemIme ']'
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ for n in 1 2 3
++ tap globe
++ local line x y
+++ grep ' id=globe ' shots/geom.txt
+++ tail -1
++ line='11-29 11:30:40.615  7219  7219 I KedemGeom: key id=globe x=294 y=2124 '
+++ echo '11-29 11:30:40.615  7219  7219 I KedemGeom: key id=globe x=294 y=2124 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
++ x=294
+++ echo '11-29 11:30:40.615  7219  7219 I KedemGeom: key id=globe x=294 y=2124 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=2124
++ '[' -z 294 ']'
++ '[' -z 2124 ']'
++ adb shell input tap 294 2124
++ sleep 0.35
++ sleep 2
+++ adb shell settings get secure default_input_method
+++ tr -d '\r'
+++ adb shell settings get secure selected_input_method_subtype
+++ tr -d '\r'
++ echo 'press 2: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME subtype=1891618174'
++ shot 35-globe-2
++ sleep 1.5
++ adb exec-out screencap -p
+++ adb shell settings get secure default_input_method
+++ tr -d '\r'
++ cur=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
++ '[' com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME = app.jubal.ktavkedem/.KedemIme ']'
++ break
++ grep -i -A12 'SwitchingController\|mUsageHistory'
++ adb shell dumpsys input_method
++ adb shell ime set app.jubal.ktavkedem/.KedemIme
+Input method app.jubal.ktavkedem/.KedemIme selected for user #0
+++ adb shell ime list -s
+++ tr -d '\r'
+++ grep -m1 inputmethod.latin
++ GBOARD=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
++ size_pair pixel5 1080x2340 440
++ adb shell wm size 1080x2340
++ adb shell wm density 440
++ sleep 3
++ '[' -n com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME ']'
++ adb shell ime enable com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+Input method com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME: already enabled for user #0
++ adb shell ime set com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+Input method com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME selected for user #0
++ demo paleo --ez dynamic false
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --ez demo true --es script paleo --ez dynamic false
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ sleep 4
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ sleep 1
++ shot size-pixel5-gboard 1
++ sleep 1
++ adb exec-out screencap -p
++ adb shell dumpsys window InputMethod
++ adb shell ime enable app.jubal.ktavkedem/.KedemIme
+Input method app.jubal.ktavkedem/.KedemIme: already enabled for user #0
++ adb shell ime set app.jubal.ktavkedem/.KedemIme
+Input method app.jubal.ktavkedem/.KedemIme selected for user #0
++ demo paleo --ez dynamic false
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --ez demo true --es script paleo --ez dynamic false
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ sleep 4
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ sleep 1
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ cp shots/geom.txt shots/size-pixel5-geom.txt
++ shot size-pixel5-ours 1
++ sleep 1
++ adb exec-out screencap -p
++ adb shell dumpsys window InputMethod
++ size_pair qin-f22-pro 640x960 320
++ adb shell wm size 640x960
++ adb shell wm density 320
++ sleep 3
++ '[' -n com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME ']'
++ adb shell ime enable com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+Input method com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME: already enabled for user #0
++ adb shell ime set com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+Input method com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME selected for user #0
++ demo paleo --ez dynamic false
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ adb shell cat /sdcard/d.xml
+++ head -1
++ b=
++ '[' -n '' ']'
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --ez demo true --es script paleo --ez dynamic false
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ sleep 4
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ sleep 1
++ shot size-qin-f22-pro-gboard 1
++ sleep 1
++ adb exec-out screencap -p
++ adb shell dumpsys window InputMethod
++ adb shell ime enable app.jubal.ktavkedem/.KedemIme
+Input method app.jubal.ktavkedem/.KedemIme: already enabled for user #0
++ adb shell ime set app.jubal.ktavkedem/.KedemIme
+Input method app.jubal.ktavkedem/.KedemIme selected for user #0
++ demo paleo --ez dynamic false
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --ez demo true --es script paleo --ez dynamic false
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ sleep 4
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ sleep 1
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ cp shots/geom.txt shots/size-qin-f22-pro-geom.txt
++ shot size-qin-f22-pro-ours 1
++ sleep 1
++ adb exec-out screencap -p
++ adb shell dumpsys window InputMethod
++ size_pair qin-f22 480x640 240
++ adb shell wm size 480x640
++ adb shell wm density 240
++ sleep 3
++ '[' -n com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME ']'
++ adb shell ime enable com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+Input method com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME: already enabled for user #0
++ adb shell ime set com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+Input method com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME selected for user #0
++ demo paleo --ez dynamic false
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ head -1
++ b=
++ '[' -n '' ']'
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --ez demo true --es script paleo --ez dynamic false
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ sleep 4
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ sleep 1
++ shot size-qin-f22-gboard 1
++ sleep 1
++ adb exec-out screencap -p
++ adb shell dumpsys window InputMethod
++ adb shell ime enable app.jubal.ktavkedem/.KedemIme
+Input method app.jubal.ktavkedem/.KedemIme: already enabled for user #0
++ adb shell ime set app.jubal.ktavkedem/.KedemIme
+Input method app.jubal.ktavkedem/.KedemIme selected for user #0
++ demo paleo --ez dynamic false
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --ez demo true --es script paleo --ez dynamic false
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ sleep 4
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ sleep 1
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ cp shots/geom.txt shots/size-qin-f22-geom.txt
++ shot size-qin-f22-ours 1
++ sleep 1
++ adb exec-out screencap -p
++ adb shell dumpsys window InputMethod
++ size_pair small 720x1280 320
++ adb shell wm size 720x1280
++ adb shell wm density 320
++ sleep 3
++ '[' -n com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME ']'
++ adb shell ime enable com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+Input method com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME: already enabled for user #0
++ adb shell ime set com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+Input method com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME selected for user #0
++ demo paleo --ez dynamic false
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ adb shell cat /sdcard/d.xml
+++ head -1
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
++ b=
++ '[' -n '' ']'
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --ez demo true --es script paleo --ez dynamic false
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ sleep 4
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ sleep 1
++ shot size-small-gboard 1
++ sleep 1
++ adb exec-out screencap -p
++ adb shell dumpsys window InputMethod
++ adb shell ime enable app.jubal.ktavkedem/.KedemIme
+Input method app.jubal.ktavkedem/.KedemIme: already enabled for user #0
++ adb shell ime set app.jubal.ktavkedem/.KedemIme
+Input method app.jubal.ktavkedem/.KedemIme selected for user #0
++ demo paleo --ez dynamic false
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --ez demo true --es script paleo --ez dynamic false
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ sleep 4
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ sleep 1
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ cp shots/geom.txt shots/size-small-geom.txt
++ shot size-small-ours 1
++ sleep 1
++ adb exec-out screencap -p
++ adb shell dumpsys window InputMethod
++ size_pair tall 1080x2400 400
++ adb shell wm size 1080x2400
++ adb shell wm density 400
++ sleep 3
++ '[' -n com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME ']'
++ adb shell ime enable com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+Input method com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME: already enabled for user #0
++ adb shell ime set com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+Input method com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME selected for user #0
++ demo paleo --ez dynamic false
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --ez demo true --es script paleo --ez dynamic false
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ sleep 4
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ sleep 1
++ shot size-tall-gboard 1
++ sleep 1
++ adb exec-out screencap -p
++ adb shell dumpsys window InputMethod
++ adb shell ime enable app.jubal.ktavkedem/.KedemIme
+Input method app.jubal.ktavkedem/.KedemIme: already enabled for user #0
++ adb shell ime set app.jubal.ktavkedem/.KedemIme
+Input method app.jubal.ktavkedem/.KedemIme selected for user #0
++ demo paleo --ez dynamic false
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --ez demo true --es script paleo --ez dynamic false
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ sleep 4
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ sleep 1
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ cp shots/geom.txt shots/size-tall-geom.txt
++ shot size-tall-ours 1
++ sleep 1
++ adb exec-out screencap -p
++ adb shell dumpsys window InputMethod
++ size_pair wide 1440x2560 560
++ adb shell wm size 1440x2560
++ adb shell wm density 560
++ sleep 3
++ '[' -n com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME ']'
++ adb shell ime enable com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+Input method com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME: already enabled for user #0
++ adb shell ime set com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+Input method com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME selected for user #0
++ demo paleo --ez dynamic false
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ head -1
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
++ b=
++ '[' -n '' ']'
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --ez demo true --es script paleo --ez dynamic false
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ sleep 4
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ sleep 1
++ shot size-wide-gboard 1
++ sleep 1
++ adb exec-out screencap -p
++ adb shell dumpsys window InputMethod
++ adb shell ime enable app.jubal.ktavkedem/.KedemIme
+Input method app.jubal.ktavkedem/.KedemIme: already enabled for user #0
++ adb shell ime set app.jubal.ktavkedem/.KedemIme
+Input method app.jubal.ktavkedem/.KedemIme selected for user #0
++ demo paleo --ez dynamic false
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --ez demo true --es script paleo --ez dynamic false
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ sleep 4
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ sleep 1
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ cp shots/geom.txt shots/size-wide-geom.txt
++ shot size-wide-ours 1
++ sleep 1
++ adb exec-out screencap -p
++ adb shell dumpsys window InputMethod
++ adb shell wm size reset
++ adb shell wm density reset
++ adb shell settings put system accelerometer_rotation 0
++ adb shell settings put system user_rotation 1
++ sleep 3
++ '[' -n com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME ']'
++ adb shell ime set com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+Input method com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME selected for user #0
++ demo paleo
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ head -1
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
++ b=
++ '[' -n '' ']'
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --ez demo true --es script paleo
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ sleep 4
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ sleep 1
++ shot size-landscape-gboard 1
++ sleep 1
++ adb exec-out screencap -p
++ adb shell ime set app.jubal.ktavkedem/.KedemIme
+Input method app.jubal.ktavkedem/.KedemIme selected for user #0
++ demo paleo
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --ez demo true --es script paleo
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
++ sleep 4
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ sleep 1
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ cp shots/geom.txt shots/size-landscape-geom.txt
++ shot size-landscape-ours 1
++ sleep 1
++ adb exec-out screencap -p
++ adb shell settings put system user_rotation 0
++ adb shell input keyevent KEYCODE_BACK
++ adb root
++ sleep 3
++ adb wait-for-device
++ adb shell setprop persist.sys.locale he-IL
++ adb shell stop
++ adb shell start
+++ seq 1 60
++ for i in $(seq 1 60)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' 1 = 1 ']'
++ break
++ sleep 8
+++ tr -d '\r'
+++ adb shell settings get secure enabled_input_methods
+++ grep -v '^app.jubal.ktavkedem/'
+++ tr : '\n'
+++ paste -sd: -
++ others=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME:com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService
++ adb shell 'settings put secure enabled_input_methods '\''app.jubal.ktavkedem/.KedemIme:com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME:com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService'\'''
++ sleep 1
++ adb shell ime set app.jubal.ktavkedem/.KedemIme
+Unknown input method app.jubal.ktavkedem/.KedemIme cannot be selected for user #0
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --es page languages
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
+Error type 3
+Error: Activity class {app.jubal.ktavkedem/app.jubal.ktavkedem.MainActivity} does not exist.
++ shot 48-hebrew-languages-default 2
++ sleep 2
++ adb exec-out screencap -p
++ adb shell input keyevent KEYCODE_BACK
++ demo paleo
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
+++ adb shell cat /sdcard/d.xml
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ head -1
++ b=
++ '[' -n '' ']'
++ adb shell am start -n app.jubal.ktavkedem/.MainActivity --ez demo true --es script paleo
+Starting: Intent { cmp=app.jubal.ktavkedem/.MainActivity (has extras) }
++ sleep 4
++ clear_dialogs
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
++ adb shell uiautomator dump /sdcard/d.xml
++ local b
+++ adb shell cat /sdcard/d.xml
+++ head -1
+++ grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]'
+++ grep -o 'text="Wait"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"'
++ b=
++ '[' -n '' ']'
++ sleep 1
++ geom
++ sleep 1
++ adb logcat -d -s KedemGeom:I
++ shot 49-hebrew-keyboard
++ sleep 1.5
++ adb exec-out screencap -p
++ hold space 50-picker-hebrew
++ local line x y
+++ grep ' id=space ' shots/geom.txt
+++ tail -1
++ line='11-29 11:34:24.955 11281 11281 I KedemGeom: key id=space x=607 y=2124 '
+++ sed -n 's/.* x=\([0-9]*\).*/\1/p'
+++ echo '11-29 11:34:24.955 11281 11281 I KedemGeom: key id=space x=607 y=2124 '
++ x=607
+++ echo '11-29 11:34:24.955 11281 11281 I KedemGeom: key id=space x=607 y=2124 '
+++ sed -n 's/.* y=\([0-9]*\).*/\1/p'
++ y=2124
++ '[' -n 607 ']'
++ sleep 1.6
++ adb shell input swipe 607 2124 607 2124 3000
++ adb exec-out screencap -p
++ wait
++ sleep 0.3
++ shot 51-picker-hebrew-open 1
++ sleep 1
++ adb exec-out screencap -p
++ adb shell input keyevent KEYCODE_BACK
++ adb logcat -d -s KedemNames:I
++ adb logcat -d -s KedemTiming:I
++ adb logcat -d -s AndroidRuntime:E
++ exit 0
